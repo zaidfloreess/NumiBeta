@@ -1,6 +1,6 @@
 // Numi en el navegador: guía para instalarla, respaldo e IA abierta. Los datos se quedan en este teléfono.
 (() => {
-  const LS = 'numi-v1', CL = 'numi-google', G = 'https://generativelanguage.googleapis.com/v1beta/', SERV = window.NUMI_SERV || ''; // servidor de IA de Numi, vacío mientras no exista
+  const LS = 'numi-v1', CL = 'numi-google', G = 'https://generativelanguage.googleapis.com/v1beta/', SERV = window.NUMI_SERV || 'https://numibeta.zaidavid118.workers.dev/'; // servidor de IA de Numi, vacío mientras no exista
   const GEMMA = ['gemma-4-26b-a4b-it', 'gemma-4-31b-it'];
   const SISTEMA = 'Eres Numi, asistente de nutrición de una app mexicana. Respondes en español de México y solo sobre comida, cocina, nutrición, agua y hábitos; si preguntan otra cosa, dilo con amabilidad en una frase. No diagnosticas ni ajustas medicamentos. Si la persona habla de atracones, vómito provocado, restricción fuerte o de hacerse daño, deja los números y anímala con calidez a buscar a alguien de confianza y a un profesional de la salud.';
   const lee = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, pon = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch { } };
