@@ -1,0 +1,21 @@
+/* Letras incluidas en la app: no necesita internet */
+@font-face{font-family:Figtree;src:url(letras/figtree-latin-ext.woff2) format("woff2");font-weight:300 900;font-display:block;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Figtree;src:url(letras/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215}
+@font-face{font-family:Gabarito;src:url(letras/gabarito-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:block;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Gabarito;src:url(letras/gabarito-latin.woff2) format("woff2");font-weight:400 900;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215}
+/* Cámara frontal, barra de gestos y teclado */
+:root{--sup:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--inf:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,.msg{-webkit-user-select:text;user-select:text}
+#top{padding-top:calc(6px + var(--sup))!important}
+#vista,.sombra{background-position:0 calc(-56px - var(--sup))!important}
+#tabs{padding-bottom:calc(4px + var(--inf))!important}
+.pie{padding-bottom:calc(14px + var(--inf))!important}
+#aviso{top:calc(64px + var(--sup))!important}
+dialog{max-height:calc(100% - var(--sup) - 12px)!important}
+.rec{display:grid;gap:8px}.rec .ico{background:var(--bg)}.rec .sw{width:100%}.rec label{padding:0 14px;font-weight:600}.rec input[type=time]{width:140px;text-align:center}
+.priv h2{font-size:19px}.priv ul{padding-left:18px;display:grid;gap:6px;list-style:disc}
+.pasosIA{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:14px}.pasosIA li{counter-increment:p;position:relative;padding:3px 0 0 42px;min-height:30px}.pasosIA li::before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--jam);color:#fff;font-weight:700}
+.liga{justify-self:center;min-height:44px;padding:8px 14px;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* pantalla para instalar */
+#instala{position:fixed;inset:0;z-index:98;overflow-y:auto;background:var(--cielo);color:#fff;text-align:center;padding:calc(28px + var(--sup)) 20px calc(24px + var(--inf))}#instala>div{max-width:420px;margin:auto;display:grid;gap:14px;justify-items:center}#instala img{border-radius:22px}#instala .tarj{width:100%;color:var(--ink);text-align:start;padding:20px}#instala .v{font-size:14px}#instala [hidden]{display:none}
