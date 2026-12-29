@@ -131,14 +131,22 @@ function ritmoDe(core, fecha, kg, r) {
   else { const alto = S && kg >= S.tope, bajo = S && kg < S.lo; rec = kg * (alto ? .002 : bajo ? .005 : .003); max = kg * (alto ? .0025 : bajo ? .0075 : .005); lim = TD * .2 / d7; max = Math.min(max, lim); if (alto) lim = max; }
   rec = Math.min(rec, max); const pide = p.ritmo === 'max' ? max : p.ritmo > 0 ? p.ritmo : rec; return { rec, max, lim, real: Math.min(pide, lim), TD };
 }
+// proteína por kilo, según el objetivo y si hay ejercicio de fuerza
+function gramosP(p, r, e, entrena) {
+  const M = p.metas || [], fz = fuerza(p), mus = M.includes('musculo'), ren = M.includes('rendir') && entrena; if (p.emb) return 1.2;
+  if (e < 18) return r === 'musculo' || mus ? 1.6 : entrena ? 1.4 : 1;
+  if (e >= 65) return r === 'musculo' || r === 'recomp' || mus ? 1.6 : r === 'grasa' ? 1.5 : entrena ? 1.4 : 1.2;
+  if (r === 'grasa') return fz ? 2.2 : entrena ? 2 : mus ? 1.8 : 1.6; if (r === 'recomp') return fz ? 2.2 : 1.6;
+  if (mus) return fz ? 2 : 1.6; if (r === 'musculo') return fz ? 1.8 : entrena ? 1.6 : 1.4; return ren || fz ? 1.6 : entrena ? 1.4 : 1.2;
+}
 function meta(core, fecha, dia) {
   const p = core.perfil, kg = pesoMeta(core), e = edadHoy(p, fecha), { r } = rumbo(core, fecha), { bmr, base, ent: gasto, ses } = gastoFormula(core, fecha, dia, kg);
   const apr = core.modo === 'aprende', mio = apr && core.apr ? apEn(core.apr, fecha) : 0; // corrección aprendida, solo si esa opción está encendida
   const piso = pisoDe(p, bmr, base + mio), rt = r === 'grasa' || r === 'musculo' ? ritmoDe(core, fecha, kg, r) : null;
   const obj = r === 'grasa' ? -rt.real * KCKG / 7 : r === 'musculo' ? rt.real * KCKG / 7 : r === 'recomp' && !p.obj ? -.05 * (base + mio) : 0, aj = apr ? 0 : core.adj || 0;
   const reposo = Math.max(piso, base + mio + obj + aj), k = Math.round((reposo + gasto) / 10) * 10, ref = Math.min(kg, 27 * (p.alt / 100) ** 2), entrena = Object.values(p.semana || {}).some(x => x.length), joven = e < 18;
-  const gk = joven ? (r === 'musculo' ? 1.6 : entrena ? 1.4 : 1) : e >= 65 ? { musculo: 1.6, grasa: 1.5, recomp: 1.6, mantener: entrena ? 1.4 : 1.2 }[r] : { musculo: (p.metas || []).includes('musculo') || fuerza(p) ? 1.8 : 1.4, grasa: entrena ? 2 : 1.6, recomp: 2, mantener: entrena ? 1.6 : 1.2 }[r];
-  const prot = Math.round(Math.max(k * .11 / 4, Math.min(ref * gk, k * (joven ? .3 : .35) / 4))), [f0, f1] = joven ? [.25, .3] : [.2, .27], quedan = k - prot * 4;
+  const gk = gramosP(p, r, e, entrena);
+  const prot = Math.round(Math.max(k * .11 / 4, Math.min(ref * gk, k * (joven ? .3 : .35) / 4))), [f0, f1] = joven ? [.25, .3] : [.2, (p.metas || []).includes('rendir') && ses.length && r !== 'grasa' ? .22 : .27], quedan = k - prot * 4;
   // grasa: 27% (30% en jóvenes); baja hasta su mínimo solo si hace falta para dejar suficientes carbohidratos
   const gra = Math.round(Math.max(k * f0 / 9, Math.min(Math.max(reposo * f1 / 9, Math.min(ref * .7, k * .35 / 9)), (quedan - Math.max(130 * 4, k * .45)) / 9))), car = Math.max(0, Math.round((quedan - gra * 9) / 4));
   return { k, p: prot, h: car, f: gra, ses, gasto: Math.round(gasto), r, piso: Math.round(piso), usa: Math.round(base + mio + gasto), gk, ref, bmr: Math.round(bmr), base: Math.round(base), mio: Math.round(mio), obj: Math.round(reposo - base - mio - aj), aj, ritmo: rt ? rt.real : 0 };
@@ -265,9 +273,21 @@ const caro = (core, f, rol) => {
   const c = precio(core, f) * f.fa / 1000;
   return rol === 'P' ? c * 2500 / Math.max(f.p, 3) : rol === 'C' ? c * 20000 / f.k : rol === 'G' ? c * 9000 / f.k : c * 120;
 };
+// qué alimentos ayudan más a lo que la persona quiere lograr
+const PROC = /jamon|salchicha|tocino|chorizo|salami|chuleta-ahumada|nuggets|chicharron|pastor/, SATU = f => /mantequilla|manteca|aceite-de-coco|margarina/.test(f.id) || (f.c === 'lac' && /crema/.test(f.id)), HIERRO = /bistec|filete-de-res|higado|machaca|molida-de-res-90|espinaca|lenteja|frijol|garbanzo/, CARGA = /arroz|pasta|papa|avena|platano|camote|bolillo|fideo/;
+function gusto(p, f, rol) {
+  const M = p.metas || []; if (!M.length) return 1; let w = 1; const sano = M.includes('sano'), en = M.includes('energia');
+  if (sano || en) { if (f.c === 'cer' || f.c === 'pan') w *= (f.fi || 0) * 100 / f.k >= 1.2 ? 2 : .35; if (f.c === 'leg') w *= 1.8; if (PROC.test(f.id)) w *= .12; }
+  if (sano) { if (f.c === 'mar') w *= 1.6; if (SATU(f)) w *= .2; if (f.c === 'res' && f.f > 12) w *= .4; }
+  if (en && HIERRO.test(f.id)) w *= 1.3; if (M.includes('rendir') && rol === 'C' && CARGA.test(f.id)) w *= 1.5; if (rol === 'P' && !sano && !en && PROC.test(f.id)) w *= .4; else if (M.includes('musculo') && rol === 'P' && f.p * 4 / f.k > .5) w *= 1.4;
+  return w;
+}
+const memoG = new Map(), gustoR = (core, r) => { const M = core.perfil.metas || []; if (!M.includes('sano') && !M.includes('energia')) return 1; if (!memoG.has(r.n)) memoG.set(r.n, r.ing.some(g => !g.op && g.niv[0].length && g.niv[0].every(i => PROC.test(i))) ? .12 : r.ing.some(g => !g.op && g.niv.flat().some(i => (buscaId(null, i) || {}).c === 'leg')) ? 1.4 : 1); return memoG.get(r.n); };
+// verdura, fruta y fibra que le faltan a un plato
+const pocaV = (core, m, x) => { const M = core.perfil.metas || []; if (!M.includes('sano') && !M.includes('energia')) return 0; let v = 0, fi = 0; m.items.forEach(y => { const f = buscaId(core, y.id); if (!f) return; if (f.c === 'ver' || f.c === 'fru') v += y.g; fi += (f.fi || 0) * y.g / 100; }); return .22 * Math.max(0, 1 - v / (400 * x)) + .22 * Math.max(0, 1 - fi / (28 * x)); };
 function elige(core, lista, rol, o) {
   if (!lista.length) return null;
-  const w = lista.map(f => Math.exp(-(o.lam || 0) * caro(core, f, rol)) * (o.repite ?? 0.35) ** ((o.usados || {})[f.id] || 0) * ((o.casa || []).includes(f.id) ? (o.peso || 2.5) : 1));
+  const w = lista.map(f => Math.exp(-(o.lam || 0) * caro(core, f, rol)) * (o.repite ?? 0.35) ** ((o.usados || {})[f.id] || 0) * ((o.casa || []).includes(f.id) ? (o.peso || 2.5) : 1) * gusto(core.perfil, f, rol));
   let r = o.rng() * w.reduce((a, b) => a + b, 0);
   for (let i = 0; i < w.length; i++) if ((r -= w[i]) <= 0) return lista[i];
   return lista[lista.length - 1];
@@ -321,8 +341,8 @@ function cocinaR(core, slot, T, o) {
   const us = o.usados || {}, casa = new Set(core.casa || []), pool = new Set(o.pool.map(f => f.id)), solo = o.solo ? new Set([...pool, ...core.casa]) : null, puede = new Map();
   const ok = id => { if (puede.has(id)) return puede.get(id); const f = buscaId(core, id), v = !!f && permitido(core, f) && (!solo || solo.has(id)); puede.set(id, v); return v; };
   let L = RECETAS.filter(r => r.s.includes(LETRA[slot]) && (!o.una || r.n === o.una) && (!o.prep || r.met === o.prep) && !(o.fuera || []).includes(r.n) && r.ing.every(g => g.op || g.niv.some(n => n.some(ok)))); if (!L.length) return null;
-  const peso = r => (o.repite ?? .35) ** (2.2 * (us['r:' + r.n] || 0)) * .6 ** (us['f:' + r.fam] || 0), saca = l => { const w = l.map(peso); let z = o.rng() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < l.length; i++) if ((z -= w[i]) <= 0) return l[i]; return l[l.length - 1]; };
-  let mejor = null, nota = 1e9;
+  const peso = r => (o.repite ?? .35) ** (2.2 * (us['r:' + r.n] || 0)) * .6 ** (us['f:' + r.fam] || 0) * gustoR(core, r), saca = l => { const w = l.map(peso); let z = o.rng() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < l.length; i++) if ((z -= w[i]) <= 0) return l[i]; return l[l.length - 1]; };
+  const sano = (core.perfil.metas || []).some(x => x === 'sano' || x === 'energia'); let mejor = null, nota = 1e9;
   for (let v = 0; v < 6 && L.length; v++) {
     const r = saca(L); L = L.filter(x => x !== r); const pon = [], ya = new Set();
     for (const g of r.ing) { const extra = o.mixto && g.op; let l = null; for (const n of g.niv) { l = n.filter(i => ok(i) && !ya.has(i) && (!extra || casa.has(i) || us[i])); if (o.mixto && g.niv.length > 1 && !l.some(i => casa.has(i)) && g.niv.flat().some(i => ok(i) && casa.has(i) && !ya.has(i))) continue; if (l.length) break; } if (!l || !l.length) { if (g.op) continue; pon.length = 0; break; }
@@ -334,8 +354,9 @@ function cocinaR(core, slot, T, o) {
       if (topeP(pon) < T.p * .82) lado(dulce ? ['huevo-entero', 'yogur-griego-natural', 'leche-entera', 'leche-semidescremada', 'requeson'] : base ? ['queso-panela', 'jamon-de-pavo', 'queso-fresco', 'frijol-negro-cocido', 'yogur-griego-natural', 'huevo-entero'] : ['frijol-negro-cocido', 'frijol-bayo-cocido', 'queso-panela', 'lenteja-cocida', 'huevo-entero', 'edamame'], 'P');
       for (let i = 0; i < 2 && topeK(pon) < T.k * 1.08; i++) lado(base ? (dulce || i ? FR : tiene('pan') ? FR : ['tortilla-de-maiz', 'pan-integral', 'bolillo']) : sinLeg ? (i || tiene('pan') ? FR : ['tortilla-de-maiz', 'pan-integral', 'bolillo', 'tostada-horneada']) : !pon.some(x => /arroz|pasta|papa/.test(x.f.id)) && !tiene('pan') ? ['arroz-blanco-cocido', 'tortilla-de-maiz', 'arroz-integral-cocido', 'papa-cocida'] : !tiene('leg') ? ['frijol-negro-cocido', 'frijol-bayo-cocido', 'frijol-peruano-cocido'] : FR, 'C');
     }
+    if (sano && slot !== 'colacion' && pon.reduce((a, x) => a + (/ver|fru/.test(x.f.c) ? (x.r || rango(x.f))[1] : 0), 0) < 150) lado(base ? FR : ['brocoli-cocido', 'calabacita-cocida', 'pepino', 'jitomate', 'nopal-cocido', 'zanahoria', 'ejote-cocido', 'lechuga', 'espinaca'], 'V');
     const aj = ajusta(pon, T), m = { slot, items: aj.map(x => ({ id: x.f.id, g: x.g, rol: x.rol, r: x.r })), falta: [], prep: '', rc: r.n }; completa(core, m);
-    const nuevos = o.mixto ? aj.filter(x => !casa.has(x.f.id) && !us[x.f.id]).length : 0, k = Math.abs(m.tot.k / T.k - 1), pr = slot === 'colacion' ? 0 : Math.max(0, .92 - m.tot.p / T.p), n = 3 * Math.max(0, k - .05) + 5 * pr + .28 * nuevos + (o.lam || 0) * m.costo / 9 + .5 * (us['r:' + r.n] || 0) + .12 * (us['f:' + r.fam] || 0) + o.rng() * .12;
+    const nuevos = o.mixto ? aj.filter(x => !casa.has(x.f.id) && !us[x.f.id]).length : 0, k = Math.abs(m.tot.k / T.k - 1), pr = slot === 'colacion' ? 0 : Math.max(0, .92 - m.tot.p / T.p), n = 3 * Math.max(0, k - .05) + 5 * pr + .28 * nuevos + (o.lam || 0) * m.costo / 9 + .5 * (us['r:' + r.n] || 0) + .12 * (us['f:' + r.fam] || 0) + (sano ? pocaV(core, m, { desayuno: .25, comida: .35, cena: .27 }[slot] || .13) : 0) + o.rng() * .12;
     if (n < nota) { nota = n; mejor = m; mejor.err = [k, pr]; } if (n < .16 && v > 0 && !o.lam && !o.mixto) break;
   }
   if (!mejor || (!o.una && (mejor.err[0] > .3 || mejor.err[1] > .3))) return null; delete mejor.err;
@@ -467,6 +488,20 @@ function pasos(core, m, prep) {
   return S;
 }
 const CRUDAS = ['jitomate-cherry', 'lechuga', 'pepino', 'jicama', 'rabano', 'arugula', 'germen-de-alfalfa', 'apio', 'jitomate', 'col-morada'];
+// cambió el objetivo: vuelve a medir cada plato por venir, con todo y proteína, y cambia solo el que ya no da
+function realinea(core, days, hoy, hecha, rng = Math.random) {
+  const q = { n: 0, nuevos: 0 }; if (!core.plan) return q; const rep = REPARTO[core.perfil.comidas] || REPARTO[4], fu = core.plan.fuente || 'mixto', pool = despensa(core, fu === 'casa' ? core.casa : undefined);
+  for (const d of core.plan.dias) {
+    if (d.f < hoy) continue; const T = meta(core, d.f, days[d.f]); d.k = T.k;
+    d.comidas.forEach((m, i) => {
+      if (hecha(m, d.f)) return; const t = parte(T, (rep.find(x => x[0] === m.slot) || [0, .25])[1]), antes = JSON.stringify(m.items), mal = z => Math.max(0, Math.abs(z.tot.k / t.k - 1) - .08) * 3 + (z.slot === 'colacion' ? 0 : Math.max(0, .93 - z.tot.p / t.p) * 5), l = m.items.map(x => ({ f: buscaId(core, x.id), rol: x.rol, ...(x.r ? { r: x.r } : {}) })); if (!l.length || l.some(x => !x.f)) return;
+      m.items = ajusta(l, t).map(x => ({ id: x.f.id, g: x.g, rol: x.rol, ...(x.r ? { r: x.r } : {}) })); completa(core, m); let u = mal(m), z = m;
+      if (u > .3 && !m.pasos) for (let v = 0; v < 6 && u > .1; v++) { const us = {}; core.plan.dias.forEach(y => y.comidas.forEach(c => { if (c.rc) us['r:' + c.rc] = 1; })); const c = armar(core, m.slot, t, { mixto: fu === 'mixto', pool, rng, lam: 0, usados: us, repite: .5, casa: fu === 'libre' ? [] : core.casa, peso: 2.5, solo: fu === 'casa' }); if (c && c.items.length && mal(c) < u - .05) { u = mal(c); z = c; } }
+      if (z !== m) { d.comidas[i] = z; q.nuevos++; q.n++; } else { if (u > .3) refuerza(core, m, t, rng, pool); if (JSON.stringify(m.items) !== antes) q.n++; }
+    });
+  }
+  return q;
+}
 const REPARTO = {
   3: [['desayuno', .3], ['comida', .4], ['cena', .3]],
   4: [['desayuno', .25], ['comida', .35], ['colacion', .13], ['cena', .27]],
@@ -475,7 +510,7 @@ const REPARTO = {
 const parte = (T, x) => ({ k: T.k * x, p: T.p * x, h: T.h * x, f: T.f * x });
 function planSemana(core, ini, o) {
   let mejor = null; const rep = REPARTO[core.perfil.comidas] || REPARTO[4];
-  for (const lam of [0, .04, .08, .15, .3, .6, 1.2, 2.5]) {
+  const barato = (core.perfil.metas || []).includes('ahorrar'); for (const lam of barato ? [.3, .6, 1.2, 2.5] : [0, .04, .08, .15, .3, .6, 1.2, 2.5]) {
     const enCasa = o.fuente === 'casa', rng = azar(o.seed + Math.round(lam * 1000)), usados = {}, pool = despensa(core, enCasa ? core.casa : undefined);
     const dias = [], vistos = {}; let total = 0; const pocos = enCasa || o.fuente === 'mixto';
     for (let i = 0; i < 7; i++) {
@@ -633,4 +668,4 @@ function ejemplo(core, hoy) {
   }
   return { core: { ...core, pesos, adj: 0, adjLog: [] }, days };
 }
-if (typeof module !== 'undefined') module.exports = { RECETAS, deReceta, pasosR, casi, refuerza, fuenteP, REPARTO, ponRitmo, seMueve, ACTIV, ENTRENOS, ritmoDe, simula, revisaTiempo, migraF, fuerza, pesoSano, sugiere, revisaMeta, plazo, llego, pesoProm, recalcula, nutr, gastoFormula, diaLibre, prom, totDia, gCat, edadHoy, pesoHoy, pesoMeta, cuentaPlato, rango, vasosMeta, vida, estadisticas, tapaHueco, ejemplo, cuentaPlato, iso, mas, entre, lunesDe, azar, meta, rumbo, armar, despensa, planSemana, compras, tendencia, juego, racha, pasos, piezas, permitido, buscaId, completa, parte, REPARTO, sesionesDe, kcSes, corto, misiones, aFecha, alergia, sustituye, contiene, ALERGENOS, alergiaNombre, recetario, haz };
+if (typeof module !== 'undefined') module.exports = { RECETAS, deReceta, pasosR, casi, refuerza, realinea, gramosP, fuenteP, REPARTO, ponRitmo, seMueve, ACTIV, ENTRENOS, ritmoDe, simula, revisaTiempo, migraF, fuerza, pesoSano, sugiere, revisaMeta, plazo, llego, pesoProm, recalcula, nutr, gastoFormula, diaLibre, prom, totDia, gCat, edadHoy, pesoHoy, pesoMeta, cuentaPlato, rango, vasosMeta, vida, estadisticas, tapaHueco, ejemplo, cuentaPlato, iso, mas, entre, lunesDe, azar, meta, rumbo, armar, despensa, planSemana, compras, tendencia, juego, racha, pasos, piezas, permitido, buscaId, completa, parte, REPARTO, sesionesDe, kcSes, corto, misiones, aFecha, alergia, sustituye, contiene, ALERGENOS, alergiaNombre, recetario, haz };
