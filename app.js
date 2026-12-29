@@ -793,6 +793,12 @@ function vGente() {
 
 let SOp = { racha: true, logros: true }, RT = { tipo: 'reg', dias: 7, modo: 'cada' };
 const RMETA = { reg: 1, ver: 400, ent: .5, agu: 1, pro: .8 };
+// salir del tutorial pide dos toques separados, para no quitarlo por accidente
+function saleTour(b) {
+  if (!b.classList.contains('sal')) return finTour(1); const t = Date.now();
+  if (b._t && t - b._t < 700) return; if (b._t && t - b._t < 4500) return finTour(1);
+  b._t = t; b.textContent = '¿Salir del tutorial? Toca otra vez'; b.classList.add('seg2'); setTimeout(() => { b._t = 0; b.textContent = 'Salir'; b.classList.remove('seg2'); }, 4500);
+}
 function pintaReto() { abre('Nuevo reto', `<label for="rn">Nombre<input id="rn" data-i="rn" maxlength="50" placeholder="Semana sin saltarnos el desayuno" value="${esc(RT.n || '')}"></label><div class="pila"><b>¿Qué se cuenta?</b><div class="chips">${Object.entries(TIPOS).map(([t, [n]]) => chip('rTipo', t, n, RT.tipo === t)).join('')}</div></div><div class="pila"><b>Duración</b>${seg('rDias', [[7, '7 días'], [14, '14 días'], [21, '21 días']], RT.dias)}</div><div class="pila"><b>Meta</b>${seg('rModo', [['cada', 'Cada quien'], ['grupo', 'Entre todos']], RT.modo)}<div class="fila"><input id="rm" type="number" inputmode="numeric" min="1" value="${Math.round(RMETA[RT.tipo] * RT.dias * (RT.modo === 'grupo' ? 3 : 1))}" aria-label="Meta"><span>${TIPOS[RT.tipo][1]}</span></div></div>`, btn('rOk', 'Crear reto')); }
 
 /* ---------- Yo ---------- */
@@ -1277,7 +1283,7 @@ function descubreVe(id) { // lleva a la función y la explica ahí mismo
 function tour() { if (!core.perfil) return; if (hoja.open) return cierra(tour); if (tab !== 'hoy') A.tab('hoy'); if (F !== hoy) { F = hoy; pinta(); } K.platos = []; K.falta = []; K.q = ''; K.cats = []; K.paso = 1; alFin = null; arranca(PASEO); }
 function muestra(txt) {
   const p = RUTA[TO.i]; TO.base = core.casa.length; vista.scrollTop = 0;
-  $('.globo').innerHTML = `<div class="nm">${numiC(G().etapa, { gesto: ['feliz', 'guino', 'wow'][TO.i % 3] })}</div><div class="crece pila" style="gap:10px"><p id="gt">${p.t}</p><div id="gx" class="pila" style="gap:10px">${p.extra ? p.extra() : ''}${p.n ? `<div class="pro">${'<i></i>'.repeat(p.n)}</div>` : ''}${p.ok ? btn('', p.ok, 'b m', 'data-g="sig"').replace('data-a=""', '') : ''}</div><div class="fila entre"><span class="ptos" aria-label="Paso ${TO.i + 1} de ${RUTA.length}">${RUTA.length < 2 ? '' : RUTA.map((_, j) => `<i class="${j <= TO.i ? 'y' : ''}"></i>`).join('')}</span><button class="x" data-g="salta" style="font-size:14px;padding:0 6px">${RUTA.length < 2 ? 'Cerrar' : 'Saltar'}</button></div></div>`;
+  $('.globo').innerHTML = `<div class="nm">${numiC(G().etapa, { gesto: ['feliz', 'guino', 'wow'][TO.i % 3] })}</div><div class="crece pila" style="gap:10px"><p id="gt">${p.t}</p><div id="gx" class="pila" style="gap:10px">${p.extra ? p.extra() : ''}${p.n ? `<div class="pro">${'<i></i>'.repeat(p.n)}</div>` : ''}${p.ok ? btn('', p.ok, 'b m', 'data-g="sig"').replace('data-a=""', '') : ''}</div><div class="fila entre"><span class="ptos" aria-label="Paso ${TO.i + 1} de ${RUTA.length}">${RUTA.length < 2 ? '' : RUTA.map((_, j) => `<i class="${j <= TO.i ? 'y' : ''}"></i>`).join('')}</span><button class="x${RUTA.length < 2 ? '' : ' sal'}" data-g="salta" style="font-size:14px;padding:0 6px">${RUTA.length < 2 ? 'Cerrar' : 'Salir'}</button></div></div>`;
   $('.globo').classList.remove('pop'); $('.globo').offsetWidth; $('.globo').classList.add('pop'); TO.t0 = Date.now();
 }
 function sigueFoco() {
@@ -1297,7 +1303,7 @@ function tras(a) { // se llama después de cada acción real de la app
 document.addEventListener('click', e => { // durante el tutorial solo responde lo que Numi señala
   if (!TO) return; const p = RUTA[TO.i], z = $(p.el);
   if (e.target.closest('.globo')) {
-    const g = e.target.closest('[data-g]'), c = e.target.closest('[data-t]'); if (g) { e.stopPropagation(); return g.dataset.g === 'salta' ? finTour(1) : siguiente(); }
+    const g = e.target.closest('[data-g]'), c = e.target.closest('[data-t]'); if (g) { e.stopPropagation(); return g.dataset.g === 'salta' ? saleTour(g) : siguiente(); }
     if (c) { e.stopPropagation(); const f = buscaId(null, c.dataset.t), t = TO.i; suelta([f]); setTimeout(() => document.querySelectorAll('.sec').forEach((s, i) => s.style.transform = `scale(${[.62, .7, .55][i]})`), 520); $('.nm svg').classList.add('brinca'); $('#gt').textContent = f.id === 'manzana' ? '¡Crujiente! Mira cómo se llena. Esto fue de mentiras, tu día sigue igual.' : f.id === 'huevo-entero' ? '¡Con todo y yema! Mira cómo se llena. Esto fue de mentiras, tu día sigue igual.' : '¡Con todo! Mira cómo se llena. Esto fue de mentiras, tu día sigue igual.'; $('#gx').innerHTML = '<button class="b m" data-g="sig">¿Y ahora?</button>'; setTimeout(() => { if (TO && TO.i === t) mueveSec(); }, 2600); }
     return;
   }
