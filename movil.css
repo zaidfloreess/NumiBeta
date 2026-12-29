@@ -21,4 +21,4 @@ dialog{max-height:calc(100% - var(--sup) - 12px)!important}
 #instala{position:fixed;inset:0;z-index:98;overflow-y:auto;background:var(--cielo);color:#fff;text-align:center;padding:calc(28px + var(--sup)) 20px calc(24px + var(--inf))}#instala>div{max-width:420px;margin:auto;display:grid;gap:14px;justify-items:center}#instala img{border-radius:22px}#instala .tarj{width:100%;color:var(--ink);text-align:start;padding:20px}#instala .v{font-size:14px}#instala [hidden]{display:none}
 
 /* iPhone con franja abajo */
-html.corta{--inf:0px!important;background:var(--bg)}html.corta #tabs{padding-bottom:4px}html.corta .pie{padding-bottom:14px}
+html.corta{--inf:0px!important;background:var(--bg)}html.corta body{background:var(--bg)}html.corta #app{background:var(--fondo)}html.corta #tabs{padding-bottom:4px}html.corta .pie{padding-bottom:14px}
