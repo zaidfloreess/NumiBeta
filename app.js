@@ -1174,9 +1174,9 @@ const GRAVE = /vomit|atracon|purg|laxante|\bayun|suicid|matar|hacerme dan|culpa|
 const PALABRAS = new Set('a al algo ahi ahora ahorita aun ay bien bueno buenas casa cena cenar ceno colacion com come comer comida comido como con cual cuales cuanta cuantas cuanto cuantos dame de debo del desayunar desayuno desayune dia dias dime el en entonces es esta estas este esto facil faciles falta faltan faltaba favor gramos haz hazme hacer hago hay hoy idea ideas la las le lleva llevo lo los manana me meta mi minuto minutos mis momento necesito noche numi o oye opcion opciones para pa pero pieza piezas plato por porfa porfavor porfis pues puede puedo podria preparar preparo que queda quedan quiero rapida rapidas rapido rapidos rato receta recomienda recomiendas recomiendame restan se si sobra snack su sugiere sugieres sugiereme tarde te tengo tiene tienen todavia tomar total trae traen un una unas uno unos voy y ya yo'.split(' '));
 const limpia = q => sinAcento(q).replace(/[^a-z0-9ñ%/ ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const sobra = (s, ...quita) => quita.reduce((t, r) => t.replace(new RegExp(`\\b(?:${r.source})\\b`, 'g'), ' '), s).split(' ').filter(w => w && !PALABRAS.has(w) && !/^\d+$/.test(w));
-const raizP = w => w.length > 4 ? w.replace(/(ces)$/, 'z').replace(/(?<=[aeiou])s$/, '').replace(/(?<=[^aeiou])es$/, '') : w.replace(/(?<=[aeiou])s$/, '');
+const raizP = w => w.length > 4 ? w.replace(/ces$/, 'z').replace(/s$/, '').replace(/e$/, '') : w.replace(/(?<=[aeiou])s$/, '');
 const RARO = /jaiba|quelite|cuscus|bruselas|bulgur|borrego|castilla|tortilla-de-nopal|aceite-de-(aguacate|canola)|seitan|pulpo|calamar|higado|tempeh|texturizad|polvo|esparrago|germen|pozolero|alcachofa|ostion|huitlacoche|atun-fresco|cambray/;
-const COMUN = { pollo: 'pechuga-de-pollo-cocida', pechuga: 'pechuga-de-pollo-cocida',  res: 'bistec-de-res-cocido', carne: 'bistec-de-res-cocido', huevo: 'huevo-entero', arroz: 'arroz-blanco-cocido', frijol: 'frijol-negro-cocido', atun: 'atun-en-agua-drenado', leche: 'leche-semidescremada', pizza: 'pizza-de-queso', sushi: 'rollo-de-sushi', chilaquile: 'chilaquiles-con-pollo', refresco: 'refresco-de-cola', coca: 'refresco-de-cola', pan: 'pan-integral', tortilla: 'tortilla-de-maiz', salmon: 'salmon-cocido', camaron: 'camaron-cocido', avena: 'avena-en-hojuelas', papa: 'papa-cocida', yogur: 'yogur-griego-natural' };
+const COMUN = { pollo: 'pechuga-de-pollo-cocida', pechuga: 'pechuga-de-pollo-cocida',  res: 'bistec-de-res-cocido', carne: 'bistec-de-res-cocido', huevo: 'huevo-entero', arroz: 'arroz-blanco-cocido', frijol: 'frijol-negro-cocido', atun: 'atun-en-agua-drenado', lech: 'leche-semidescremada', pizza: 'pizza-de-queso', sushi: 'rollo-de-sushi', chilaquil: 'chilaquiles-con-pollo', refresco: 'refresco-de-cola', coca: 'refresco-de-cola', pan: 'pan-integral', tortilla: 'tortilla-de-maiz', salmon: 'salmon-cocido', camaron: 'camaron-cocido', avena: 'avena-en-hojuelas', papa: 'papa-cocida', yogur: 'yogur-griego-natural' };
 let NOMF = null;
 /** Alimento que menciona la frase: gana el nombre más completo. Devuelve también las palabras que usó. */
 function alimentoEn(s) {
@@ -1188,7 +1188,7 @@ function alimentoEn(s) {
   if (!m) return null; const u = new Set(m.w); return { f: m.f, resto: s.split(' ').filter(w => !u.has(raizP(w))).join(' ') };
 }
 const g0 = x => N(x), linea = (f, g) => { const n = nutr(f, g), z = f.u ? Math.round(g / f.u * 2) / 2 : 0; return `- **${N(g)} g de ${corto(f).toLowerCase()}**${z >= 1 && Math.abs(z * f.u - g) < 2 ? ` (${piezas(f, g)})` : ''}`; };
-const pintaPlato = m => `**${m.n}** · ${N(m.tot.k)} kcal, ${N(m.tot.p)} g de proteína\n${m.items.map(x => linea(buscaId(core, x.id), x.g)).join('\n')}`;
+const pintaPlato = m => `**${m.n}** · ${N(m.tot.k)} kcal, ${N(m.tot.p)} g de proteína\n${m.items.map(x => linea(buscaId(core, x.id), x.g) + (core.casa.length >= 3 && !tengo(x.id) ? NOLO : '')).join('\n')}`;
 const RAPIDOS = f => ['lac', 'fru', 'pan', 'hue', 'gra', 'beb'].includes(f.c) || (f.c === 'cer' && f.t.includes('d')) || /atun|jamon/.test(f.id);
 const meHace = T => { const t = totDia(dia(F)); return { k: T.k - t.k, p: T.p - t.p, h: T.h - t.h, f: T.f - t.f, ya: t }; };
 
@@ -1198,12 +1198,12 @@ function queComo(s) {
   let M = ob, intro = ''; const poco = !libre && r.k < Math.min(180, ob.k * .5);
   if (poco) { M = parte(T, Math.max(.08, 170 / T.k)); intro = 'Ya estás muy cerca de tu meta de hoy. Si tienes hambre, come algo ligero, no pasa nada.\n\n'; }
   else if (!libre && slot === 'cena' && r.k < ob.k * 1.5) { M = { k: r.k, p: Math.max(10, r.p), h: Math.max(10, r.h), f: Math.max(5, r.f) }; intro = `Te quedan **${N(r.k)} kcal** y ${N(Math.max(0, r.p))} g de proteína.\n\n`; }
-  const sl = poco ? 'colacion' : slot, casa = core.casa.length >= 3; let pool = casa ? despensa(core, core.casa) : despensa(core).filter(f => !RARO.test(f.id)); if (rapido) { const z = pool.filter(RAPIDOS); if (z.length >= 3) pool = z; }
+  const sl = poco ? 'colacion' : slot, casa = core.casa.length >= 3, solo = pideRefri(s) === 'solo'; if (solo && !casa) return 'Para hacerlo solo con tu refri necesito saber qué tienes. Marca al menos 3 cosas en **Cocina** y te lo armo con eso.'; let pool = casa ? despensa(core, core.casa) : despensa(core).filter(f => !RARO.test(f.id)); if (rapido) { const z = pool.filter(RAPIDOS); if (z.length >= 3) pool = z; }
   const rng = azar(Date.now() % 1e9), us = {}, vis = new Set(), L = [];
-  for (let i = 0; i < 30 && L.length < 2; i++) { const m = armar(core, sl, M, { pool, rng, usados: us, repite: .1, solo: true, prep: '' }); if (!m) break; const k = firma(m); if (vis.has(k) || m.items.some(x => { const f = buscaId(core, x.id); return !f || !permitido(core, f); })) continue; vis.add(k); L.push(m); }
+  for (let i = 0; i < 30 && L.length < 2; i++) { const m = armar(core, sl, M, { pool, rng, usados: us, repite: .1, solo: true, prep: '' }); if (!m) break; const k = firma(m); if (vis.has(k) || casa && m.items.some(x => !tengo(x.id)) || m.items.some(x => { const f = buscaId(core, x.id); return !f || !permitido(core, f); })) continue; vis.add(k); L.push(m); }
   if (!L.length) return null;
-  const pd = core.plan && core.plan.dias.find(x => x.f === F), pl = !poco && !rapido && pd && pd.comidas.find(m => m.slot === slot && !conAlergia(m).length);
-  return `${intro}${pl ? `En tu plan hoy toca ${pintaPlato(pl)}\n\nO si prefieres otra cosa:\n\n${pintaPlato(L[0])}` : L.map(pintaPlato).join('\n\n')}${casa ? '' : '\n\nMarca en Cocina lo que tienes en casa y te lo armo con eso.'}`;
+  const pd = core.plan && core.plan.dias.find(x => x.f === F), pl = !poco && !rapido && pd && pd.comidas.find(m => m.slot === slot && !conAlergia(m).length && !(solo && meFalta(m).length)), fuera = pl ? meFalta(pl) : [];
+  return `${intro}${pl ? `En tu plan hoy toca ${pintaPlato(pl)}\n\n${fuera.length ? 'O esta, solo con lo que tienes en tu refri:' : 'O si prefieres otra cosa:'}\n\n${pintaPlato(L[0])}` : L.map(pintaPlato).join('\n\n')}${casa ? pl ? '' : '\n\nTodo está en tu refri.' : '\n\nMarca en Cocina lo que tienes en casa y te lo armo con eso.'}`;
 }
 
 function comoVoy(s) {
@@ -1265,40 +1265,97 @@ function rapida(q) {
   if (a && !sobra(a.resto, /tantas?|tantos?|aportan?|son|\bg\b|\bgr\b|\bdos\b|\btres\b|\bcuatro\b|media|medio/g).length) { const t = valores(a.resto, a.f); return t && { t }; }
   a = /^(si )?(puedo|podria|se puede|esta bien|es malo) (comer|cenar|desayunar|tomar)(me)?\b/.test(s) && alimentoEn(s);
   if (a && !/cervez|vino|tequila|mezcal|alcohol|energ|cafe/.test(s) && !sobra(a.resto, /malo|podria|comerme|cenarme/g).length) return { t: puedoComer(a.f) };
+  if (pideRefri(s) === 'solo' && /^(y |oye |numi )*(que|dame|hazme|sugiere\w*|recomiend\w*|algo|ideas?|quiero)\b/.test(s) && !/cuant|por que|porque|cuando|semana/.test(s) && !sobra(s, /solo|solamente|nada|unicamente|refri|refrigerador|nevera|despensa|cocina|cocino|cocinar|ingredientes|cosas|tenga|haya|usa|usando|mas|almuerzo|almorzar|merienda|botana|cenas|desayunos|comidas/g).length) { const t = queComo(s); if (t) return { t, ...(core.casa.length >= 3 ? {} : { b: ['Marcar lo que tengo', 'cocina'] }) }; }
   if (/^(y |oye |numi |dame |hazme |sugiere\w* |recomiend\w* |quiero |una? |algo )*(que|algo|idea|ideas|opciones|receta|un desayuno|una cena|una comida|una colacion|desayuno|cena|colacion|snack)\b/.test(s) && /\b(cen\w*|com(o|er|ida)|desayun\w*|almuerzo|almorzar|colacion|snack|botana|merienda|antojo)\b/.test(s) && !/cuant|por que|porque|cuando|\bno\b|\bsin\b/.test(s) && !sobra(s, /almuerzo|almorzar|botana|merienda|ligero|ligera/g).length) { const t = queComo(s); return t && { t }; }
   return null;
 }
 return rapida;
 })();
 
+/* ---------- lo que propone el chat contra lo que hay en el refri ---------- */
+const NOLO = ' (no lo tienes)';
+// 'solo': pidió usar nada más lo que tiene. 'libre': dijo que sí puede comprar
+function pideRefri(t) {
+  const s = sinAcento(t);
+  if (/\b(solo|solamente|nada mas|unicamente|puras?|puros?)\b[^.?!]{0,40}\b(tengo|hay|haya|refri\w*|nevera|casa|despensa)\b|\b(con|de) (lo|las cosas|los ingredientes|eso|esto) (que )?(ya )?(tengo|hay|haya|tenga)\b|\b(con|de|en) (mi|el|la|lo de mi|lo del) ?(refri\w*|nevera|despensa)\b|\bsin (tener que )?(comprar|salir|ir (al super|a la tienda))|\bno (quiero|puedo|voy a|tengo (dinero )?para) (comprar|salir|ir al super)|lo que (haya|hay|tengo|tenga) en (mi |el |la )?(refri|casa|cocina|despensa)/.test(s)) return 'solo';
+  return /\b(si )?(puedo|voy a|quiero) (comprar|ir al super)|aunque no l[oa]s? tenga|no importa si (no )?(l[oa]s? )?(tengo|compro)|que (compro|me falta comprar)|lista del super/.test(s) ? 'libre' : '';
+}
+const modoRefri = h => { for (let i = h.length - 1; i >= 0; i--) if (h[i].r === 'user') { const m = pideRefri(h[i].t); if (m) return m; } return ''; };
+const PROPON = /\b(que|algo|ideas?|opciones|receta|hazme|dame|sugier\w*|recomiend\w*|propon\w*|arma\w*|prepar\w*|cocin\w*)\b[^?.]*\b(cen\w*|com(o|er|ida|idas)|desayun\w*|almuerzo|almorzar|colacion\w*|snack|botana|merienda|antojo|preparo|preparar|cocin\w*|hago|hacer|receta|menu|platillo|refri|lonche?|licuado|ensalada|sopa)\b/;
+const RAIZ = w => w.length > 4 ? w.replace(/ces$/, 'z').replace(/s$/, '').replace(/e$/, '') : w;
+const VACIAS = /^(de|del|con|en|la|el|los|las|al|a|y|o|un|una|unos|unas|cocid[oa]|natural|fresc[oa]|picad[oa]|rallad[oa]|entero|entera)$/, BASICO = /^(sal|agua|pimienta|ajo|limon|especia|hielo|vinagre)$/;
+const suelta1 = t => sinAcento(t).replace(/[^a-z0-9ñ ]+/g, ' ').split(/\s+/).filter(Boolean), partes = t => suelta1(t).map(RAIZ);
+let IDX = null;
+function indiceF() {
+  const L = todos(core); if (IDX && IDX.n === L.length) return IDX; const pri = new Set(), l = L.map(f => ({ f, w: partes(corto(f)).filter(w => !VACIAS.test(w)) })).filter(x => x.w.length);
+  l.forEach(x => { if (x.f.c !== 'mex' && x.w[0].length > 3 && !/^(proteina|grasa|fibra|bebida|salsa|agua|crema|molida|filet)$/.test(x.w[0])) pri.add(x.w[0]); }); return IDX = { n: L.length, l: l.sort((a, b) => b.w.length - a.w.length), pri };
+}
+// alimentos que nombra un texto: el nombre más completo gana; si solo dice "queso" o "pollo", cuenta cualquiera que tengas
+function alimentosDe(t, desde) {
+  const { l, pri } = indiceF(), R = suelta1(t), T = R.map(RAIZ), out = [];
+  for (let i = desde || 0; i < T.length; i++) {
+    if (VACIAS.test(T[i])) continue; let m = null, fin = i;
+    for (const x of l) { if (x.w[0] !== T[i]) continue; let k = i, z = 0; while (z < x.w.length && k < T.length) { if (T[k] === x.w[z]) z++; else if (!VACIAS.test(T[k])) break; k++; } if (z === x.w.length) { m = x; fin = k - 1; break; } }
+    if (m) out.push({ f: m.f, w: m.w }); else if (pri.has(T[i])) out.push({ w: [T[i]], n: R[i] }); i = Math.max(i, fin);
+  }
+  return out;
+}
+const enCasa = x => BASICO.test(x.w[0]) && x.w.length === 1 || !!x.f && tengo(x.f.id) || x.w.length === 1 && core.casa.some(i => { const f = buscaId(core, i); return f && partes(f.n).includes(x.w[0]); });
+const CANT = /\d+(?:[.,]\d+)?\s?(?:g|gr|gramos|ml|mililitros|piezas?|tazas?|cucharad\w*|cdas?|cditas?|rebanadas?|latas?)\b/i;
+/** Revisa la respuesta de la IA contra el refri: marca cada ingrediente que falta y quita marcas equivocadas. */
+function revisaRefri(txt0, q) {
+  const limpio = txt0.replace(/ ?[*_]*\((?:no (?:l[oa]s? )?tienes?|no est[aá]n? en tu refri|te falta|te faltar[ií]an?)[^)]*\)[*_]*/gi, ''); if (!core.casa.length) return { t: limpio, l: [], n: 0 };
+  const suyos = PROPON.test(sinAcento(q)) ? [] : alimentosDe(q).map(x => x.w.join(' ')), vis = new Map(); let n = 0;
+  const t = limpio.split('\n').map(r => {
+    const m = CANT.exec(r); if (!m) return r; const lista = /^\s*([-*•]|\d+[.)])\s/.test(r); let L;
+    if (lista) L = alimentosDe(r.replace(/\((?!no)[^)]*\)/g, ' ').split(/\b(?:en lugar de|en vez de|sin)\b/)[0]).slice(0, 4);
+    else { L = []; for (const c of r.matchAll(new RegExp(CANT.source, 'gi'))) { const z = r.slice(c.index + c[0].length, c.index + c[0].length + 46).split(/[,.;:(]/)[0], a = alimentosDe(z); if (a[0] && partes(z).slice(0, 4).includes(a[0].w[0])) L.push(a[0]); } }
+    L = L.filter(x => !suyos.includes(x.w.join(' '))); if (!L.length) return r; n += L.length; const no = L.filter(x => !enCasa(x)); no.forEach(x => vis.set(x.w.join(' '), x)); if (!no.length) return r;
+    return lista ? r.replace(/\s*$/, '') + (L.length > 1 ? ` (no tienes ${no.map(x => nomX(x)).join(' ni ')})` : NOLO) : r;
+  }).join('\n');
+  return { t, l: [...vis.values()], n };
+}
+const nomX = x => x.f ? corto(x.f).toLowerCase() : x.n;
+/** Datos de la guía que tocan esta pregunta, para que la IA no conteste de oídas. */
+const TCA = /atracon|vomit(o|ar|e) (lo que|despues|la comida|para)|provoc\w* el vomito|laxante|purga|odio mi cuerpo|dejar de comer|no comer nada|suicid|hacerme dan/;
+function saberDe(q, antes = '') {
+  const s = sinAcento(q), p = core.perfil, sinPeso = p.emb || !pesoSano(p, hoy); if (TCA.test(s)) return '';
+  const pun = t => SABER.map(([r, d, x], i) => ({ i, d, x, n: [...t.matchAll(new RegExp(r.source, 'g'))].reduce((a, m) => a + m[0].length, 0) })).filter(y => y.n && !(y.x && sinPeso)).sort((a, b) => b.n - a.n || a.i - b.i);
+  let l = pun(s); if (!l.length && s.length < 60) l = pun(sinAcento(antes)); return l.slice(0, PROPON.test(s) ? 2 : 3).map(y => '- ' + y.d).join('\n');
+}
+
 /* ---------- asistente ---------- */
 let CH = [], escribe = false; const PUNTOS = '<span class="puntos"><i></i><i></i><i></i></span>';
-const PRE = ['¿Qué ceno con lo que me falta hoy?', '¿Con qué cambio el pollo?', 'Hazme un desayuno de 5 minutos', '¿Qué como antes de entrenar?', 'Ayúdame a organizar mis comidas de la semana'];
-const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^#+\s*(.+)$/gm, '<b>$1</b>').replace(/^[-*] /gm, '• ');
-function ctx() {
+const PRE = ['¿Qué ceno con lo que me falta hoy?', 'Hazme algo solo con lo que tengo en mi refri', '¿Con qué cambio el pollo?', 'Hazme un desayuno de 5 minutos', '¿Me sirve la creatina?', '¿Cómo llego a mi proteína sin gastar tanto?'];
+const md = s => esc(s).replace(/ ?\((no lo tienes|no tienes [^)]{2,80})\)/g, ' <i class="nolo">$1</i>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^#+\s*(.+)$/gm, '<b>$1</b>').replace(/^[-*] /gm, '• ');
+const reglaRefri = m => !core.casa.length ? 'REFRI: no ha marcado lo que tiene en casa. No supongas que tiene algo. Si propones comida, dile en una frase que marque su refri en Cocina para usar lo suyo.' : m === 'solo' ? 'REFRI: pidió usar SOLO lo que tiene. Usa únicamente alimentos de la lista "En casa", más agua, sal y pimienta. No menciones ningún otro ingrediente, ni como opcional. Si con eso no alcanza para lo que pide, dilo claro y da la mejor opción con lo que hay.' : `REFRI: ${m === 'libre' ? 'dijo que sí puede comprar. Puedes usar otros alimentos,' : 'propón primero con lo que está en "En casa". Usa otro alimento solo si de verdad mejora la respuesta,'} y escribe "(no lo tienes)" junto a cada ingrediente que no esté en esa lista. Nunca digas que tiene algo que no está en la lista.`;
+function ctx(modo, sabe) {
   const d = dia(F), T = meta(core, F, d), t = totDia(d), pd = core.plan && core.plan.dias.find(x => x.f === F), w = tendencia(core, hoy), p = core.perfil;
   return `Eres Numi, asistente de nutrición dentro de una app mexicana. Hablas español de México, ${{ t: 'con un tono tierno y paciente', b: 'con humor ligero y juguetón', c: 'como un entrenador motivador' }[TONO()]}, directo y breve (máximo 130 palabras salvo que pidan un plan). Da siempre gramos exactos de cada ingrediente, nunca solo "una porción" o "1 tortilla". Usa listas con "- " y negritas con ** cuando ayuden.
 Si hay ALIMENTOS PROHIBIDOS, nunca sugieras esos alimentos ni sus derivados y recuerda leer la etiqueta cuando sea un producto empaquetado.
-Cuando propongas comida usa lo que tiene en casa. Si hace falta algo más, dilo aparte como "te faltaría".
+Primero contesta lo que preguntó y después, en una frase, el porqué. Explica con palabras sencillas y adapta el consejo a su objetivo, a lo que ya comió hoy y a sus gustos. Si no estás seguro de un dato o depende de la persona, dilo; no inventes cifras ni estudios.
+${reglaRefri(modo)}
 Reglas: no diagnostiques ni ajustes medicamentos. Ante enfermedad, embarazo, lactancia o síntomas, dirige a un profesional. ${p.emb || !pesoSano(p, hoy) ? 'No le des metas de calorías ni de peso. ' : 'Al bajar de peso, máximo 1% por semana; al subir, 0.5%. '}Habla del peso con empatía, sin culpa ni juicios. Si pregunta por su peso ideal, su peso meta o en cuánto tiempo llega, dile que lo vea en Perfil, en Tu objetivo; nunca apoyes bajar de un peso saludable. Nunca sugieras menos de ${T.piso} kcal al día, ayunos largos, "detox", ni compensar comida con ejercicio o ayuno. Si la persona cuenta atracones, vómito provocado, restricción fuerte o mucha culpa por comer, deja los números y los consejos de comida, responde con calidez y anímala a hablar con alguien de confianza y un profesional de la salud. No finjas haber guardado nada en la app. No pongas fuentes ni enlaces.
 Meta de agua: ${vM()} vasos de 250 ml; lleva ${d.agua || 0}.
 Objetivos: ${objs()}. ${restrIA()}. Comidas al día: ${p.comidas}.
 Hoy (${nomDia(F)}): meta ${T.k} kcal, P ${T.p}, C ${T.h}, G ${T.f}; ${T.ses.length ? 'entrena ' + T.ses.map(s => s.t + ' ' + s.min + ' min').join(' y, en otra sesión, ') : 'descansa'}${d.real ? '; hoy es día libre (' + d.real + '): no le des metas de calorías' : ''}. Lleva ${N(t.k)} kcal, P ${N(t.p)}, C ${N(t.h)}, G ${N(t.f)}. Comió: ${(d.e || []).map(e => `${e.n} ${N(e.g)} g`).join(', ') || 'nada registrado'}.
-En casa: ${core.casa.map(i => (buscaId(core, i) || {}).n).filter(Boolean).join(', ') || 'no lo ha marcado'}.${pd ? ' Plan de hoy: ' + pd.comidas.map(m => SLOTS[m.slot] + ': ' + m.n).join('; ') + '.' : ''} Presupuesto: ${din(core.pres.monto)} por ${core.pres.per}.${false ? (e => ` Su meta sale de "Aprende de mí" (peso en ayunas y lo que come), no de la fórmula. ${e.listo ? `Gasto calculado: ${N(e.gasto)} kcal al día, margen ${N(e.sd)}.` : `Aún aprendiendo: ${e.n} de 6 pesos en ayunas.`}`)(estA()) : ''}${resumenE()}`;
+En casa: ${core.casa.map(i => (buscaId(core, i) || {}).n).filter(Boolean).join(', ') || 'no lo ha marcado'}.${pd ? ' Plan de hoy: ' + pd.comidas.map(m => SLOTS[m.slot] + ': ' + m.n).join('; ') + '.' : ''} Presupuesto: ${din(core.pres.monto)} por ${core.pres.per}.${false ? (e => ` Su meta sale de "Aprende de mí" (peso en ayunas y lo que come), no de la fórmula. ${e.listo ? `Gasto calculado: ${N(e.gasto)} kcal al día, margen ${N(e.sd)}.` : `Aún aprendiendo: ${e.n} de 6 pesos en ayunas.`}`)(estA()) : ''}${resumenE()}${sabe ? `\nDatos revisados para esta pregunta (úsalos si vienen al caso, con tus palabras, sin decir que tienes una guía):\n${sabe}` : ''}`;
 }
 function abreChat() {
   abre('Pregúntale a Numi', `<div id="cmsgs" class="pila" aria-live="polite">${pintaCh()}</div>`, `<form id="cform" class="fila crece"><input id="ct" autocomplete="off" placeholder="Escribe tu pregunta" aria-label="Tu pregunta" maxlength="600"><button class="b" style="flex:none">Enviar</button></form>`); const c = $('.cuerpo'); c.scrollTop = c.scrollHeight;
 }
-const pintaCh = () => CH.length ? CH.map((m, i) => `<div class="msg ${m.r === 'user' ? 'yo' : 'nu'}" id="m${i}">${m.r === 'user' ? esc(m.t) : m.t ? md(m.t) : PUNTOS}</div>${m.l && i === CH.length - 1 ? `<div class="chips" data-k="mas">${m.b ? chip('irPlan', m.b[1], m.b[0]) : ''}${sample ? chip('preIA', '', 'Preguntarle a la IA') : ''}</div>` : ''}`).join('') : `<button data-a="mimo" class="nchat" aria-label="Numi">${numiYo(G().etapa, { vivo: 1 })}</button><p style="text-align:center">Ya sé tu meta, lo que llevas hoy y lo que tienes en casa.</p><div class="chips" style="justify-content:center">${PRE.map(q => chip('pre', q, q, false)).join('')}</div>`;
+// debajo de cada propuesta: qué falta en el refri, o que todo está en casa
+const pieRefri = (m, i) => { const u = i === CH.length - 1 && !escribe; if (m.f && m.f.length) return `<div class="refr" data-k="rf${i}"><div><b>${m.solo ? 'Ojo, esto no está en tu refri' : 'No está en tu refri'}:</b> ${esc(m.f.map(x => x.n).join(', '))}</div>${u ? `<div class="chips">${chip('chSolo', '', m.solo ? 'Cambiarlo por lo que tengo' : 'Hazlo solo con mi refri')}${m.f.some(x => x.id) ? chip('chTengo', String(i), m.f.length > 1 ? 'Sí los tengo' : 'Sí lo tengo') : ''}</div>` : ''}</div>`; if (m.ok) return `<div class="refr ok" data-k="rf${i}">${ic('ok')}Todo está en tu refri</div>`; return m.mar && u ? `<div class="chips">${chip('irPlan', 'cocina', 'Marcar lo que tengo')}</div>` : ''; };
+const pintaCh = () => CH.length ? CH.map((m, i) => `<div class="msg ${m.r === 'user' ? 'yo' : 'nu'}" id="m${i}">${m.r === 'user' ? esc(m.t) : m.t ? md(m.t) : PUNTOS}</div>${m.r === 'user' ? '' : pieRefri(m, i)}${m.l && i === CH.length - 1 ? `<div class="chips" data-k="mas">${m.b ? chip('irPlan', m.b[1], m.b[0]) : ''}${sample ? chip('preIA', '', 'Preguntarle a la IA') : ''}</div>` : ''}`).join('') : `<button data-a="mimo" class="nchat" aria-label="Numi">${numiYo(G().etapa, { vivo: 1 })}</button><p style="text-align:center">Ya sé tu meta, lo que llevas hoy y lo que tienes en casa.</p><div class="chips" style="justify-content:center">${PRE.map(q => chip('pre', q, q, false)).join('')}</div>`;
 const baja = () => { const c = $('.cuerpo'); if (c) c.scrollTop = c.scrollHeight; };
 async function pregunta(q, ia) {
   q = q.trim(); if (!q || escribe) return; const r0 = ia ? null : rapida(q);
   if (r0) { CH.push({ r: 'user', t: q }, { r: 'assistant', t: r0.t, l: 1, q, b: r0.b }); $('#cmsgs').innerHTML = pintaCh(); baja(); return; }
   pendQ = ''; if (!sample) return; let paso = false; conIA(() => { paso = true; if (!$('#cmsgs')) { tituloH = ''; abreChat(); setTimeout(() => pregunta(q, 1), 60); paso = false; } }); if (!paso) return;
   escribe = true; CH.push({ r: 'user', t: q }, { r: 'assistant', t: '' }); const i = CH.length - 1; $('#cmsgs').innerHTML = pintaCh(); const c = $('.cuerpo'); c.scrollTop = c.scrollHeight; ctrl = new AbortController();
-  const h = CH.slice(0, -1).slice(-9); while (h.length && h[0].r !== 'user') h.shift(); const ms = h.map((m, j) => ({ role: m.r, content: (j ? '' : ctx() + '\n\nMensaje de la persona: ') + m.t }));
+  const h = CH.slice(0, -1).slice(-9); while (h.length && h[0].r !== 'user') h.shift(); const ms = h.map((m, j) => ({ role: m.r, content: (j ? '' : ctx(modoRefri(h), saberDe(q, (h[h.length - 3] || {}).t)) + '\n\nMensaje de la persona: ') + m.t }));
   const pon = t => { CH[i].t = t; const e = $('#m' + i); if (e) { e.innerHTML = t ? md(t) : PUNTOS; c.scrollTop = c.scrollHeight; } };
-  try { const r = await sample(ms, { signal: ctrl.signal, cache: false, onText: x => pon(x.text === 'Thinking...' ? '' : x.text) }); pon(r.text); }
+  try { const r = await sample(ms, { signal: ctrl.signal, cache: false, onText: x => pon(x.text === 'Thinking...' ? '' : x.text) }); const v = revisaRefri(r.text, q); pon(v.t); Object.assign(CH[i], { q, f: v.l.map(x => ({ id: x.f && x.f.id, n: nomX(x) })), ok: v.n > 1 && !v.l.length, solo: modoRefri(h) === 'solo', mar: !core.casa.length && PROPON.test(sinAcento(q)) }); escribe = false; if ($('#cmsgs')) { $('#cmsgs').innerHTML = pintaCh(); baja(); } }
   catch (e) { if (!CH[i].t || CH[i].t === 'Thinking...') CH.splice(i - 1, 2); if (hoja.open && $('#cmsgs')) { $('#cmsgs').innerHTML = pintaCh(); $('#ct').value = q; if (!e || e.name !== 'AbortError') { errIA(e); pendQ = q; } } }
   escribe = false; ctrl = null;
 }
@@ -1541,7 +1598,8 @@ const A = {
   racha: () => abreRacha(), riega: (v, b) => { if (b.classList.contains('seco')) { b.classList.remove('mece2'); b.offsetWidth; return b.classList.add('mece2'); } b.classList.remove('riega'); b.offsetWidth; b.classList.add('riega'); }, paleta: v => cambiaLook({ p: v }), modoC: v => cambiaLook({ m: v }), lookOk: () => { core.look = look(); core.lookOk = 1; guarda(); mantiene(); }, salva: () => { const a = mas(hoy, -1); days[a] = dia(a); days[a].real = 'Día rescatado'; core.salva = hoy; guarda(a); guarda(); abreRacha(); aviso('Ayer rescatado'); },
   tour: () => tour(), tourVa: () => cierra(() => { pinta(); setTimeout(tour, 250); }), tvNo: () => { core.tv = 2; guarda(); mantiene(); aviso('Está en tu perfil, en Descubrir a Numi'); }, tourNo: () => { core.tour = 1; core.tv = 2; guarda(); if (hoja.open) cierra(); else { mantiene(); aviso('Puedes verlo después en tu perfil'); } },
   aguaP: () => abre(`Tu meta: ${litM()} litros al día`, `<div class="v8" style="--v:${vM()}">${Array.from({ length: vM() }, (_, i) => `<i class="${i < (dia(F).agua || 0) ? 'l' : ''}">${ic('gota')}</i>`).join('')}</div><p style="text-align:center"><b>${vM()} vasos de 250 ml</b></p><p>Lo recomendado son <b>2.5 litros al día para hombres</b> y <b>2 litros para mujeres</b>.${core.perfil.sexo === 'x' ? ' En tu perfil está la opción Promedio, por eso uso un punto medio. Elige Hombre o Mujer en Perfil para ajustarla.' : ''}</p><p>Esa cantidad ya incluye el agua de la comida. Si comes mucha fruta, verdura o caldo, puedes quedarte un poco abajo sin problema.</p><ul class="fun"><li>${ic('vida')}<span><b>Con calor o ejercicio</b> puedes necesitar más.</span></li><li>${ic('gota')}<span><b>Repártela en el día.</b> No hace falta tomarla de golpe.</span></li><li>${ic('escudo')}<span><b>Si tienes una enfermedad del riñón o del corazón,</b> sigue la cantidad que te dio tu médico.</span></li></ul>`, btn('cierra', 'Entendido')),
-  chat: () => abreChat(), pre: v => pregunta(v), preIA: () => { const m = CH[CH.length - 1]; if (!m || !m.l || escribe) return; CH.splice(-2); $('#cmsgs').innerHTML = pintaCh(); pregunta(m.q, 1); }, irPlan: v => cierra(() => v === 'sinej' ? abreSinEj() : v === 'objetivo' ? A.edita('objetivo') : A.tab('plan'))
+  chat: () => abreChat(), pre: v => pregunta(v), preIA: () => { const m = CH[CH.length - 1]; if (!m || !m.l || escribe) return; CH.splice(-2); $('#cmsgs').innerHTML = pintaCh(); pregunta(m.q, 1); }, chSolo: () => { if (!escribe) pregunta('Hazlo solo con lo que tengo en mi refri', 1); }, chTengo: v => { const m = CH[+v]; if (!m || escribe) return; const l = m.f.filter(x => x.id && !tengo(x.id)).map(x => x.id); core.casa = core.casa.concat(l); guarda(); const r = revisaRefri(m.t, m.q || ''); m.t = r.t; m.f = r.l.map(x => ({ id: x.f && x.f.id, n: nomX(x) })); m.ok = r.n > 0 && !r.l.length; $('#cmsgs').innerHTML = pintaCh(); aviso(l.length > 1 ? 'Agregados a tu refri' : 'Agregado a tu refri'); },
+  irPlan: v => cierra(() => v === 'cocina' ? A.tab('cocina') : v === 'sinej' ? abreSinEj() : v === 'objetivo' ? A.edita('objetivo') : A.tab('plan'))
 };
 let E = null, R = null, PR = null;
 const copia = (t, ok) => navigator.clipboard.writeText(t).then(() => aviso(ok), () => abre('Copia este texto', `<textarea rows="12" readonly aria-label="Texto para copiar">${esc(t)}</textarea>`));
