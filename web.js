@@ -1,7 +1,7 @@
 // Numi en el navegador: guía para instalarla, respaldo e IA abierta. Los datos se quedan en este teléfono.
 (() => {
-  const LS = 'numi-v1', CL = 'numi-google', G = 'https://generativelanguage.googleapis.com/v1beta/', O = 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions';
-  const GEMMA = ['gemma-4-26b-a4b-it', 'gemma-4-31b-it'], FOTO = ['qwen3-vl-30b-a3b', 'Mistral-Small-3.2-24B-Instruct-2506', 'Qwen2.5-VL-72B-Instruct'], TEXTO = ['Mistral-Small-3.2-24B-Instruct-2506', 'qwen3-vl-30b-a3b'];
+  const LS = 'numi-v1', CL = 'numi-google', G = 'https://generativelanguage.googleapis.com/v1beta/', SERV = window.NUMI_SERV || ''; // servidor de IA de Numi, vacío mientras no exista
+  const GEMMA = ['gemma-4-26b-a4b-it', 'gemma-4-31b-it'];
   const SISTEMA = 'Eres Numi, asistente de nutrición de una app mexicana. Respondes en español de México y solo sobre comida, cocina, nutrición, agua y hábitos; si preguntan otra cosa, dilo con amabilidad en una frase. No diagnosticas ni ajustas medicamentos. Si la persona habla de atracones, vómito provocado, restricción fuerte o de hacerse daño, deja los números y anímala con calidez a buscar a alguien de confianza y a un profesional de la salud.';
   const lee = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, pon = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch { } };
   const fallo = (code, espera) => Object.assign(new Error(code), { code, espera });
@@ -12,14 +12,14 @@
   const codigo = (n, t) => n === 401 || n === 403 || (n === 400 && /API_KEY_INVALID|API key/.test(t)) ? 'clave' : n === 429 ? 'rate_limited' : 'unavailable';
   const tarda = (r, t) => +(r && r.headers.get('retry-after')) || +((/"retryDelay"\s*:\s*"(\d+)/.exec(t) || [])[1]) || 0;
   const cuerpoG = (M, sis, img) => ({ systemInstruction: { parts: [{ text: sis }] }, contents: M.map((x, i) => ({ role: x.role === 'assistant' ? 'model' : 'user', parts: [...(img && i === M.length - 1 ? [{ inlineData: { mimeType: img.tipo, data: img.datos } }] : []), { text: x.content }] })), generationConfig: { temperature: .3, maxOutputTokens: 2500, thinkingConfig: { thinkingLevel: 'minimal' } } });
-  const cuerpoO = (M, sis, img, model) => ({ model, max_tokens: 2000, temperature: .3, stream: true, messages: [{ role: 'system', content: sis }, ...M.map((x, i) => ({ role: x.role, content: img && i === M.length - 1 ? [{ type: 'text', text: x.content }, { type: 'image_url', image_url: { url: `data:${img.tipo};base64,${img.datos}` } }] : x.content }))] });
-  async function pega(m, M, sis, img, o) {
+  const cuerpoS = (M, img, json) => ({ mensajes: M, ...(img ? { foto: `data:${img.tipo};base64,${img.datos}` } : {}), ...(json ? { json: 1 } : {}) });
+  async function pega(m, M, sis, img, o, json) {
     const g = m.startsWith('gemma'), { c, t } = espera(g ? 40000 : 60000), corta = () => c.abort(); let s = ''; if (o.signal) o.signal.addEventListener('abort', corta);
     try {
-      const r = await fetch(g ? `${G}models/${m}:streamGenerateContent?alt=sse` : O, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json', ...(g ? { 'x-goog-api-key': lee(CL) } : {}) }, body: JSON.stringify(g ? cuerpoG(M, sis, img) : cuerpoO(M, sis, img, m)) });
-      if (!r.ok) { const x = await r.text(); throw fallo(codigo(r.status, x), tarda(r, x)); }
+      const r = await fetch(g ? `${G}models/${m}:streamGenerateContent?alt=sse` : SERV, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json', ...(g ? { 'x-goog-api-key': lee(CL) } : {}) }, body: JSON.stringify(g ? cuerpoG(M, sis, img) : cuerpoS(M, img, json)) });
+      if (!r.ok) { const x = await r.text(); throw fallo(g ? codigo(r.status, x) : r.status === 429 ? 'rate_limited' : 'unavailable', g ? tarda(r, x) : +(/"espera":(\d+)/.exec(x) || [])[1] || 60); }
       const L = r.body.getReader(), D = new TextDecoder(); let b = '';
-      const linea = l => { if (!l.startsWith('data:')) return; let x; try { x = JSON.parse(l.slice(5)); } catch { return; } if (x.error) throw fallo(codigo(+x.error.code, l), tarda(null, l)); const c0 = (g ? x.candidates : x.choices) || [], q = c0[0] || {}; s += g ? (((q.content || {}).parts) || []).filter(y => !y.thought).map(y => y.text || '').join('') : ((q.delta || {}).content || ''); };
+      const linea = l => { if (!l.startsWith('data:')) return; let x; try { x = JSON.parse(l.slice(5)); } catch { return; } if (x.error) throw fallo(codigo(+x.error.code, l), tarda(null, l)); const c0 = (g ? x.candidates : x.choices) || [], q = c0[0] || {}; s += g ? (((q.content || {}).parts) || []).filter(y => !y.thought).map(y => y.text || '').join('') : ((q.delta || {}).content || (typeof x.response === 'string' ? x.response : '')); };
       for (;;) { const { done, value } = await L.read(); b += done ? D.decode() : D.decode(value, { stream: true }); const p = b.split(/\r?\n/); b = done ? '' : p.pop(); const n = s.length; p.forEach(linea); if (o.onText && s.length > n) o.onText({ text: s }); if (done) break; }
     } catch (e) {
       if (o.signal && o.signal.aborted) throw new DOMException('cancelado', 'AbortError'); if (e.code && typeof e.code === 'string') throw e;
@@ -28,15 +28,20 @@
     if (!s.trim()) throw fallo('unavailable'); return s;
   }
   async function pide(M, o = {}, json) {
-    const i = o.images && o.images[0], img = i ? { tipo: i.type || 'image/jpeg', datos: await b64(i) } : null, sis = SISTEMA + (json ? ' Responde únicamente con un objeto JSON válido, sin texto antes ni después.' : ''); let pronto = Infinity, ult = null;
-    for (const m of [...(lee(CL) ? GEMMA : []), ...(img ? FOTO : TEXTO)]) {
-      const ya = Date.now(); if (descansa[m] > ya) { pronto = Math.min(pronto, descansa[m] - ya); continue; }
-      try { return await pega(m, M, sis, img, o); } catch (e) {
-        if (e.name === 'AbortError' || e.code === 'red' || (e.code === 'clave' && m.startsWith('gemma'))) throw e;
-        if (e.code === 'rate_limited') { const s = Math.min((e.espera || 60) * 1000, 216e5); descansa[m] = ya + s; pronto = Math.min(pronto, s); } else ult = e.code === 'clave' ? fallo('unavailable') : e;
+    const i = o.images && o.images[0], img = i ? { tipo: i.type || 'image/jpeg', datos: await b64(i) } : null, sis = SISTEMA + (json ? ' Responde únicamente con un objeto JSON válido, sin texto antes ni después.' : ''), L = [...(lee(CL) ? GEMMA : []), ...(SERV ? ['numi'] : [])]; if (!L.length) throw fallo('sin_ia');
+    for (let v = 0; ; v++) {
+      let pronto = Infinity, ult = null;
+      for (const m of L) {
+        const ya = Date.now(); if (descansa[m] > ya) { pronto = Math.min(pronto, descansa[m] - ya); continue; }
+        try { return await pega(m, M, sis, img, o, json); } catch (e) {
+          if (e.name === 'AbortError' || e.code === 'red' && (m === 'numi' || !SERV || navigator.onLine === false) || e.code === 'clave' && !SERV) throw e;
+          if (e.code === 'rate_limited') { const s = Math.min((e.espera || 60) * 1000, 864e5); descansa[m] = ya + s; pronto = Math.min(pronto, s); } else ult = e.code === 'clave' ? fallo('unavailable') : e;
+        }
       }
+      // si se libera pronto, espera sola en lugar de pedirle a la persona que lo intente otra vez
+      if (!v && pronto <= 35000) { await new Promise((si, no) => { const t = setTimeout(si, pronto + 400); if (o.signal) o.signal.addEventListener('abort', () => { clearTimeout(t); no(new DOMException('cancelado', 'AbortError')); }); }); continue; }
+      throw pronto < Infinity ? fallo('rate_limited', Math.max(1, Math.round(pronto / 1000))) : ult;
     }
-    throw pronto < Infinity ? fallo('rate_limited', Math.max(1, Math.round(pronto / 1000))) : ult;
   }
   const IA = async (m, o = {}) => ({ text: await pide(typeof m === 'string' ? [{ role: 'user', content: m }] : m, o) });
   IA.json = async (m, o = {}) => { const t = await pide([{ role: 'user', content: m }], { ...o, onText: null }, true); return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); };
@@ -58,7 +63,7 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove();
   }
   window.NUMI_CONFIG = { nombre: 'Numi' };
-  window.NUMI_MOVIL = { nativo: false, sistema: 'web', ia: false, abierta: true, google, recordatorios: async () => { }, permisoAvisos: async () => false, respalda };
+  window.NUMI_MOVIL = { nativo: false, sistema: 'web', ia: false, abierta: true, google, servidor: !!SERV, recordatorios: async () => { }, permisoAvisos: async () => false, respalda };
 
   /* ---------- arranque ---------- */
   const arranca = async () => {
