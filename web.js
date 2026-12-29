@@ -8,6 +8,9 @@
   const espera = ms => { const c = new AbortController(); return { c, t: setTimeout(() => c.abort(), ms) }; };
 
   /* ---------- IA ---------- */
+  // límite diario por teléfono, para que la cuota gratis alcance para todos: f = fotos, m = mensajes y recetas
+  const TOPE = { f: 10, m: 25 }, usoHoy = () => { const d = new Date().toLocaleDateString('en-CA'); let u; try { u = JSON.parse(lee('numi-uso')); } catch { } return u && u.d === d ? u : { d, f: 0, m: 0 }; };
+  const quedaS = k => Math.max(0, TOPE[k] - (usoHoy()[k] || 0)), cuenta = k => { const u = usoHoy(); u[k] = (u[k] || 0) + 1; pon('numi-uso', JSON.stringify(u)); };
   const descansa = {}, b64 = b => new Promise((r, x) => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.onerror = x; f.readAsDataURL(b); });
   const codigo = (n, t) => n === 401 || n === 403 || (n === 400 && /API_KEY_INVALID|API key/.test(t)) ? 'clave' : n === 429 ? 'rate_limited' : 'unavailable';
   const tarda = (r, t) => +(r && r.headers.get('retry-after')) || +((/"retryDelay"\s*:\s*"(\d+)/.exec(t) || [])[1]) || 0;
@@ -33,7 +36,8 @@
       let pronto = Infinity, ult = null;
       for (const m of L) {
         const ya = Date.now(); if (descansa[m] > ya) { pronto = Math.min(pronto, descansa[m] - ya); continue; }
-        try { return await pega(m, M, sis, img, o, json); } catch (e) {
+        const k = img ? 'f' : 'm'; if (m === 'numi' && !quedaS(k)) throw fallo('tope_' + k);
+        try { const r = await pega(m, M, sis, img, o, json); if (m === 'numi') cuenta(k); return r; } catch (e) {
           if (e.name === 'AbortError' || e.code === 'red' && (m === 'numi' || !SERV || navigator.onLine === false) || e.code === 'clave' && !SERV) throw e;
           if (e.code === 'rate_limited') { const s = Math.min((e.espera || 60) * 1000, 864e5); descansa[m] = ya + s; pronto = Math.min(pronto, s); } else ult = e.code === 'clave' ? fallo('unavailable') : e;
         }
@@ -47,7 +51,7 @@
   IA.json = async (m, o = {}) => { const t = await pide([{ role: 'user', content: m }], { ...o, onText: null }, true); return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); };
   window.claude = { use: async n => n === 'sample' ? IA : null };
   const google = {
-    lista: !!lee(CL), abre: async () => { if (!window.open('https://aistudio.google.com/apikey', '_blank')) location.href = 'https://aistudio.google.com/apikey'; },
+    lista: !!lee(CL), tope: TOPE, quedan: k => lee(CL) ? Infinity : quedaS(k), abre: async () => { if (!window.open('https://aistudio.google.com/apikey', '_blank')) location.href = 'https://aistudio.google.com/apikey'; },
     async pega(k) {
       k = String(k || '').trim(); if (!k) throw fallo('vacia'); if (!/^(AIza|AQ\.)[A-Za-z0-9_.\-]{26,250}$/.test(k)) throw fallo('clave');
       let r, t; try { r = await fetch(`${G}models/${GEMMA[0]}`, { headers: { 'x-goog-api-key': k } }); t = await r.text(); } catch { throw fallo('red'); }
