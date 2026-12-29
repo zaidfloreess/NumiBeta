@@ -1,0 +1,8 @@
+{
+  // Cloudflare lee este archivo y enciende la IA de Numi. La app vive en GitHub Pages.
+  "name": "numibeta",
+  "main": "servidor/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "ai": { "binding": "AI" }
+}
