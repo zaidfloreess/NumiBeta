@@ -62,7 +62,7 @@
 
   /* ---------- arranque ---------- */
   const arranca = async () => {
-    for (const f of ['alimentos', 'motor', 'aprende', 'dibujos', 'numi', 'app']) await new Promise((r, x) => { const s = document.createElement('script'); s.src = f + '.js'; s.onload = r; s.onerror = x; document.body.append(s); });
+    for (const f of ['alimentos', 'recetas', 'motor', 'aprende', 'dibujos', 'numi', 'app']) await new Promise((r, x) => { const s = document.createElement('script'); s.src = f + '.js'; s.onload = r; s.onerror = x; document.body.append(s); });
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
   };
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { }));

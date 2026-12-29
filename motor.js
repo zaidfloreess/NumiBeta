@@ -1,5 +1,6 @@
 // Motor de Numi: cálculos puros, sin pantalla. Se puede probar con node.
 if (typeof require !== 'undefined' && typeof FOODS === 'undefined') Object.assign(globalThis, require('./alimentos.js'));
+if (typeof require !== 'undefined' && typeof RECETARIO === 'undefined') Object.assign(globalThis, require('./recetas.js'));
 
 /* ---------- fechas ---------- */
 const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -180,7 +181,7 @@ function sustituye(core, m, rng, malo = f => !!alergia(core, f), pool = despensa
     const dist = y => Math.abs(y.p - f.p) / 25 + Math.abs(y.h - f.h) / 25 + Math.abs(y.f - f.f) / 20; l.sort((a, b) => dist(a) - dist(b)); const y = l[Math.floor(rng() * Math.min(3, l.length))];
     hay.add(y.id); cambios.push([f.n, y.n]); return { id: y.id, g: equivale(f, y, x.g, rol), rol };
   }).filter(Boolean);
-  return { m: completa(core, { slot: m.slot, items, falta: [], prep: m.prep || '' }), cambios };
+  return { m: completa(core, { slot: m.slot, items, falta: [], prep: m.prep || '', ...(m.rc ? { rc: m.rc } : {}) }), cambios };
 }
 function permitido(core, f) {
   if (alergia(core, f)) return false;
@@ -233,17 +234,17 @@ function rango(f) {
 const fuenteP = f => ['ave', 'res', 'mar', 'hue', 'lac', 'soy', 'leg'].includes(f.c), BUENA = .7;
 // la leguminosa de guarnición cuenta a la mitad cuando hay carne, huevo, queso o tofu, para que el plato lleve suficiente de lo principal
 const pesoP = items => { const hay = items.some(x => fuenteP(x.f) && x.f.c !== 'leg'); return items.map(x => !fuenteP(x.f) ? 0 : x.f.c === 'leg' && hay ? .5 : 1); };
-const topeP = items => { const w = pesoP(items); return items.reduce((s, x, i) => s + w[i] * rango(x.f)[1] * x.f.p / 100, 0); };
+const topeP = items => { const w = pesoP(items); return items.reduce((s, x, i) => s + w[i] * (x.r || rango(x.f))[1] * x.f.p / 100, 0); };
 // otra fuente que combine: en un desayuno dulce solo leche, yogur, requesón o huevo
 const segundaP = (slot, l, pool) => { const dulce = slot === 'desayuno' && !l.some(x => x.f.c === 'ver' || x.f.c === 'pan'); const r = pool.filter(f => fuenteP(f) && !/polvo/.test(f.id) && rango(f)[1] * f.p / 100 >= 10 && !l.some(x => x.f === f) && (dulce ? f.id === 'huevo-entero' || /leche|yogur|kefir|cottage|requeson/.test(f.id) && !(/leche|kefir/.test(f.id) && l.some(x => /leche|kefir|bebida/.test(x.f.id))) : slot === 'desayuno' ? f.t.includes('d') && !/leche|yogur|kefir/.test(f.id) || f.c === 'hue' || f.c === 'leg' : !/leche|yogur|kefir/.test(f.id))), s = r.filter(f => f.c !== 'leg'); return s.length ? s : r; };
-const topeK = items => items.reduce((s, x) => s + rango(x.f)[1] * x.f.k / 100, 0);
+const topeK = items => items.reduce((s, x) => s + (x.r || rango(x.f))[1] * x.f.k / 100, 0);
 function ajusta(items, T) {
-  const R = items.map(x => rango(x.f)), g = R.map(r => r[0]), W = pesoP(items), hayP = W.some(Boolean);
+  const R = items.map(x => x.r || rango(x.f)), g = R.map(r => r[0]), W = pesoP(items), hayP = W.some(Boolean);
   const error = () => {
     let k = 0, p = 0, h = 0, f = 0, b = 0;
     items.forEach((x, i) => { k += x.f.k * g[i]; p += x.f.p * g[i]; b += W[i] * x.f.p * g[i]; h += x.f.h * g[i]; f += x.f.f * g[i]; });
     const q = (a, b) => ((a / 100 - b) / Math.max(b, 8)) ** 2;
-    return 5 * q(k, T.k) + (p / 100 > T.p ? 1.2 : 4) * q(p, T.p) + 0.7 * q(h, T.h) + 0.7 * q(f, T.f) + (hayP ? 8 * (Math.max(0, BUENA * T.p - b / 100) / Math.max(T.p, 8)) ** 2 : 0) + items.reduce((s, x, i) => s + (x.f.c === 'ver' ? 0.04 * ((g[i] - 120) / 120) ** 2 : 0), 0);
+    return 5 * q(k, T.k) + (p / 100 > T.p ? 1.2 : 4) * q(p, T.p) + 0.7 * q(h, T.h) + 0.7 * q(f, T.f) + (hayP ? 8 * (Math.max(0, BUENA * T.p - b / 100) / Math.max(T.p, 8)) ** 2 : 0) + items.reduce((s, x, i) => s + (x.r ? 0.03 * ((g[i] - (R[i][0] + R[i][1]) / 2) / Math.max(20, R[i][1])) ** 2 : x.f.c === 'ver' ? 0.04 * ((g[i] - 120) / 120) ** 2 : 0), 0);
   };
   let e = error();
   for (const m of [8, 4, 2, 1, 4, 1]) for (let v = 0; v < 24; v++) {
@@ -256,7 +257,7 @@ function ajusta(items, T) {
     }
     if (!mejora) break;
   }
-  return items.map((x, i) => ({ f: x.f, g: g[i], rol: x.rol }));
+  return items.map((x, i) => ({ f: x.f, g: g[i], rol: x.rol, ...(x.r ? { r: x.r } : {}) }));
 }
 const caro = (core, f, rol) => {
   const c = precio(core, f) * f.fa / 1000;
@@ -274,7 +275,86 @@ const COCCION = { plancha: 'A la plancha', horno: 'Al horno', aire: 'Freidora de
 function despensa(core, solo) {
   return todos(core).filter(f => !f.t.includes('y') && (solo || !f.t.includes('x')) && f.c !== 'mex' && f.c !== 'ext' && permitido(core, f) && (!solo || solo.includes(f.id)));
 }
+/* ---------- recetario: platos de verdad, con gramos a la medida ---------- */
+const RECETAS = RECETARIO.trim().split('\n').map((l, k) => {
+  const p = l.split(';'), exp = t => t.split('|').map(b => b.split('/').flatMap(i => i[0] === '@' ? GRUPOS[i.slice(1)].split('|')[0].split('/') : [i])), sub = t => t.split('|').concat(...t.split(/[|/]/).filter(i => i[0] === '@').map(i => GRUPOS[i.slice(1)].split('|').slice(1)));
+  return { k, n: p[0], s: p[1], fam: p[2], met: p[3], min: +p[4], ing: p[5].split(',').map(x => { const m = /^(\??)([PCVGF]) (\S+) (\d+)-(\d+)$/.exec(x), niv = sub(m[3]).map(b => exp(b).flat()); return { op: !!m[1], rol: m[2], niv, ids: new Set(niv.flat()), a: +m[4], b: +m[5] }; }), p: p.slice(6).join(';').split(' // ') };
+});
+const porNombre = new Map(RECETAS.map(r => [r.n, r])), LETRA = { desayuno: 'd', comida: 'c', cena: 'n', colacion: 's' };
+const LISTO = /rostizado|nuggets|milanesa|alitas|carnitas|machaca|empanizado|al-pastor|barbacoa/, FRIO = /jamon|atun-en|sardina|salami|surimi/;
+const comun = f => /^(pollo|pechuga-de-pollo|muslo-de-pollo|pierna-de-pollo)/.test(f.id) ? 'pollo' : /pavo-cocida/.test(f.id) && !/molida/.test(f.id) ? 'pavo' : /^molida-de-(pollo|pavo|cerdo)/.test(f.id) ? 'carne molida de ' + RegExp.$1 : /^molida/.test(f.id) ? 'carne molida' : /^(lomo|pierna|chuleta)-de-cerdo/.test(f.id) ? 'cerdo' : /^frijol(-|$)/.test(f.id) ? 'frijol' : /^huevo-entero/.test(f.id) ? 'huevo' : /^atun-en/.test(f.id) ? 'atún' : /^yogur/.test(f.id) ? 'yogur' : /^falda|^chambarete/.test(f.id) ? 'res' : /^pasta/.test(f.id) ? 'pasta' : corto(f).toLowerCase();
+function pasoRango(f, a, b) { // porciones que se pueden medir: piezas completas, cucharaditas o de 5 en 5
+  if (f.u && /pan|hue/.test(f.c) || f.u >= 40 && /ave|res|mar|fru/.test(f.c)) { const u = f.u, lo = Math.max(u, Math.round(a / u) * u); return [lo, Math.max(lo, Math.floor(b / u + .01) * u), u]; }
+  return [a, b, b <= 12 ? 1 : b <= 60 ? 5 : 10];
+}
+// de qué receta es un plato: vale mientras tenga todo lo que la receta pide
+function deReceta(core, m) {
+  const r = m && m.rc && porNombre.get(m.rc); if (!r) return null; const libre = m.items.map(x => x.id), q = r.ing.map(() => null), pide = r.ing.map((g, i) => i).filter(i => !r.ing[i].op).sort((a, b) => libre.filter(x => r.ing[a].ids.has(x)).length - libre.filter(x => r.ing[b].ids.has(x)).length);
+  const casa = n => { if (n === pide.length) return true; const i = pide[n]; for (const id of libre.slice()) { if (!r.ing[i].ids.has(id)) continue; const j = libre.indexOf(id); libre.splice(j, 1); q[i] = id; if (casa(n + 1)) return true; q[i] = null; libre.splice(j, 0, id); } return false; }; if (!casa(0)) return null;
+  r.ing.forEach((g, i) => { if (!g.op) return; const j = libre.findIndex(id => g.ids.has(id)); if (j >= 0) q[i] = libre.splice(j, 1)[0]; }); q.forEach((id, i) => { if (id) q[i] = m.items.find(x => x.id === id); });
+  return { r, q: q.map(x => x && { ...x, f: buscaId(core, x.id) }), extra: libre.map(id => m.items.find(x => x.id === id)).map(x => ({ ...x, f: buscaId(core, x.id) })).filter(x => x.f) };
+}
+const My = s => s && s[0].toUpperCase() + s.slice(1);
+function nombreR(d) { return My(d.r.n.replace(/\{([a-zA-Z])(\d+)\}/g, (_, t, i) => { const f = d.q[+i].f, n = /n/i.test(t) ? corto(f).toLowerCase() : comun(f); return t === t.toUpperCase() ? My(n) : n; }).replace(/ y (?=i[^e])/g, ' e ')); }
+const cantR = x => cantR0(x).replace(/^(\d\S* tortillas) integral de/, '$1 integrales de');
+function cantR0(x) { const f = x.f, n = corto(f).toLowerCase(); if (f.u && (f.c === 'pan' || f.c === 'hue') || f.u >= 40 && f.c === 'fru') { const z = piezas(f, x.g), u = f.un; return f.id === 'huevo-entero' ? `${z} (${x.g} g)` : n.startsWith(u) ? `${z}${n.slice(u.length).replace(/^s/, '')} (${x.g} g)` : n.includes(' ' + u) ? `${z}${n.slice(n.indexOf(' ' + u) + u.length + 1)} (${x.g} g)` : z.replace(/^[\d.]+ /, '').replace(/s$/, '') === n ? `${z} (${x.g} g)` : `${z} de ${n} (${x.g} g)`; } return `${x.g} g de ${n}`; }
+const grados = f => f.c === 'ave' || /pollo|pavo/.test(f.id) ? 74 : /molida|higado/.test(f.id) ? 71 : 63;
+function pasosR(core, d) {
+  const hechos = {
+    k: x => { const f = x.f, n = corto(f).toLowerCase(), g = x.g; if (LISTO.test(f.id)) return `Calienta ${g} g de ${n} hasta que salga humeando (74 °C) y ${/deshebr|rostizado/.test(f.id) ? 'desmenúzalo' : 'córtalo'}.`; if (/^molida/.test(f.id)) return hechos.m(x); if (/hue/.test(f.c)) return `Hierve ${cantR(x)} 10 min, pélalos y pícalos.`; if (f.c === 'ave') return `Cuece el ${comun(f)} en agua con sal 15 a 20 min, hasta 74 °C en el centro. Desmenúzalo y pesa ${g} g.`; if (/falda|chambarete|barbacoa/.test(f.id)) return `Cuece la carne en agua con sal, tapada, 2 a 3 h (40 a 60 min en olla de presión), hasta que se deshebre. Pesa ${g} g.`; if (f.c === 'res') return `Cuece la carne en agua con sal 40 a 50 min, hasta que esté suave. Desmenúzala y pesa ${g} g.`; if (/soya-tex/.test(f.id)) return `Exprime bien ${g} g de soya ya hidratada y dórala 5 min con sal.`; if (f.c === 'leg') return `Calienta ${g} g de ${n}, pesados ya cocidos, y machácalos un poco con sal.`; if (/papa|camote/.test(f.id)) return `Machaca ${g} g de ${n}, pesados ya cocidos, con sal.`; if (f.c === 'ver') return `Saltea ${g} g de ${n} 5 min, hasta que se seque.`; if (f.c === 'lac') return `Corta ${g} g de ${n}.`; if (FRIO.test(f.id)) return `Escurre o pica ${g} g de ${n}.`; return hechos.a(x); },
+    m: x => /^molida/.test(x.f.id) ? `Dora la ${comun(x.f)} 8 a 10 min con sal, desbaratándola, hasta ${/pollo|pavo/.test(x.f.id) ? 74 : 71} °C. Escúrrela y pesa ${x.g} g.` : hechos.k(x),
+    a: x => { const f = x.f, n = corto(f).toLowerCase(), g = x.g; if (LISTO.test(f.id)) return `Calienta ${g} g de ${n} hasta que el centro llegue a 74 °C.`; if (/^molida|soya-tex/.test(f.id)) return hechos.m(x); if (FRIO.test(f.id)) return /atun|sardina|surimi/.test(f.id) ? `Escurre ${g} g de ${n}.` : `Dora ${g} g de ${n} en trozos 3 min.`; if (/chorizo|tocino/.test(f.id)) return `Dora ${g} g de ${n} 6 min, hasta que quede bien cocido. Quita la grasa que suelte.`; if (/salchicha/.test(f.id)) return `Dora ${g} g de ${n} en rodajas 5 min, hasta que salga humeando.`; if (f.c === 'hue') return `Hierve ${cantR(x)} 10 min y pélalos.`; if (f.c === 'leg') return `Ten listos ${g} g de ${n}, pesados ya cocidos.`; if (/tofu|tempeh|seitan/.test(f.id)) return `Dora ${g} g de ${n} en cubos 6 a 8 min con sal.`; if (f.c === 'lac') return /panela|oaxaca/.test(f.id) ? `Dora ${g} g de ${n} en cubos 2 min por lado.` : `Corta ${g} g de ${n} en cubos.`; if (/pulpo/.test(f.id)) return `Cuece el pulpo 45 a 60 min en agua, hasta que un cuchillo entre fácil. Pesa ${g} g.`; if (/camaron|calamar|ostion/.test(f.id)) return `Cocina el ${n} en sartén caliente 3 a 5 min, hasta que quede firme y ya no se vea transparente. Pesa ${g} g ya cocidos.`; if (f.c === 'mar') return `Cocina el pescado en sartén 3 a 4 min por lado con sal, hasta 63 °C en el centro. Pesa ${g} g ya cocidos.`; if (f.c === 'ver') return hechos.k(x); return `Cocina ${f.c === 'ave' ? 'el ' + comun(f) : 'la carne'} en sartén caliente ${f.c === 'ave' ? '5 a 6' : '3 a 5'} min por lado con sal, hasta ${grados(f)} °C en el centro. Déjala reposar 3 min y pesa ${g} g ya cocidos.`.replace('Déjala', f.c === 'ave' ? 'Déjalo' : 'Déjala'); }
+  };
+  hechos.t = x => x.f.c === 'soy' || x.f.c === 'lac' ? 'hasta que dore' : `hasta ${grados(x.f)} °C en el centro`; hechos.v = x => x.f.c === 'mar' ? '8 a 10 min, hasta 63 °C en el centro' : '15 a 20 min, hasta 74 °C en el centro';
+  const fem = /^(carne|res$|lenteja|alubia|haba|papa|basa|sierra|tilapia|merluza|trucha|soya|sardina|salchicha|jaiba|arrachera|cecina|machaca|barbacoa|falda|milanesa)/, art = (a, x) => { const w = comun(x.f), pl = /^(setas|alitas|nuggets|carnitas)/.test(w), f = fem.test(w) || /^(setas|alitas|carnitas)/.test(w), k = pl ? (f ? 'las' : 'los') : f ? 'la' : 'el'; return /^[ED]/.test(a) ? My(k) : /del/.test(a) ? (k === 'el' ? 'del' : 'de ' + k) : /al/.test(a) ? (k === 'el' ? 'al' : 'a ' + k) : k; };
+  const S = [], hay = i => !!d.q[i]; let usados;
+  const lista = t => t.split(/(?<=\.) /).map(o => { const i = o.lastIndexOf(', '), z = o.slice(i + 2); return i > 0 && /^\d+ (g de|[a-z]+ .*\()/.test(z) && !/ y /.test(z) && /\d/.test(o.slice(0, i)) && !/ y \d/.test(o) ? o.slice(0, i) + ' y ' + z : o; }).join(' ');
+  const llena = t => t.replace(/\{([a-zA-Z]?)(\d+)\}/g, (_, c, i) => { const x = d.q[+i]; if (!x) return ''; usados.add(x.id); return !c ? cantR(x) : c === 'n' ? corto(x.f).toLowerCase() : c === 'c' ? comun(x.f) : c === 'g' ? x.g + ' g' : hechos[c](x); });
+  for (const p of d.r.p) { usados = new Set(); let t = p.replace(/\[([^\]]*)\]/g, (_, x) => { const [si, no = ''] = x.split('|'); return (si.match(/\{[a-z]?(\d+)\}/gi) || []).every(y => hay(+/\d+/.exec(y)[0])) ? si : no; }); t = llena(t.replace(/\b([Ee]l|del|al) \{c(\d+)\}/g, (y, a, i) => d.q[+i] ? `${art(a, d.q[+i])} {c${i}}` : y)).replace(/^(\s*(?:Sirve|Termina|Acompaña)),? ?y /, '$1 con ').replace(/(Sirve|Termina|Acompaña|sirve|Sazona|Mezcla)\s*[,.]\s*$/, '$1.').replace(/\b(Pica|Licúa) , /g, '$1 ').replace(/\s+([.,])/g, '$1').replace(/([.,]),/g, '$1').replace(/ {2,}/g, ' ').trim(); if (/^(Termina|Pica|Baña)\.?$/.test(t) || !t) continue; S.push({ t: My(lista(t)).replace(/: ([A-Z])/g, (_, c) => ': ' + c.toLowerCase()), ids: [...usados] }); }
+  const casa = m => m; if (d.extra.length) S.push({ t: `${/^Acompaña/.test((S[S.length - 1] || { t: '' }).t) ? 'Completa el plato' : 'Acompaña'} con ${d.extra.map(x => cantR(x) + (x.f.id === 'huevo-entero' ? ', bien cocido' : '')).join(', ').replace(/, ([^,]*)$/, ' y $1')}.`, ids: d.extra.map(x => x.id) });
+  return S;
+}
+// elige una receta que se pueda hacer con lo que hay y le ajusta los gramos
+function cocinaR(core, slot, T, o) {
+  const us = o.usados || {}, casa = new Set(core.casa || []), pool = new Set(o.pool.map(f => f.id)), solo = o.solo ? new Set([...pool, ...core.casa]) : null, puede = new Map();
+  const ok = id => { if (puede.has(id)) return puede.get(id); const f = buscaId(core, id), v = !!f && permitido(core, f) && (!solo || solo.has(id)); puede.set(id, v); return v; };
+  let L = RECETAS.filter(r => r.s.includes(LETRA[slot]) && (!o.una || r.n === o.una) && (!o.prep || r.met === o.prep) && !(o.fuera || []).includes(r.n) && r.ing.every(g => g.op || g.niv.some(n => n.some(ok)))); if (!L.length) return null;
+  const peso = r => (o.repite ?? .35) ** (2.2 * (us['r:' + r.n] || 0)) * .6 ** (us['f:' + r.fam] || 0), saca = l => { const w = l.map(peso); let z = o.rng() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < l.length; i++) if ((z -= w[i]) <= 0) return l[i]; return l[l.length - 1]; };
+  let mejor = null, nota = 1e9;
+  for (let v = 0; v < 6 && L.length; v++) {
+    const r = saca(L); L = L.filter(x => x !== r); const pon = [], ya = new Set();
+    for (const g of r.ing) { const extra = o.mixto && g.op; let l = null; for (const n of g.niv) { l = n.filter(i => ok(i) && !ya.has(i) && (!extra || casa.has(i) || us[i])); if (o.mixto && g.niv.length > 1 && !l.some(i => casa.has(i)) && g.niv.flat().some(i => ok(i) && casa.has(i) && !ya.has(i))) continue; if (l.length) break; } if (!l || !l.length) { if (g.op) continue; pon.length = 0; break; }
+      const f = elige(core, l.map(i => buscaId(core, i)), g.rol, { ...o, usados: Object.fromEntries(l.map(i => [i, Math.min(2, us[i] || 0)])), ...(o.mixto ? { peso: 12, casa: [...casa, ...l.filter(i => us[i])] } : {}) }); ya.add(f.id); pon.push({ f, rol: g.rol, r: pasoRango(f, g.a, g.b) }); }
+    if (!pon.length) continue;
+    // si no llena, se acompaña con algo que le quede
+    const sinLeg = /ensalada|sopa|pasta/.test(r.fam), lado = (ids, rol) => { const l = ids.filter(i => ok(i) && !(sinLeg && buscaId(core, i).c === 'leg') && !ya.has(i) && !(buscaId(core, i).c === 'leg' && pon.some(x => x.f.c === 'leg')) && !(/queso/.test(i) && pon.some(x => /queso|requeson/.test(x.f.id))) && (!o.mixto || casa.has(i) || us[i])); if (!l.length) return false; const f = elige(core, l.map(i => buscaId(core, i)), rol, o); ya.add(f.id); pon.push({ f, rol, r: f.c === 'cer' ? [60, 180, 10] : f.c === 'leg' ? [80, 170, 10] : rango(f) }); return true; }, tiene = c => pon.some(x => x.f.c === c), base = slot === 'desayuno' || slot === 'colacion', FR = ['platano', 'manzana', 'papaya', 'fresa', 'melon', 'naranja', 'mango', 'pera', 'sandia'], dulce = /avena|dulce|licuado|fruta/.test(r.fam);
+    if (slot !== 'colacion') {
+      if (topeP(pon) < T.p * .82) lado(dulce ? ['huevo-entero', 'yogur-griego-natural', 'leche-entera', 'leche-semidescremada', 'requeson'] : base ? ['queso-panela', 'jamon-de-pavo', 'queso-fresco', 'frijol-negro-cocido', 'yogur-griego-natural', 'huevo-entero'] : ['frijol-negro-cocido', 'frijol-bayo-cocido', 'queso-panela', 'lenteja-cocida', 'huevo-entero', 'edamame'], 'P');
+      for (let i = 0; i < 2 && topeK(pon) < T.k * 1.08; i++) lado(base ? (dulce || i ? FR : tiene('pan') ? FR : ['tortilla-de-maiz', 'pan-integral', 'bolillo']) : sinLeg ? (i || tiene('pan') ? FR : ['tortilla-de-maiz', 'pan-integral', 'bolillo', 'tostada-horneada']) : !pon.some(x => /arroz|pasta|papa/.test(x.f.id)) && !tiene('pan') ? ['arroz-blanco-cocido', 'tortilla-de-maiz', 'arroz-integral-cocido', 'papa-cocida'] : !tiene('leg') ? ['frijol-negro-cocido', 'frijol-bayo-cocido', 'frijol-peruano-cocido'] : FR, 'C');
+    }
+    const aj = ajusta(pon, T), m = { slot, items: aj.map(x => ({ id: x.f.id, g: x.g, rol: x.rol, r: x.r })), falta: [], prep: '', rc: r.n }; completa(core, m);
+    const nuevos = o.mixto ? aj.filter(x => !casa.has(x.f.id) && !us[x.f.id]).length : 0, k = Math.abs(m.tot.k / T.k - 1), pr = slot === 'colacion' ? 0 : Math.max(0, .92 - m.tot.p / T.p), n = 3 * Math.max(0, k - .05) + 5 * pr + .28 * nuevos + (o.lam || 0) * m.costo / 9 + .5 * (us['r:' + r.n] || 0) + .12 * (us['f:' + r.fam] || 0) + o.rng() * .12;
+    if (n < nota) { nota = n; mejor = m; mejor.err = [k, pr]; } if (n < .16 && v > 0 && !o.lam && !o.mixto) break;
+  }
+  if (!mejor || (!o.una && (mejor.err[0] > .3 || mejor.err[1] > .3))) return null; delete mejor.err;
+  if (o.usados) { mejor.items.forEach(x => us[x.id] = (us[x.id] || 0) + 1); us['r:' + mejor.rc] = (us['r:' + mejor.rc] || 0) + 1; const f = 'f:' + porNombre.get(mejor.rc).fam; us[f] = (us[f] || 0) + 1; }
+  return mejor;
+}
+// el recetario completo, con lo que te falta de cada una
+function recetario(core) {
+  const casa = new Set(core.casa || []), ok = i => { const f = buscaId(core, i); return f && permitido(core, f); };
+  return RECETAS.map(r => { const q = r.ing.map(g => { const l = g.niv.flat().filter(ok), id = l.find(i => casa.has(i)) || l[0]; return id ? { f: buscaId(core, id), no: !g.op && !casa.has(id) } : null; }); return r.ing.some((g, i) => !g.op && !q[i]) ? null : { r, q, n: nombreR({ r, q }), falta: q.filter(x => x && x.no).map(x => x.f) }; }).filter(Boolean);
+}
+// una receta en particular, con los gramos para esta persona
+function haz(core, n, slot, T, rng) { const r = porNombre.get(n), base = { rng, usados: null, una: n, pool: despensa(core), casa: core.casa, peso: 12, lam: 0 }; return r && (core.casa.length && cocinaR(core, slot, T, { ...base, mixto: true }) || cocinaR(core, slot, T, base)); }
+// qué comprar para que salgan más recetas: solo cuenta las que se quedan a un ingrediente
+function casi(core, slot, n = 3) {
+  const casa = new Set(core.casa || []), R = new Map(), ok = i => { const f = buscaId(core, i); return f && permitido(core, f); }, hay = g => g.niv.flat().find(i => casa.has(i) && ok(i));
+  for (const r of RECETAS) { if (!r.s.includes(LETRA[slot])) continue; const f = r.ing.filter(g => !g.op && !hay(g)); if (f.length !== 1) continue; const id = f[0].niv.flat().find(ok); if (!id) continue; const q = r.ing.map(g => { const i = g === f[0] ? id : hay(g); return i ? { f: buscaId(core, i) } : null; }), l = R.get(id) || []; l.push(nombreR({ r, q })); R.set(id, l); }
+  return [...R].sort((a, b) => b[1].length - a[1].length).slice(0, n).map(([id, l]) => ({ id, l }));
+}
 function armar(core, slot, T, o) {
+  const rec = cocinaR(core, slot, T, o); if (rec) return rec;
   const P = o.pool, c = (...x) => P.filter(f => x.includes(f.c)), d = l => l.filter(f => f.t.includes('d')), pon = [], falta = [];
   const mete = (rol, lista, nombre) => { const f = elige(core, lista.filter(f => !pon.some(x => x.f === f)), rol, o); if (f) pon.push({ f, rol }); else if (nombre) falta.push(nombre); return f; };
   const quesos = c('lac').filter(f => /queso|requeson/.test(f.id)), lacteo = c('lac', 'beb').filter(f => f.t.includes('d') && !/queso|requeson/.test(f.id));
@@ -329,16 +409,16 @@ function armar(core, slot, T, o) {
 }
 // refuerza un plato que se quedó corto de proteína: suma otra fuente si hace falta y reparte de nuevo los gramos
 function refuerza(core, m, T, rng = Math.random, pool = despensa(core)) {
-  const l = m.items.map(x => ({ f: buscaId(core, x.id), rol: x.rol, g: x.g })).filter(x => x.f); if (!l.length || m.slot === 'colacion') return false;
+  const l = m.items.map(x => ({ f: buscaId(core, x.id), rol: x.rol, g: x.g, ...(x.r ? { r: x.r } : {}) })).filter(x => x.f); if (!l.length || m.slot === 'colacion') return false;
   const b = l.reduce((s, x) => s + (fuenteP(x.f) ? x.f.p * x.g / 100 : 0), 0), p = l.reduce((s, x) => s + x.f.p * x.g / 100, 0); if (b >= T.p * .55 && p >= T.p * .88) return false;
   for (let i = 0; i < 2 && topeP(l) < T.p * .8; i++) { const c = segundaP(m.slot, l, pool), z = c.filter(f => (core.casa || []).includes(f.id)), q = z.length ? z : c; if (!q.length) break; q.sort((a, b) => rango(b)[1] * b.p - rango(a)[1] * a.p); l.push({ f: q[Math.floor(rng() * Math.min(3, Math.ceil(q.length / 2)))], rol: 'P' }); }
-  l.sort((a, b) => (b.rol === 'P') - (a.rol === 'P')); m.items = ajusta(l, T).map(x => ({ id: x.f.id, g: x.g, rol: x.rol })); delete m.n; completa(core, m); return true;
+  l.sort((a, b) => (b.rol === 'P') - (a.rol === 'P')); m.items = ajusta(l, T).map(x => ({ id: x.f.id, g: x.g, rol: x.rol, ...(x.r ? { r: x.r } : {}) })); delete m.n; completa(core, m); return true;
 }
 function completa(core, m) {
   const fs = m.items.map(x => ({ ...x, f: buscaId(core, x.id) })).filter(x => x.f);
   m.tot = suma(fs.map(x => nutr(x.f, x.g)));
   m.costo = fs.reduce((s, x) => s + costo(core, x.f, x.g), 0);
-  m.n = m.n || nombre(fs, m.slot);
+  if (!m.n) { const d = m.rc && deReceta(core, m); if (d) m.n = nombreR(d); else { delete m.rc; m.n = nombre(fs, m.slot); } }
   return m;
 }
 function nombre(fs, slot) {
@@ -353,16 +433,17 @@ function nombre(fs, slot) {
   if (c && c.id === 'bolillo') return 'Torta de ' + y(P) + con;
   if (c && c.c === 'pan' && c.id !== 'galletas-de-arroz') return `${corto(c)} con ${y([...P, ...V.slice(0, 1)])}`;
   if (c && /pasta/.test(c.id)) return `${corto(c)} con ${y([...P.slice(0, 2), ...V.slice(0, 1)])}`;
-  if (c && c.c === 'cer' && /arroz|quinoa|cuscus|bulgur/.test(c.id)) return `Bowl de ${corto(c).toLowerCase()} con ${y([...P.slice(0, 2), ...V.slice(0, 1)])}`;
+  if (c && c.c === 'cer' && /arroz|quinoa|cuscus|bulgur/.test(c.id)) return `${M(y(P.slice(0, 2)))} con ${y([c, ...V.slice(0, 1)])}`;
   const lado = [c, V[0]].filter(Boolean), mas = lado.length ? lado : [...P.slice(1), ...F, ...de('G')].slice(0, 2);
   return mas.length ? `${M(y(lado.length ? P.slice(0, 2) : [p]))} con ${y(mas)}` : corto(p);
 }
 function pasos(core, m, prep) {
+  const dr = deReceta(core, m); if (dr) return pasosR(core, dr).map(x => x.t);
   const fs = m.items.map(x => ({ ...x, f: buscaId(core, x.id) })).filter(x => x.f), S = [];
   const l = (r, ...cs) => fs.filter(x => (!r || x.rol === r) && (!cs.length || cs.includes(x.f.c))), n = x => `${x.g} g de ${corto(x.f).toLowerCase()}`;
   const cer = fs.filter(x => (x.f.c === 'cer' && x.f.k < 300 && x.f.fa !== 1) || (x.f.c === 'leg' && x.f.fa < 1));
   if (cer.length) S.push('Ten listos y ya cocidos: ' + cer.map(n).join(', ') + '. Pésalos después de cocer.');
-  const LISTO = /rostizado|nuggets|milanesa|alitas|carnitas|machaca|empanizado|al-pastor|barbacoa/, FRIO = /jamon|atun-en|sardina|salami/, carne = l('', 'ave', 'res', 'mar').filter(x => !FRIO.test(x.f.id) && !LISTO.test(x.f.id)), t = x => x.f.c === 'ave' ? 74 : /molida|higado/.test(x.f.id) ? 71 : 63;
+  const carne = l('', 'ave', 'res', 'mar').filter(x => !FRIO.test(x.f.id) && !LISTO.test(x.f.id)), t = x => x.f.c === 'ave' ? 74 : /molida|higado/.test(x.f.id) ? 71 : 63;
   const modo = {
     plancha: 'en sartén o plancha bien caliente, 4 a 6 min por lado', horno: 'al horno a 200 °C, 18 a 25 min', aire: 'en la freidora de aire a 190 °C, 10 a 15 min, volteando a la mitad',
     guisado: 'en trozos con un poco de agua y sal, tapado a fuego medio 15 a 20 min', vapor: 'hervido o al vapor, 12 a 20 min según el grosor', frio: ''
@@ -393,22 +474,13 @@ const parte = (T, x) => ({ k: T.k * x, p: T.p * x, h: T.h * x, f: T.f * x });
 function planSemana(core, ini, o) {
   let mejor = null; const rep = REPARTO[core.perfil.comidas] || REPARTO[4];
   for (const lam of [0, .04, .08, .15, .3, .6, 1.2, 2.5]) {
-    const enCasa = o.fuente === 'casa', rng = azar(o.seed + Math.round(lam * 1000)), usados = {}; let pool = despensa(core, enCasa ? core.casa : undefined);
-    if (o.fuente === 'mixto') { // completa lo de casa con muy pocas compras: solo lo que falta para tener de todo
-      const tengo = pool.filter(f => core.casa.includes(f.id)), extra = [];
-      for (const [cs, n, rol] of [['ave,res,mar,soy', 2, 'P'], ['hue,lac', 2, 'P'], ['leg', 1, 'C'], ['cer', 2, 'C'], ['pan', 1, 'C'], ['ver', 3, 'V'], ['fru', 2, 'F'], ['gra', 1, 'G']]) { let l = pool.filter(f => cs.split(',').includes(f.c) && !core.casa.includes(f.id)); for (let i = tengo.filter(f => cs.split(',').includes(f.c)).length; i < n && l.length; i++) { const f = elige(core, l, rol, { rng, lam: Math.max(lam, .05) }); extra.push(f); l = l.filter(x => x !== f); } }
-      pool = tengo.concat(extra);
-    } else if (o.repetir && !enCasa) {
-      const q = [['ave,res,mar,soy', 3, 'P'], ['hue,lac', 4, 'P'], ['leg', 2, 'C'], ['cer', 4, 'C'], ['pan', 2, 'C'], ['ver', 5, 'V'], ['fru', 3, 'F'], ['gra', 3, 'G'], ['beb', 1, 'P']], deja = [];
-      for (const [cs, n, rol] of q) { let l = pool.filter(f => cs.split(',').includes(f.c)); for (let i = 0; i < n && l.length; i++) { const f = elige(core, l, rol, { rng, lam, casa: core.casa }); deja.push(f); l = l.filter(x => x !== f); } }
-      pool = deja;
-    }
+    const enCasa = o.fuente === 'casa', rng = azar(o.seed + Math.round(lam * 1000)), usados = {}, pool = despensa(core, enCasa ? core.casa : undefined);
     const dias = [], vistos = {}; let total = 0; const pocos = enCasa || o.fuente === 'mixto';
     for (let i = 0; i < 7; i++) {
       const f = mas(ini, i), T = meta(core, f, null);
       const comidas = rep.map(([s, x]) => { // con pocos ingredientes prueba varias combinaciones y se queda con la menos repetida
         let m = null, u = null, nota = 1e9;
-        for (let j = 0; j < (pocos ? 14 : 3); j++) { const us = { ...usados }, z = armar(core, s, parte(T, x), { pool, rng, lam, usados: us, repite: pocos ? 0.6 : o.repetir ? 0.85 : 0.35, casa: o.fuente === 'libre' ? [] : core.casa, peso: pocos ? 1.5 : 2.5, solo: enCasa }); if (!z) break; const c = (vistos[z.n] || 0) * 3 + (vistos[z.items.map(y => y.id).sort().join()] || 0) * 3 + Math.abs(z.tot.k / (T.k * x) - 1) * 2 + (s === 'colacion' ? 0 : Math.max(0, .95 - z.tot.p / (T.p * x)) * 5) + z.falta.length * .5; if (c < nota) { m = z; u = us; nota = c; } if (c < (pocos ? .1 : .25)) break; }
+        for (let j = 0; j < (pocos ? 8 : 3); j++) { const us = { ...usados }, z = armar(core, s, parte(T, x), { mixto: o.fuente === 'mixto' || (!!o.repetir && !enCasa), pool, rng, lam, usados: us, repite: pocos ? 0.6 : o.repetir ? 0.85 : 0.35, casa: o.fuente === 'libre' ? [] : core.casa, peso: pocos ? 1.5 : 2.5, solo: enCasa }); if (!z) break; const c = (vistos[z.n] || 0) * 3 + (vistos[z.items.map(y => y.id).sort().join()] || 0) * 3 + Math.abs(z.tot.k / (T.k * x) - 1) * 2 + (s === 'colacion' ? 0 : Math.max(0, .95 - z.tot.p / (T.p * x)) * 5) + z.falta.length * .5; if (c < nota) { m = z; u = us; nota = c; } if (c < (pocos ? .1 : .25)) break; }
         if (m) { Object.assign(usados, u); vistos[m.n] = (vistos[m.n] || 0) + 1; const k = m.items.map(y => y.id).sort().join(); vistos[k] = (vistos[k] || 0) + 1; } return m;
       }).filter(Boolean);
       dias.push({ f, comidas });
@@ -559,4 +631,4 @@ function ejemplo(core, hoy) {
   }
   return { core: { ...core, pesos, adj: 0, adjLog: [] }, days };
 }
-if (typeof module !== 'undefined') module.exports = { refuerza, fuenteP, REPARTO, ponRitmo, seMueve, ACTIV, ENTRENOS, ritmoDe, simula, revisaTiempo, migraF, fuerza, pesoSano, sugiere, revisaMeta, plazo, llego, pesoProm, recalcula, nutr, gastoFormula, diaLibre, prom, totDia, gCat, edadHoy, pesoHoy, pesoMeta, cuentaPlato, rango, vasosMeta, vida, estadisticas, tapaHueco, ejemplo, cuentaPlato, iso, mas, entre, lunesDe, azar, meta, rumbo, armar, despensa, planSemana, compras, tendencia, juego, racha, pasos, piezas, permitido, buscaId, completa, parte, REPARTO, sesionesDe, corto, misiones, aFecha, alergia, sustituye, contiene, ALERGENOS, alergiaNombre };
+if (typeof module !== 'undefined') module.exports = { RECETAS, deReceta, pasosR, casi, refuerza, fuenteP, REPARTO, ponRitmo, seMueve, ACTIV, ENTRENOS, ritmoDe, simula, revisaTiempo, migraF, fuerza, pesoSano, sugiere, revisaMeta, plazo, llego, pesoProm, recalcula, nutr, gastoFormula, diaLibre, prom, totDia, gCat, edadHoy, pesoHoy, pesoMeta, cuentaPlato, rango, vasosMeta, vida, estadisticas, tapaHueco, ejemplo, cuentaPlato, iso, mas, entre, lunesDe, azar, meta, rumbo, armar, despensa, planSemana, compras, tendencia, juego, racha, pasos, piezas, permitido, buscaId, completa, parte, REPARTO, sesionesDe, corto, misiones, aFecha, alergia, sustituye, contiene, ALERGENOS, alergiaNombre, recetario, haz };
