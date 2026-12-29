@@ -103,16 +103,18 @@ function rumbo(core, hoy) {
 }
 function sesionesDe(core, fecha, dia) {
   const plan = (core.perfil.semana || {})[aFecha(fecha).getDay()] || [];
-  if (!dia || dia.ses == null) return plan;
+  if (!dia || dia.ses == null) return plan; if (Array.isArray(dia.ses)) return dia.ses;
   const base = plan[0] || { t: (core.perfil.tipos || [])[0] || 'Pesas', min: core.perfil.min || 60 };
   return Array.from({ length: dia.ses }, (_, i) => plan[i] || base);
 }
+// cada actividad es una sesión aparte: su gasto sale de sus propios minutos y su propia intensidad
+const kcSes = (x, kg) => ((ENTRENOS[x.t] || 5) - 1) * kg * (+x.min || 0) / 60;
 // lo que gastaría según la fórmula general, sin objetivo: base del día y entrenamiento
 function gastoFormula(core, fecha, dia, kg) {
   const p = core.perfil, e = edadHoy(p, fecha), ses = sesionesDe(core, fecha, dia), n = NIVEL[p.act] || 0, dos = f => p.sexo === 'x' || !p.sexo ? (f('h') + f('m')) / 2 : f(p.sexo); let bmr, base;
   if (e < 19) { bmr = dos(s => s === 'h' ? 17.686 * kg + 658.2 : 13.384 * kg + 692.6); base = dos(s => { const [c, a, h, w] = ENJ[s][n]; return c + a * e + h * p.alt + w * kg + (e < 14 ? (s === 'h' ? 25 : 30) : 20); }); }
   else { bmr = 10 * kg + 6.25 * p.alt - 5 * e + (p.sexo === 'h' ? 5 : p.sexo === 'm' ? -161 : -78); base = bmr * (ACTIV[p.act] || 1.5); }
-  return { bmr, base, ent: ses.reduce((s, x) => s + ((ENTRENOS[x.t] || 5) - 1) * kg * x.min / 60, 0), ses };
+  return { bmr, base, ent: ses.reduce((s, x) => s + kcSes(x, kg), 0), ses };
 }
 // la corrección que estaba en uso ese día, para que los días pasados conserven la meta que tuvieron
 const apEn = (A, f) => { const l = A.log || []; if (!l.length || l[l.length - 1].d <= f) return A.c || 0; const p = l.filter(x => x.d <= f).slice(-1)[0]; return p ? p.c : 0; };
@@ -123,7 +125,7 @@ const pisoDe = (p, bmr, base) => Math.min(Math.max(bmr, { h: 1500, m: 1200 }[p.s
 // kilos por semana: el recomendado, el máximo sano y el que se usa hoy
 function ritmoDe(core, fecha, kg, r) {
   const p = core.perfil, S = pesoSano(p, fecha), { bmr, base } = gastoFormula(core, fecha, { ses: 0 }, kg), mio = core.modo === 'aprende' && core.apr ? apEn(core.apr, fecha) : 0;
-  const ent = Object.values(p.semana || {}).flat().reduce((s, x) => s + ((ENTRENOS[x.t] || 5) - 1) * kg * x.min / 60, 0) / 7, TD = base + mio + ent, d7 = KCKG / 7, mayor = S && S.mayor;
+  const ent = Object.values(p.semana || {}).flat().reduce((s, x) => s + kcSes(x, kg), 0) / 7, TD = base + mio + ent, d7 = KCKG / 7, mayor = S && S.mayor;
   let rec, max, lim;
   if (r === 'grasa') { const de = S && kg > S.hi; rec = Math.min(kg * (mayor ? .004 : de ? .007 : .005), TD * .2 / d7); lim = max = Math.max(0, Math.min(kg * (mayor || !de ? .007 : .01), .9, TD * .25 / d7, (base + mio - pisoDe(p, bmr, base + mio)) / d7)); }
   else { const alto = S && kg >= S.tope, bajo = S && kg < S.lo; rec = kg * (alto ? .002 : bajo ? .005 : .003); max = kg * (alto ? .0025 : bajo ? .0075 : .005); lim = TD * .2 / d7; max = Math.min(max, lim); if (alto) lim = max; }
@@ -631,4 +633,4 @@ function ejemplo(core, hoy) {
   }
   return { core: { ...core, pesos, adj: 0, adjLog: [] }, days };
 }
-if (typeof module !== 'undefined') module.exports = { RECETAS, deReceta, pasosR, casi, refuerza, fuenteP, REPARTO, ponRitmo, seMueve, ACTIV, ENTRENOS, ritmoDe, simula, revisaTiempo, migraF, fuerza, pesoSano, sugiere, revisaMeta, plazo, llego, pesoProm, recalcula, nutr, gastoFormula, diaLibre, prom, totDia, gCat, edadHoy, pesoHoy, pesoMeta, cuentaPlato, rango, vasosMeta, vida, estadisticas, tapaHueco, ejemplo, cuentaPlato, iso, mas, entre, lunesDe, azar, meta, rumbo, armar, despensa, planSemana, compras, tendencia, juego, racha, pasos, piezas, permitido, buscaId, completa, parte, REPARTO, sesionesDe, corto, misiones, aFecha, alergia, sustituye, contiene, ALERGENOS, alergiaNombre, recetario, haz };
+if (typeof module !== 'undefined') module.exports = { RECETAS, deReceta, pasosR, casi, refuerza, fuenteP, REPARTO, ponRitmo, seMueve, ACTIV, ENTRENOS, ritmoDe, simula, revisaTiempo, migraF, fuerza, pesoSano, sugiere, revisaMeta, plazo, llego, pesoProm, recalcula, nutr, gastoFormula, diaLibre, prom, totDia, gCat, edadHoy, pesoHoy, pesoMeta, cuentaPlato, rango, vasosMeta, vida, estadisticas, tapaHueco, ejemplo, cuentaPlato, iso, mas, entre, lunesDe, azar, meta, rumbo, armar, despensa, planSemana, compras, tendencia, juego, racha, pasos, piezas, permitido, buscaId, completa, parte, REPARTO, sesionesDe, kcSes, corto, misiones, aFecha, alergia, sustituye, contiene, ALERGENOS, alergiaNombre, recetario, haz };
