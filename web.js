@@ -74,6 +74,8 @@
 
   /* En iPhone, Safari y el ícono de inicio guardan datos por separado: primero se instala y luego se crea el perfil. */
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), andr = /Android/.test(ua), dentro = navigator.standalone || matchMedia('(display-mode: standalone)').matches, otra = /Instagram|FBAN|FBAV|TikTok|musical_ly|Line\//.test(ua);
+  /* Desde el ícono, algunos iPhone le dan a la página menos alto que la pantalla y queda una franja abajo: el menú la cubre y no aparta espacio dos veces. */
+  if (ios && navigator.standalone) { const mide = () => { const f = screen.height - innerHeight; document.documentElement.classList.toggle('corta', innerHeight > innerWidth && f > 20 && f < 90); }; mide(); addEventListener('resize', mide); addEventListener('pageshow', mide); setTimeout(mide, 1200); }
   let inst = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); inst = e; const b = document.querySelector('#ins-a'); if (b) b.hidden = false; });
   if (!(ios || andr) || dentro || lee(LS) || lee('numi-nav')) return arranca();
   const L = otra ? [`Toca el menú <b>···</b> de esta pantalla.`, `Elige <b>Abrir en ${ios ? 'Safari' : 'el navegador'}</b>.`] : ios ? ['Toca <b>Compartir</b>. Si no lo ves, está en el botón <b>···</b>', 'Baja y toca <b>Agregar a Inicio</b>.', 'Deja activado <b>Abrir como app web</b> si aparece, y toca <b>Agregar</b>.', 'Abre Numi desde su ícono.'] : ['Toca el menú <b>⋮</b> de tu navegador.', 'Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.', 'Abre Numi desde su ícono.'];
