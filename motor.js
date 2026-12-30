@@ -206,7 +206,7 @@ const precio = (core, f) => (core.precios && core.precios[f.id]) ?? f.pr;
 const costo = (core, f, g) => g * f.fa / 1000 * precio(core, f);
 const nutr = (f, g) => ({ k: f.k * g / 100, p: f.p * g / 100, h: f.h * g / 100, f: f.f * g / 100 });
 const suma = l => l.reduce((a, x) => ({ k: a.k + x.k, p: a.p + x.p, h: a.h + x.h, f: a.f + x.f }), { k: 0, p: 0, h: 0, f: 0 });
-const corto = f => f.n.replace(/ (cocid|drenad|deshebrad|horneada|reventado|en hojuelas|desgranado|natural|texturizada|hidratada)[a-zé]*\b.*$/, '').replace(/ (sin|con) piel| entero(?!\w)| en agua| en aceite| 90\/10| 80\/20/g, '');
+const corto = f => f.n.replace(/ (cocid|drenad|deshebrad|horneada|reventado|en hojuelas|desgranado|natural|texturizada|hidratada)[a-zé]*\b.*$/, '').replace(/ sin piel| entero(?!\w)| en agua| en aceite| 90\/10| 80\/20/g, '').replace('Pollo rostizado con piel', 'Pollo rostizado');
 const piezas = (f, g) => f.un === 'cucharada' && g < 12.5 ? (n => `${n} ${n === 1 ? 'cucharadita' : 'cucharaditas'}`)(Math.max(.5, Math.round(g / f.u * 6) / 2)) : f.u ? (n => `${n} ${f.un}${n === 1 || /s$/.test(f.un) ? '' : /[aeiouáéó]$/.test(f.un) ? 's' : /z$/.test(f.un) ? 's' : f.un === 'plátano' ? 's' : 'es'}`)(Math.round(g / f.u * 2) / 2) : '';
 
 // si cambian los datos de un alimento, lo ya anotado y los platos guardados se vuelven a calcular con los mismos gramos
@@ -222,22 +222,24 @@ function rango(f) {
   const u = f.u;
   if (f.id === 'huevo-entero') return [50, 200, 50];
   if (f.id === 'claras-de-huevo') return [33, 198, 33];
-  if (/polvo/.test(f.id)) return [30, 60, 30];
+  if (/polvo/.test(f.id) && f.c !== 'gra') return [30, 60, 30];
   if (/salchicha/.test(f.id)) return [40, 160, 40];
   if (f.id === 'huevo-de-codorniz') return [45, 180, 9];
-  if (/tocino|chorizo|chicharron|salami|machaca/.test(f.id)) return [20, 80, 10];
+  if (/tocino|chorizo|chicharron|salami|machaca|carne-seca|panceta/.test(f.id)) return [20, 80, 10];
   if (/^milanesa|empanizado|chuleta-ahumada/.test(f.id)) return [u, u * 2, u];
   if (/nuggets|alitas/.test(f.id)) return [u * 3, u * 10, u];
   if (f.c === 'pan') return [u || 30, u >= 60 ? u * 2 : u === 25 ? 200 : u === 30 || u === 27 ? 4 * u : u >= 40 ? u * 3 : u * 6, u || 30];
-  if (f.c === 'lac') return /leche|kefir/.test(f.id) ? [150, 400, 10] : /yogur/.test(f.id) ? [100, 350, 10] : /cottage|requeson/.test(f.id) ? [60, 200, 10] : [30, 110, 5];
+  if (f.c === 'hue' && u) return [u, u * 4, u];
+  if (f.c === 'lac') return /leche|kefir/.test(f.id) ? [150, 400, 10] : /yogur|skyr|quark/.test(f.id) ? [100, 350, 10] : /cottage|requeson/.test(f.id) ? [60, 200, 10] : [30, 110, 5];
   if (f.c === 'beb') return [200, 400, 50];
   if (f.c === 'leg') return [80, 250, 10];
   if (f.c === 'soy') return [80, 250, 10];
+  if (/salvado|germen-de-trigo/.test(f.id)) return [10, 40, 5];
   if (f.c === 'cer') return f.k > 300 ? [20, 110, 5] : [80, 300, 10];
   if (f.c === 'ver') return [80, 200, 10];
   if (f.c === 'fru') return f.k > 200 ? (u ? [u, Math.max(u, Math.round(60 / u) * u), u] : [20, 60, 10]) : u ? (u < 40 ? [Math.round(80 / u) * u, Math.round(200 / u) * u, u] : [u, u * 2, u]) : [80, 250, 10];
   if (f.c === 'gra') return f.k > 800 ? [5, 20, 5] : f.id === 'aguacate' ? [30, 120, 10] : /chia|linaza|ajonjoli/.test(f.id) ? [5, 20, 5] : /hummus|aceituna|guacamole/.test(f.id) ? [30, 100, 10] : [10, 40, 5];
-  if (/jamon/.test(f.id)) return [40, 160, 20];
+  if (/jamon|en-rebanadas|mortadela|bolona|roast-beef|lomo-canadiense|queso-de-puerco|morcilla/.test(f.id)) return [40, 160, 20];
   return [60, 300, 10];
 }
 // la proteína de un plato sale sobre todo de su fuente principal, no de sumar la poquita del arroz o la fruta
@@ -274,7 +276,7 @@ const caro = (core, f, rol) => {
   return rol === 'P' ? c * 2500 / Math.max(f.p, 3) : rol === 'C' ? c * 20000 / f.k : rol === 'G' ? c * 9000 / f.k : c * 120;
 };
 // qué alimentos ayudan más a lo que la persona quiere lograr
-const PROC = /jamon|salchicha|tocino|chorizo|salami|chuleta-ahumada|nuggets|chicharron|pastor/, SATU = f => /mantequilla|manteca|aceite-de-coco|margarina/.test(f.id) || (f.c === 'lac' && /crema/.test(f.id)), HIERRO = /bistec|filete-de-res|higado|machaca|molida-de-res-90|espinaca|lenteja|frijol|garbanzo/, CARGA = /arroz|pasta|papa|avena|platano|camote|bolillo|fideo/;
+const PROC = /jamon|salchicha|mortadela|en-rebanadas|carne-seca|salmuera|morcilla|queso-de-puerco|tocino|chorizo|salami|chuleta-ahumada|nuggets|chicharron|pastor/, SATU = f => /mantequilla|manteca|aceite-de-coco|margarina/.test(f.id) || (f.c === 'lac' && /crema/.test(f.id)), HIERRO = /bistec|filete-de-res|higado|machaca|molida-de-res-90|espinaca|lenteja|frijol|garbanzo/, CARGA = /arroz|pasta|papa|avena|platano|camote|bolillo|fideo/;
 function gusto(p, f, rol) {
   const M = p.metas || []; if (!M.length) return 1; let w = 1; const sano = M.includes('sano'), en = M.includes('energia');
   if (sano || en) { if (f.c === 'cer' || f.c === 'pan') w *= (f.fi || 0) * 100 / f.k >= 1.2 ? 2 : .35; if (f.c === 'leg') w *= 1.8; if (PROC.test(f.id)) w *= .12; }
@@ -294,12 +296,12 @@ function elige(core, lista, rol, o) {
 }
 const SLOTS = { desayuno: 'Desayuno', comida: 'Comida', cena: 'Cena', colacion: 'Colación' };
 // en el embarazo no se proponen: crudos, curados, quesos de moho ni hígado
-const CUIDA = /^(jamon-serrano|salmon-ahumado|queso-(brie|azul)|pepperoni|salami|higado|germen|pastrami)/;
+const CUIDA = /^(jamon-serrano|salmon-ahumado|queso-(brie|azul)|pepperoni|salami|higado|germen|pastrami|salmon-crudo|ostion-fresco|pate|caviar|pescado-ahumado|queso-camembert|pez-espada|carne-seca)/;
 // qué tanto aparece cada cocina en el plan
 const COCINAS = { dia: 'De diario', med: 'Mediterránea y europea', asia: 'Asiática', lat: 'Latina', ame: 'Americana', mex: 'Mexicana' }, TOCA = { dia: 1.3, med: 1.1, asia: .9, lat: .6, ame: .7, mex: .8 };
 const COCCION = { plancha: 'A la plancha', horno: 'Al horno', aire: 'Freidora de aire', guisado: 'Guisado', vapor: 'Hervido o al vapor', frio: 'Sin cocinar' };
 function despensa(core, solo) {
-  return todos(core).filter(f => !f.t.includes('y') && (solo || !f.t.includes('x')) && !HECHOS[f.c] && f.c !== 'ext' && permitido(core, f) && (!solo || solo.includes(f.id)));
+  return todos(core).filter(f => !f.t.includes('y') && !f.t.includes('w') && !(core.perfil.emb && CUIDA.test(f.id)) && (solo || !f.t.includes('x')) && !HECHOS[f.c] && f.c !== 'ext' && permitido(core, f) && (!solo || solo.includes(f.id)));
 }
 /* ---------- recetario: platos de verdad, con gramos a la medida ---------- */
 const RECETAS = RECETARIO.trim().split('\n').map((l, k) => {
@@ -307,7 +309,7 @@ const RECETAS = RECETARIO.trim().split('\n').map((l, k) => {
   return { k, n: p[0], s: p[1], fam: p[2].split('.')[0], coc: p[2].split('.')[1], met: p[3], min: +p[4], ing: p[5].split(',').map(x => { const m = /^(\??)([PCVGF]) (\S+) (\d+)-(\d+)$/.exec(x), niv = sub(m[3]).map(b => exp(b).flat()); return { op: !!m[1], rol: m[2], niv, ids: new Set(niv.flat()), a: +m[4], b: +m[5] }; }), p: p.slice(6).join(';').split(' // ') };
 });
 const porNombre = new Map(RECETAS.map(r => [r.n, r])), LETRA = { desayuno: 'd', comida: 'c', cena: 'n', colacion: 's' };
-const LISTO = /rostizado|nuggets|milanesa|alitas|carnitas|machaca|empanizado|al-pastor|barbacoa/, FRIO = /jamon|atun-en|sardina|salami|surimi/;
+const LISTO = /rostizad|nuggets|milanesa|alitas|carnitas|machaca|empanizad|al-pastor|barbacoa|tilapia-frita|calamar-frito|en-salsa|en-salmuera/, FRIO = /jamon|atun-en|sardina|salami|surimi|mortadela|bolona|en-rebanadas|pastrami|roast-beef|ahumad[oa]$|enlatado|en-lata|carne-seca|queso-de-puerco|lomo-canadiense|pepperoni|anchoa/;
 const comun = f => /^(pollo|pechuga-de-pollo|muslo-de-pollo|pierna-de-pollo)/.test(f.id) ? 'pollo' : /pavo-cocida/.test(f.id) && !/molida/.test(f.id) ? 'pavo' : /^molida-de-(pollo|pavo|cerdo)/.test(f.id) ? 'carne molida de ' + RegExp.$1 : /^molida/.test(f.id) ? 'carne molida' : /^(lomo|pierna|chuleta)-de-cerdo/.test(f.id) ? 'cerdo' : /^frijol(-|$)/.test(f.id) ? 'frijol' : /^huevo-entero/.test(f.id) ? 'huevo' : /^atun-en/.test(f.id) ? 'atún' : /^yogur/.test(f.id) ? 'yogur' : /^falda|^chambarete/.test(f.id) ? 'res' : /^pasta/.test(f.id) ? 'pasta' : corto(f).toLowerCase();
 function pasoRango(f, a, b) { // porciones que se pueden medir: piezas completas, cucharaditas o de 5 en 5
   if (f.u && /pan|hue/.test(f.c) || f.u >= 40 && /ave|res|mar|fru/.test(f.c)) { const u = f.u; if (f.c === 'fru' && b < u * .8) return [a, b, b <= 12 ? 1 : 5]; const lo = Math.max(u, Math.round(a / u) * u); return [lo, Math.max(lo, Math.floor(b / u + .01) * u), u]; }
@@ -387,9 +389,9 @@ function casi(core, slot, n = 3) {
 }
 function armar(core, slot, T, o) {
   const rec = cocinaR(core, slot, T, o); if (rec) return rec;
-  const P = o.pool, c = (...x) => P.filter(f => x.includes(f.c)), d = l => l.filter(f => f.t.includes('d')), pon = [], falta = [];
+  const P = o.pool, c = (...x) => P.filter(f => x.includes(f.c) && f.id !== 'limon'), d = l => l.filter(f => f.t.includes('d')), pon = [], falta = [];
   const mete = (rol, lista, nombre) => { const f = elige(core, lista.filter(f => !pon.some(x => x.f === f)), rol, o); if (f) pon.push({ f, rol }); else if (nombre) falta.push(nombre); return f; };
-  const quesos = c('lac').filter(f => /queso|requeson/.test(f.id)), lacteo = c('lac', 'beb').filter(f => f.t.includes('d') && !/queso|requeson/.test(f.id));
+  const quesos = c('lac').filter(f => /queso|requeson/.test(f.id)), lacteo = c('lac', 'beb').filter(f => f.t.includes('d') && !/queso|requeson/.test(f.id) && (f.c === 'lac' || /^bebida-de-(soya|almendra|avena|arroz|coco)|leche/.test(f.id)));
   const secos = c('cer').filter(f => f.t.includes('d')), semillas = c('gra').filter(f => f.k > 480 && f.k < 800);
   if (slot === 'colacion') {
     const op = [lacteo, semillas, c('hue'), quesos.filter(f => f.t.includes('d'))].filter(l => l.length);
@@ -432,7 +434,7 @@ function armar(core, slot, T, o) {
   if (slot !== 'colacion') for (let i = 0; i < 2 && topeP(pon) < T.p * .8; i++) { const l = segundaP(slot, pon, P); if (!l.length) break; mete('P', l); }
   if (slot !== 'colacion' && topeK(pon) < T.k * 1.15) mete('C', c('cer', 'pan').filter(f => slot === 'desayuno' ? f.t.includes('d') : f.k < 300 && !f.t.includes('d') || /tortilla/.test(f.id)));
   if (o.solo && (!pon.length || (slot !== 'colacion' && !pon.some(x => x.rol === 'P' || x.rol === 'C')))) { // con poco en casa, arma con lo que haya
-    const r = x => P.filter(f => ROLCAT[f.c] === x); if (slot === 'colacion') mete('F', r('F')); if (!pon.length || slot !== 'colacion') { mete('P', r('P')); mete('C', r('C')); if (slot !== 'colacion') mete('V', r('V')); } if (!pon.length) mete('G', r('G').filter(f => f.k < 800));
+    const r = x => P.filter(f => ROLCAT[f.c] === x && f.id !== 'limon'); if (slot === 'colacion') mete('F', r('F')); if (!pon.length || slot !== 'colacion') { mete('P', r('P')); mete('C', r('C')); if (slot !== 'colacion') mete('V', r('V')); } if (!pon.length) mete('G', r('G').filter(f => f.k < 800));
   }
   if (!pon.length) return null;
   const items = ajusta(pon, T).map(x => ({ id: x.f.id, g: x.g, rol: x.rol }));
@@ -475,18 +477,18 @@ function pasos(core, m, prep) {
   const l = (r, ...cs) => fs.filter(x => (!r || x.rol === r) && (!cs.length || cs.includes(x.f.c))), n = x => `${x.g} g de ${corto(x.f).toLowerCase()}`;
   const cer = fs.filter(x => (x.f.c === 'cer' && x.f.k < 300 && x.f.fa !== 1) || (x.f.c === 'leg' && x.f.fa < 1));
   if (cer.length) S.push('Ten listos y ya cocidos: ' + cer.map(n).join(', ') + '. Pésalos después de cocer.');
-  const carne = l('', 'ave', 'res', 'mar').filter(x => !FRIO.test(x.f.id) && !LISTO.test(x.f.id)), t = x => x.f.c === 'ave' ? 74 : /molida|higado/.test(x.f.id) ? 71 : 63;
+  const carne = l('', 'ave', 'res', 'mar').filter(x => !FRIO.test(x.f.id) && !LISTO.test(x.f.id)), t = x => x.f.c === 'ave' ? 74 : /molida|higado|salchicha|corazon|rinon/.test(x.f.id) ? 71 : 63;
   const modo = {
     plancha: 'en sartén o plancha bien caliente, 4 a 6 min por lado', horno: 'al horno a 200 °C, 18 a 25 min', aire: 'en la freidora de aire a 190 °C, 10 a 15 min, volteando a la mitad',
     guisado: 'en trozos con un poco de agua y sal, tapado a fuego medio 15 a 20 min', vapor: 'hervido o al vapor, 12 a 20 min según el grosor', frio: ''
   };
   // cortes duros y mariscos no se hacen como un filete
-  const otro = x => /chambarete|costilla|falda|deshebrad/.test(x.f.id) && prep !== 'horno' ? 'a fuego bajo con agua y sal, tapado de 2 a 3 h (40 a 60 min en olla de presión), hasta que se deshaga' : /pulpo/.test(x.f.id) ? 'en agua hirviendo 45 a 60 min, hasta que un cuchillo entre fácil' : /ostion|camaron|calamar|jaiba/.test(x.f.id) ? 'en sartén caliente 3 a 5 min, hasta que quede firme y ya no se vea transparente' : '';
+  const otro = x => /chambarete|costilla|falda|deshebrad|rabo|lengua|panza|pecho-de-res|guisar|patitas|patas-de|mollejas|corazon|cabrito/.test(x.f.id) && prep !== 'horno' ? 'a fuego bajo con agua y sal, tapado de 2 a 3 h (40 a 60 min en olla de presión), hasta que se deshaga' : /pulpo/.test(x.f.id) ? 'en agua hirviendo 45 a 60 min, hasta que un cuchillo entre fácil' : /ostion|camaron|calamar|jaiba|langosta|cangrejo|mejillon|almeja|callo-de/.test(x.f.id) ? 'en sartén caliente 3 a 5 min, hasta que quede firme y ya no se vea transparente' : '';
   for (const x of carne) S.push(prep === 'frio' ? `Usa ${n(x)} que ya tengas cocido y desmenúzalo.` : otro(x) ? `Cocina ${corto(x.f).toLowerCase()} ${otro(x)}. Sirve ${x.g} g ya cocidos.` : `Cocina ${corto(x.f).toLowerCase()} ${modo[prep] || modo.plancha}, hasta que el centro llegue a ${t(x)} °C. Sirve ${x.g} g ya cocidos.`);
   const cal = l('', 'ave', 'res', 'mar').filter(x => LISTO.test(x.f.id)); if (cal.length) S.push('Calienta ' + cal.map(n).join(' y ') + ' hasta que el centro llegue a 74 °C y salga humeando.');
-  for (const x of l('', 'soy')) S.push(`Dora ${n(x)} en cubos 6 a 8 min con sal.`);
-  for (const x of l('', 'hue')) S.push(prep === 'vapor' || prep === 'frio' ? `Hierve ${piezas(x.f, x.g)} (${x.g} g) 10 min y pélalos.` : `Cocina ${piezas(x.f, x.g)} (${x.g} g) a fuego medio hasta que cuajen por completo.`);
-  const v = l('', 'ver'), cruda = v.filter(x => prep === 'frio' || CRUDAS.includes(x.f.id)), coc = v.filter(x => !cruda.includes(x));
+  for (const x of l('', 'soy')) S.push(/polvo/.test(x.f.id) ? `Mezcla ${n(x)} en un vaso con 250 ml de agua fría.` : /natto/.test(x.f.id) ? `Ten a la mano ${n(x)}.` : /tofu|tempeh|seitan|soya/.test(x.f.id) ? `Dora ${n(x)} en cubos 6 a 8 min con sal.` : `Calienta ${n(x)} en sartén 4 a 6 min, volteando a la mitad.`);
+  for (const x of l('', 'hue')) { const uno = x.f.u && Math.round(x.g / x.f.u) === 1; S.push(prep === 'vapor' || prep === 'frio' ? `Hierve ${piezas(x.f, x.g)} (${x.g} g) 10 min y ${uno ? 'pélalo' : 'pélalos'}.` : `Cocina ${piezas(x.f, x.g)} (${x.g} g) a fuego medio hasta que ${uno ? 'cuaje' : 'cuajen'} por completo.`); }
+  const v = l('', 'ver'), cruda = v.filter(x => prep === 'frio' || CRUDAS.includes(x.f.id) || /^lechuga|hojas-(verdes|de-betabel)|berros|endivia|radicchio|diente-de-leon|en-vinagre|palmito|castana-de-agua|chucrut|kimchi|colinabo/.test(x.f.id)), coc = v.filter(x => !cruda.includes(x));
   if (cruda.length) S.push('Lava, desinfecta y pica ' + cruda.map(n).join(' y ') + '.');
   if (coc.length) S.push((s => coc.every(x => /mixtas/.test(x.f.id)) ? s[0].toUpperCase() + s.slice(1) : 'Lava, pica y ' + s)((prep === 'horno' ? 'hornea 15 a 20 min ' : prep === 'aire' ? 'pon 8 a 10 min en la freidora ' : prep === 'vapor' ? 'cuece al vapor 5 a 8 min ' : 'saltea 3 a 5 min ') + coc.map(n).join(' y ') + '.'));
   const sab = m.slot === 'colacion' || !(v.length || carne.length) ? [] : (core.casa || []).map(i => buscaId(core, i)).filter(f => f && f.c === 'ver' && f.t.includes('y') && !/pepinillo/.test(f.id) && permitido(core, f)).slice(0, 4); if (sab.length) S.push('Dale sabor con lo que ya tienes: ' + sab.map(f => corto(f).toLowerCase()).join(', ') + '. Casi no suma calorías.');

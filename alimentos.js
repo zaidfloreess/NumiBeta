@@ -5,7 +5,7 @@
 const CATS = {
   ave: 'Aves', res: 'Res y cerdo', mar: 'Pescados y mariscos', hue: 'Huevo', lac: 'Lácteos', leg: 'Leguminosas',
   soy: 'Proteína vegetal', cer: 'Cereales y tubérculos', pan: 'Tortilla y pan', ver: 'Verduras', fru: 'Frutas',
-  gra: 'Grasas y semillas', cas: 'Platos de diario', mun: 'Cocinas del mundo', rap: 'Comida rápida', mex: 'Cocina mexicana', pos: 'Pan dulce y postres', bot: 'Botanas y dulces', beb: 'Bebidas', ext: 'Salsas y extras'
+  gra: 'Grasas y semillas', cas: 'Platos de diario', mun: 'Cocinas del mundo', rap: 'Comida rápida', mex: 'Cocina mexicana', mrc: 'Productos de marca', pos: 'Pan dulce y postres', bot: 'Botanas y dulces', beb: 'Bebidas', ext: 'Salsas y extras'
 };
 const DATOS = {
 ave: `Pechuga de pollo cocida|165|31|0|3.6|0|150|1.38
@@ -1728,8 +1728,1120 @@ pos|Fresas con chocolate|126|1.9|14.1|7.4|3.5|129|fresa|120|||x|cghlns|8.1,4.1,4
 pos|Affogato|152|2.6|17.2|8|0.5|90|helado|130|||lx|chn|15.5,5,59,159,94,0.1,11,0.4,86,0.3
 beb|Té matcha con leche|65|2.8|7|2.9|0|26|kiwi|300|||lx||7.2,1.7,39,119,102,0,9,0,41,0.5
 beb|Lassi de mango|61|2|10.2|1.7|0.5|43|p-licuadon|300|||lx||9.8,1.1,23,128,64,0.1,9,11.2,30,0.2
-beb|Smoothie de plátano con crema de cacahuate|108|3.8|11.7|5.7|1.2|40|p-licuadob|350|||clx|n|7.7,1.9,57,233,74,0.2,27,2.7,29,0.3`;
-const HECHOS = { cas: 1, rap: 1, mun: 1, mex: 1, pos: 1, bot: 1 };
+beb|Smoothie de plátano con crema de cacahuate|108|3.8|11.7|5.7|1.2|40|p-licuadob|350|||clx|n|7.7,1.9,57,233,74,0.2,27,2.7,29,0.3
+ave|Pechuga de pollo con piel cocida|206|25.7|0|10.6|0|140|pechuga|120|||x||0,2.5,329,292,7,0.5,24,0,17,0.2|1.4
+ave|Muslo de pollo con piel cocido|243|22.6|0|16.3|0|90|muslo|120|||x||0,4.3,406,246,9,1.1,21,0,16,0.4|1.6
+ave|Pierna de pollo con piel cocida|204|22.7|0|11.9|0|80|pierna|120|||x||0,2.9,427,240,11,1.1,21,0,12,0.4|1.7
+ave|Pechuga rostizada sin piel|144|28|0|3.6|0|161|rostizado|120|||x||0,0.9,328,284,13,0.5,25,0,5,0.3|1.5
+ave|Muslo rostizado sin piel|193|24.1|0|10.7|0|161|rostizado|100|||x||0,2.8,335,262,13,1,21,0,13,0.5|1.6
+ave|Alitas de pollo rostizadas|257|23.4|0.6|18|0|110|alitas||30|alita|x||0.6,4.6,579,285,33,0.9,23,0,26,0.5|2.2
+ave|Pollo enlatado|185|25.3|0.9|8.1|0|250|deshebrado|85|||x||0,2.2,482,153,14,1.3,19,0,53,1
+ave|Hígado de pollo cocido|189|20|6.5|8.7|0.2|70|higado|100|||x||0,2.6,453,232,11,10.1,20,16.3,2808,15.1|1.4
+ave|Mollejas de pollo cocidas|153|30.2|0|2.7|0|70|higado|100|||x||0,0.7,363,178,17,3.2,3,0,0,1|1.4
+ave|Patas de pollo cocidas|215|19.4|0.2|14.6|0|50|alitas|100|||x||0,3.9,67,31,88,0.9,5,0,30,0.5|1.5
+ave|Pechuga de pollo en rebanadas|98|17.4|2.9|1.9|0|190|jamonpavo||20|rebanada|dx|gls|0.8,0.6,1032,360,11,0.4,26,0,2,0.1
+ave|Pechuga de pavo en rebanadas|106|14.8|2.2|3.8|0|200|jamonpavo||20|rebanada|dx|gls|0.9,0.9,810,371,14,0.4,19,0,0,0.4
+ave|Muslo de pavo cocido|161|26.9|0|6|0|180|muslo|120|||x||0,1.8,458,225,17,1.3,26,0,5,1.6|1.6
+ave|Pierna de pavo rostizada|203|26.9|0|10.1|0|170|pierna|150|||x||0,3.1,442,262,27,1.9,23,0,5,0.8|1.6
+ave|Tocino de pavo|368|29.5|4.2|25.9|0|240|tocino||8|rebanada|dx|gls|4.2,6.9,2021,666,163,2.6,30,0,19,1.9|1.6
+ave|Salchicha fresca de pollo o pavo|193|19.7|1.1|12.2|0|180|salchicha||75|pieza|x|gls|0,3,705,365,38,1.4,22,0,0,1.4|1.2
+ave|Codorniz cocida|226|25|0|14|0|320|muslo|100|||x||0,3.9,214,215,15,4.4,22,2.3,70,0.4|1.7
+ave|Pato rostizado con piel|336|18.9|0|28.2|0|350|rostizado|120|||x||0,9.6,221,203,11,2.7,16,0,63,0.3|1.7
+res|Rib eye cocido|289|23.5|0|21.6|0|480|bistec|180|||x||0,9.6,361,258,11,2.2,22,0,8,2.1|1.35
+res|T-bone cocido|274|25.2|0|18.4|0|420|bistec|180|||x||0,7.4,371,255,19,3,20,0,7,2|1.6
+res|New York cocido|262|26.2|0|16.7|0|450|bistec|180|||x||0,6.6,361,325,19,1.7,22,0,0,1.6|1.35
+res|Sirloin cocido|262|26.2|0|16.7|0|300|bistec|150|||x||0,6.6,361,325,19,1.7,22,0,0,1.6|1.35
+res|Diezmillo cocido|225|26|0.2|13.4|0|210|bistec|150|||x||0,5.6,380,308,13,3.2,23,0,7,3.6|1.4
+res|Pulpa de res cocida|166|29.7|0|4.3|0|210|bistec|120|||x||0,1.8,382,430,18,3.2,17,0,5,2.3|1.4
+res|Carne de res para guisar cocida|251|28.4|0|15.4|0|190|chambarete|120|||x||0,6.1,370,282,14,2.9,20,0,5,3.2|1.5
+res|Costilla de res en salsa|253|18.2|12.1|14.1|0.3|190|costilla|150|||x|gs|9.9,5.5,650,293,23,1.3,19,0.2,3,1.1|2
+res|Pecho de res cocido|231|29.4|0|12|0|200|falda|120|||x||0,4.6,377,285,10,2.7,22,0,1,2.6|1.5
+res|Roast beef|206|29.1|0|9.7|0|260|bistec|100|||x||0,3.8,372,332,15,2.9,18,0,4,2.6|1.4
+res|Rabo de res cocido|257|25.9|0|16.5|0|190|chambarete|120|||x||0,6.7,357,269,13,2.2,20,0,3,1.8|2
+res|Lengua de res cocida|282|19.1|0|22.1|0|260|chambarete|100|||x||0,8.1,372,183,5,2.6,15,1.3,0,3.1|1.6
+res|Panza de res cocida|89|12.6|0|3.9|0|110|falda|100|||x||0,1.3,425,70,72,0.6,14,0,0,1.1|1.6
+res|Corazón de res cocido|164|28.3|0.2|4.7|0|90|higado|100|||x||0,1.4,366,217,5,6.3,21,0,0,10.7|1.5
+res|Riñón de res cocido|157|27.1|0|4.6|0|80|higado|100|||x||0,1.4,400,134,19,5.8,12,0,0,25|1.5
+res|Carne seca en tiras|410|33.2|11|25.6|1.8|700|cecina|30|||x|gs|9,10.8,1785,597,20,5.4,51,0,0,1
+res|Carne en salmuera cocida|251|18.2|0.5|19|0|320|cecina|85|||x|gs|0,6.3,973,145,8,1.9,12,0,0,1.6|1.4
+res|Filete de cerdo cocido|134|24.7|0.1|3.4|0|170|lomo|120|||kx||0,1.2,339,462,6,1.1,28,0,0,0.5|1.35
+res|Panceta de cerdo cocida|404|26.6|0|32.2|0|170|chicharron|80|||kx||0,11.7,448,284,55,1.1,20,0,10,0.9|1.6
+res|Bistec de cerdo cocido|264|25.2|0|17.4|0|130|chuleta|120|||kx||0,6.5,316,323,26,1.7,22,0,1,0.9|1.4
+res|Patitas de cerdo cocidas|236|21.8|0|15.9|0|70|costilla|100|||kx||0,4.3,380,33,0,1,5,0,0,0.4|2
+res|Mortadela|311|16.4|3.1|25.4|0|180|jamon||20|rebanada|kx|glns|0,9.5,1246,163,18,1.4,11,0,0,1.5
+res|Salchicha boloña|281|10.3|6.3|23.8|0|120|jamon||28|rebanada|kx|gls|2,7.4,1100,320,125,1.2,15,0,0,0.5
+res|Paté de hígado|201|13.5|6.6|13.1|0|380|refritos||15|cucharada|xy|ghl|0,4,386,95,10,9.2,13,10,217,8.1
+res|Morcilla|379|14.6|1.3|34.5|0|160|chorizo|60|||kx|gl|1.3,13.4,680,38,6,6.4,8,0,0,1
+res|Salchicha de cerdo para desayuno|325|18.5|1.4|27.3|0|170|salchicha||25|pieza|kx|gls|1.1,8.8,814,342,9,1.2,16,0,28,1|1.3
+res|Salchicha polaca|337|12.5|5|29.7|0|180|salchicha||80|pieza|kx|gls|2.4,9.9,1062,306,42,1,16,14.7,9,0.7|1.1
+res|Salchicha de res|310|11.7|2.9|28|0|170|salchicha||50|pieza|x|gls|1.3,11.4,828,326,15,1.1,11,0,3,0.8
+res|Salchicha para hot dog|277|9.7|5|24.2|0|100|salchicha||45|pieza|kx|gls|2.8,7.6,828,341,106,1,10,18,26,0.6
+res|Salchichas vienesas en lata|230|10.5|2.6|19.4|0|200|salchicha||16|pieza|kx|gls|0,7.1,879,101,10,0.9,7,0,0,1
+res|Queso de puerco|157|13.8|0|10.9|0|140|jamon||28|rebanada|kx|gls|0,3.4,941,31,16,1.5,9,0,0,1.1
+res|Lomo canadiense|146|28.3|1.8|2.8|0|260|jamon||28|rebanada|kx|gls|1.2,1,993,999,7,0.6,27,0,0,0.4|1.2
+res|Cabrito cocido|142|26.9|0|3|0|380|barbacoa|120|||x||0,0.9,392,402,17,3.7,0,0,0,1.2|1.6
+res|Venado cocido|167|28.1|0|5.3|0|450|filetered|120|||x||0,2.7,374,378,10,3.7,27,0,0,2.1|1.4
+res|Bisonte cocido|178|25.3|0|8.6|0|480|filetered|120|||x||0,3.5,383,350,14,3.2,23,0,0,2.4|1.4
+mar|Robalo cocido|161|22.9|0|7|0|280|blanco|120|||px||0,1.8,300,319,13,0.4,51,0,69,0.3|1.5
+mar|Bagre cocido|189|18.9|0|11.9|0|130|blanco|120|||px||0,2.8,337,376,11,0.3,24,0,20,3.2|1.4
+mar|Lenguado cocido|128|15.4|0|6.9|0|260|blanco|120|||px||0,1.7,316,199,27,0.2,22,0,31,1.3|1.4
+mar|Halibut cocido|111|22.5|0|1.6|0|480|blanco|120|||px||0,0.4,82,528,9,0.2,28,0,22,1.3|1.3
+mar|Eglefino cocido|126|20.3|0|5.1|0|320|blanco|120|||px||0,1.3,300,356,14,0.2,26,0,38,2|1.3
+mar|Arenque cocido|203|23|0|11.6|0|200|sardina|100|||px||0,2.6,115,419,74,1.4,41,0.7,36,13.1|1.3
+mar|Caballa cocida|237|24.9|0|14.3|0|160|sardina|120|||px||0,4,322,505,29,1.4,35,2,40,4.9|1.4
+mar|Macarela en lata|156|23.2|0|6.3|0|130|sardina|85|||px||0,1.9,379,194,241,2,37,0.9,130,6.9|1.1
+mar|Lisa cocida|150|24.8|0|4.9|0|120|blanco|120|||px||,1.4,71,458,31,1.4,33,1.2,42,0.2|1.5
+mar|Perca cocida|139|19|0|6.5|0|220|blanco|120|||px||0,1.5,309,233,36,0.3,29,0,33,1.7|1.4
+mar|Pámpano cocido|244|23|0|16.3|0|260|blanco|120|||px||0,5.5,296,474,28,0.8,34,0,62,1.4|1.5
+mar|Pez espada cocido|172|23.5|0|7.9|0|380|atunfresco|120|||px||0,1.9,97,499,6,0.5,35,0,43,1.6|1.3
+mar|Dorado o mahi mahi cocido|109|23.7|0|0.9|0|280|blanco|120|||px||,0.2,113,533,19,1.4,38,0,62,0.7|1.3
+mar|Rape cocido|97|18.6|0|2|0|420|blanco|120|||px||,,23,513,10,0.4,27,1,14,1|1.3
+mar|Rodaballo cocido|122|20.6|0|3.8|0|480|blanco|120|||px||,,192,305,23,0.5,65,1.7,12,2.5|1.4
+mar|Anguila cocida|236|23.7|0|15|0|600|sardina|100|||px||,3,65,349,26,0.6,26,1.8,1137,2.9|1.3
+mar|Carpa cocida|162|22.9|0|7.2|0|90|blanco|120|||px||,1.4,63,427,52,1.6,38,1.6,10,1.5|1.6
+mar|Salmón enlatado|136|24.6|0|4.2|0|320|salmon|85|||px||0,0.7,378,326,60,0.6,24,0,20,5|1.1
+mar|Salmón rojo cocido|156|26.5|0|5.6|0|520|salmon|120|||px||0,1,92,436,11,0.5,36,0,58,4.5|1.25
+mar|Sardina en aceite|208|24.6|0|11.5|0|140|sardina|85|||px||0,1.5,307,397,382,2.9,39,0,32,8.9|1.2
+mar|Pescado ahumado|116|25.2|0|1|0|450|trucha|60|||px||0,0.2,763,415,49,1.4,54,0,24,1.6
+mar|Salmón crudo para sashimi|188|20.4|0|11.2|0|420|salmon|90|||px||0,2.5,63,364,8,0.3,27,2.9,52,3.5|1.1
+mar|Tilapia frita|237|17.2|11.7|13.5|0.5|130|pescado|120|||px||0.2,2.1,383,254,22,1.3,25,0,3,1.1|1.4
+mar|Caviar|264|24.6|4|17.9|0|4000|sardina||16|cucharada|pxy||0,4.1,1500,181,275,11.9,300,0,271,20
+mar|Langosta cocida|97|20.9|0|1|0|750|camaron|120|||mx||0,0.2,535,253,106,0.3,48,0,1,1.3|2.5
+mar|Cangrejo cocido|115|23.7|0|1.5|0|500|jaiba|100|||mx||,0.2,691,200,33,2.9,63,7.2,52,10.4|2.2
+mar|Cangrejo enlatado|83|17.9|0|0.7|0|420|jaiba|85|||mx||0,0.2,563,259,91,0.5,36,3.3,1,3.3
+mar|Cangrejo de río cocido|97|20.2|0|1.2|0|260|camaron|100|||mx||0,0.2,73,382,34,1.1,34,1.2,19,2.1|2.5
+mar|Ostión fresco|51|5.7|2.7|1.7|0|250|ostion||14|pieza|mx||0.6,0.5,85,156,59,4.6,18,0,13,8.8|1.2
+mar|Almejas en lata|108|18.3|4.5|1.2|0|320|ostion|85|||mx||0,0.2,70,52,49,1.8,24,0,101,12.7|1.2
+mar|Camarón asado|110|17.3|1.2|3.6|0|260|camaron|120|||mx||0,0.9,359,144,69,0.3,28,0,75,1.2|1.6
+mar|Camarón seco|250|51.1|0|3.4|0|500|camaron|20|||mxy||0,0.5,2175,200,362,5.3,82,10.2,0,1.9
+mar|Calamar frito|234|13.8|14.1|13.2|0.5|280|calamar|100|||mx|gh|0.2,1.9,377,211,39,1.4,30,2.9,10,0.9|1.3
+mar|Caracoles cocidos|158|20|2.5|6.9|0|600|ostion|60|||mx||0,1.1,287,474,13,4.4,310,0,35,0.5
+mar|Ancas de rana empanizadas|220|14.4|11.7|12.4|0.5|450|alitas|100|||gx|hl|0.2,1.7,387,241,28,2,20,0,14,0.3|1.6
+hue|Yema de huevo|328|16.2|1|28.8|0|60|huevo||17|yema|hxy||0.6,9.6,48,109,129,2.7,5,0,381,1.9
+hue|Huevo frito en mantequilla|182|11.6|0.9|14.6|0|60|huevo||46|huevo|dhlx||0.2,6,263,125,46,1.6,10,0,217,0.8|1.1
+hue|Huevo frito sin grasa|149|12.2|1.2|10.6|0|60|huevo||46|huevo|dhx||0.2,3.2,243,130,48,1.6,11,0,178,0.8|1.1
+hue|Huevo de pato cocido|224|12|1.4|18.6|0|120|huevo||70|huevo|hx||0.9,4.9,264,208,60,3.6,16,0,206,4|1.15
+lac|Leche de cabra|69|3.6|4.5|4.1|0|60|leche|250|||dlx||4.5,2.7,50,204,134,0.1,14,1.3,57,0.1
+lac|Leche entera deslactosada|61|3.3|4.6|3.2|0|29|leche|250|||dlx||4.8,1.9,38,150,123,0,12,0,32,0.5
+lac|Suero de leche para cocinar|43|3.5|4.8|1.1|0|40|leche|250|||lxy||5.4,0.6,92,158,120,0,11,1,36,0.2
+lac|Queso ricotta|150|7.5|7.3|10.2|0|160|requeson|60|||lx||0.3,6.4,110,219,206,0.1,20,0,120,0.8
+lac|Queso asadero|297|22.1|2.4|22.1|0|190|manchego||28|rebanada|lx||0,12.7,734,81,532,0,22,0,135,1
+lac|Queso Monterey Jack|392|22.6|1.9|32.6|0|240|manchego||28|rebanada|lx||0.5,19.2,662,83,715,0,30,0,192,0.8
+lac|Queso colby|394|23.8|2.6|32.1|0|240|amarillo||28|rebanada|lx||0.5,20,604,127,685,0.8,26,0,264,0.8
+lac|Queso edam|357|25|1.4|28.6|0|260|manchego||28|rebanada|lx||0,18.7,973,188,731,0.4,30,0,243,1.5
+lac|Queso camembert|300|19.8|0.5|24.3|0|400|cabra|30|||lx||0.5,15.3,842,187,388,0.3,20,0,241,1.3
+lac|Queso fontina|389|25.6|1.6|31.1|0|380|manchego||28|rebanada|lx||1.6,19.2,800,64,550,0.2,14,0,261,1.7
+lac|Queso muenster|368|23.4|1.1|30|0|260|manchego||28|rebanada|lx||1.1,19.1,628,134,717,0.4,27,0,298,1.5
+lac|Queso paneer|321|21.4|3.6|25|0|220|panela|60|||lx||3.6,16.1,18,71,714,0,,0,,
+lac|Queso romano|387|31.8|3.6|26.9|0|450|parmesano||5|cucharada|lx||0.7,17.1,1433,86,1064,0.8,41,0,96,1.1
+lac|Queso neufchatel|253|9.2|3.6|22.8|0|190|quesocrema||15|cucharada|lxy||3.2,12.8,334,152,117,0.1,10,0,241,0.3
+lac|Queso mozzarella light|296|23.7|4.4|20.4|0|190|mozzarella||28|rebanada|lx||1.8,11.7,699,116,693,0.2,27,0,203,1.6
+lac|Queso en tiras|286|28.6|0|17.9|0|260|oaxaca||28|pieza|dlx||0,10.7,607,0,750,0,,0,,
+lac|Queso mascarpone|429|3.6|3.6|42.9|0|300|quesocrema||15|cucharada|lxy||3.6,32,54,,143,0,,0,,
+lac|Queso halloumi|321|21.4|3.6|25|0|480|panela|40|||lx||3.6,14.3,1250,214,1393,0,,,,
+lac|Queso burrata|250|17.9|0|25|0|480|mozzarella|60|||lx||0,14.3,304,0,536,0,,0,,
+lac|Labneh|200|3.3|3.3|20|0|200|yogur|30|||lx||0,11.7,250,,67,0,,0,,
+lac|Quark|82|10|4.6|2.7|0|180|yogur|110|||dlx||0,1.8,27,,73,0,,0,,
+lac|Skyr natural|62|11.2|3.7|0.2|0|150|yogur|170|||dlx||3.7,0.1,32,,107,,,,,
+lac|Yogur griego entero|82|8.2|3.2|4|0.8|95|yogur|170|||dlx||,2.5,35,,111,0,,0.6,58,
+lac|Yogur griego sin grasa|54|9.5|3.4|0.2|0.2|95|yogur|170|||dlx||,0.1,37,,112,0,,0.3,0,
+lac|Yogur griego de vainilla sin grasa|71|9.1|8.1|0.2|0.3|95|yogur|150|||dlx||7.6,0.2,36,130,106,0.1,11,,,0.7
+lac|Yogur descremado natural|50|4.2|8.1|0.1|0|45|yogur|200|||dlx||,,51,210,167,0,15.2,,,
+lac|Yogur de coco|108|2.4|12.9|5.6|1.2|150|yogur|170|||x||8.9,5.1,41,68,145,0.9,5,1.5,46,0.5
+lac|Yogur de almendra|128|3|13|7|1.5|150|yogur|170|||nx||7.8,0.5,49,122,160,0.7,37,1.3,30,0.2
+lac|Yogur de soya|90|4.8|12.3|2.6|0.9|110|yogur|170|||sx||8,0.4,30,189,89,1.1,27,1.5,42,0.3
+lac|Crema ligera para café|131|3.1|4.3|11.5|0|80|crema||15|cucharada|lxy||4.1,7,61,132,107,0.1,10,0.9,97,0.2
+lac|Crema líquida para café de sabor|251|0.7|35.1|13.5|1.1|90|crema||15|cucharada|lxy|s|33,2.6,67,96,6,0.6,19,0,0,0
+lac|Sustituto de crema en polvo|529|2.5|59.3|32.9|0|110|lechepolvo||5|cucharadita|lxy|s|7.8,19.1,124,669,2,0.3,1,0,0,0
+leg|Frijol rojo cocido|126|8.6|22.7|0.5|7.4|50|frijolbayo|150|||x||0.3,0.1,233,401,28,2.9,45,1.1,0,0|0.4
+leg|Frijol lima cocido|115|7.8|20.9|0.4|7|60|peruano|150|||x||2.9,0.1,2,508,17,2.4,43,0,0,0|0.4
+leg|Frijol carita cocido|116|7.7|20.8|0.5|6.5|50|alubia|150|||x||3.3,0.1,4,278,24,2.5,53,0.4,1,0|0.4
+leg|Frijol mungo cocido|105|7|19.2|0.4|7.6|80|chicharo|150|||x||2,0.1,2,266,27,1.4,48,1,1,0|0.4
+leg|Soya cocida|172|18.2|8.4|9|6|50|edamame|150|||sx||3,1.3,1,515,102,5.1,86,1.7,0,0|0.4
+leg|Alubias en salsa de tomate|94|4.8|21.1|0.4|4.1|60|flordemayo|200|||x||8,0.1,343,224,34,1.2,27,0,5,0
+soy|Tofu frito|270|18.8|8.9|20.2|3.9|160|tofu|80|||sx||2.7,2.9,16,146,372,4.9,60,0,1,0
+soy|Natto|211|19.4|12.7|11|5.4|350|frijolbayo|50|||sx|g|4.9,1.6,7,729,217,8.6,115,13,0,0
+soy|Hamburguesa vegetariana sin pan|177|15.7|14.3|6.3|4.9|260|refritos||75|pieza|gsx|hl|1.1,1.4,569,333,136,2.4,56,4.5,1,2
+soy|Salchicha vegetariana|233|19.6|7.7|13.7|3.9|260|salchicha||42|pieza|gsx|hl|0,1.7,471,98,33,1.4,18,0,0,2.4
+soy|Albóndigas vegetarianas|197|21|8|9|4.6|260|refritos|90|||gsx|hl|1.2,1.4,550,180,25,2.2,18,0,0,1.5
+soy|Tiras vegetales tipo pollo|224|23.6|3.6|12.7|3.6|300|soya|85|||gsx|hl|0,1.5,709,54,35,3.3,17,0,0,2.2
+soy|Tocino vegetal|309|11.7|5.3|29.5|2.6|400|tocino||8|tira|gsx|hl|0,4.6,1465,170,23,2.4,19,0,4,0
+soy|Levadura nutricional|364|45.5|36.4|0|18.2|600|parmesano||5|cucharada|xy||18.2,,0,2500,,,,,,
+soy|Proteína vegetal en polvo|393|60.7|28.6|10.7|12.5|700|proteina||30|medida|dx|s|7.1,0,0,929,500,7.1,,,,
+soy|Suero de proteína aislado en polvo|345|86.2|0|0|0|900|proteina||30|medida|dlx|s|,,793,,103,,,,,
+soy|Caseína en polvo|375|79.2|4.2|2.1|0|900|proteina||30|medida|dlx|s|4.2,0,250,221,1350,0.8,,,,
+soy|Colágeno en polvo|357|85.7|0|0|0|900|proteina||12|cucharada|oxy|p|0,0,321,7,207,0,,,,
+cer|Avena cocida en agua|71|2.5|12|1.5|1.7|40|avena|250|||dx|g|0.3,0.3,4,70,9,0.9,27,0,0,0|0.2
+cer|Crema de trigo cocida|65|1.4|10.4|1.8|0.5|60|harinatrigo|250|||dgx||0,0.7,83,16,86,3.7,5,0,17,0|0.2
+cer|Polenta cocida|71|1.2|12.2|1.8|0.7|50|harinamaiz|200|||x||0.1,0.7,81,21,4,0.5,7,0,16,0|0.25
+cer|Trigo sarraceno cocido|118|3.2|19|4|2.6|140|bulgur|150|||x|g|0.9,1.6,170,85,8,0.8,49,0,35,0|0.35
+cer|Teff cocido|101|3.9|19.9|0.7|2.8|180|amaranto|150|||x||,,8,107,49,2,50,,0,0|0.35
+cer|Amaranto cocido|102|3.8|18.7|1.6|2.1|90|amaranto|150|||x||,,6,135,47,2.1,65,,,|0.4
+cer|Espelta cocida|127|5.5|26.4|0.9|3.9|120|bulgur|150|||gx||,,5,143,10,1.7,49,0,0,0|0.4
+cer|Arroz glutinoso cocido|96|2|21|0.2|1|70|arroz|150|||x||0.1,0,227,10,2,0.1,5,0,0,0|0.4
+cer|Pasta sin gluten cocida|179|3.2|38.1|1|1.4|140|pasta|150|||x|g|0,0.1,4,24,2,0.2,11,0,4,0|0.45
+cer|Fideos chinos fritos|521|10.3|51.9|31.7|1.9|160|fideo|30|||gxy|hs|0.2,4.9,378,89,21,1.8,21,0,0,0
+cer|Fideos udon cocidos|124|2.8|28|0.2|1.6|110|fideo|200|||gx||0,0,116,10,10,0,,,,
+cer|Fideos shirataki|9|0|2.7|0|2.7|250|fideo|112|||x||0,0,0,0,18,0,,,,
+cer|Pasta de garbanzo en seco|339|19.6|60.7|6.3|14.3|180|pasta|56|||wx|g|3.6,0.9,0,1111,52,5.4,127,,,
+cer|Pasta de lenteja en seco|357|25|60.7|0.9|30.4|180|pastaintegral|56|||wx|g|1.8,,143,,71,8,,4.3,,
+cer|Papa al horno con cáscara|93|2.5|21.1|0.1|2.2|35|papa||170|pieza|x||1.2,0,186,533,15,1.1,28,9.6,1,0|1.15
+cer|Camote al horno|82|1.6|18|0.4|3.1|35|camote||130|pieza|x||6.3,0,154,504,23,0.4,20,13.1,699,0|1.25
+cer|Malanga cocida|142|0.5|34.6|0.1|5.1|50|yuca|150|||x||0.5,0,251,484,18,0.7,30,5,4,0|1.2
+cer|Fruta de pan cocida|123|1|26.3|2.8|4.7|70|machoplatano|150|||x||10.7,0.7,123,475,17,0.5,24,24,11,0|1.3
+cer|Elote amarillo en lata|67|2.3|14.3|1.2|2|70|elotegrano|80|||x||4.4,0.2,205,132,3,0.3,13,1.6,2,0
+cer|Germen de trigo|382|29.1|49.6|10.7|15.1|120|salvado||7|cucharada|dgx||7.8,1.8,4,947,45,9.1,320,6,5,0
+cer|Salvado de avena|246|17.3|66.2|7|15.4|90|salvado|30|||dx|g|1.4,1.3,4,566,58,5.4,235,0,0,0
+cer|Harina integral de trigo|370|15.1|71.2|2.7|10.6|30|harinatrigo|30|||gxy||,,3,376,38,3.9,136,,,
+cer|Harina de arroz|359|6.9|79.8|1.3|0.5|60|harinatrigo|30|||xy||,,5,75,6,0.2,23,,,
+cer|Harina de avena|400|17.5|65|7.5|10|70|harinatrigo|30|||dxy|g|0,1.2,0,,50,4.5,,0,,
+cer|Harina de garbanzo|387|22.4|57.8|6.7|10.8|90|harinamaiz|30|||xy||10.8,0.7,64,846,45,4.9,166,0,2,0
+cer|Perlas de tapioca secas|358|0.2|88.7|0|0.9|90|cuscus|30|||xy||3.4,0,1,11,20,1.6,1,0,0,0
+cer|Arroz de coliflor|24|2.4|4.7|0|2.4|120|coliflor|100|||x||2.4,0,24,,24,0.4,,42,,
+pan|Pan multigrano|265|13.4|43.3|4.2|7.4|90|panintegral||32|rebanada|dgx|hjlns|6.4,0.9,360,230,103,2.5,78,0.1,0,0
+pan|Pan de avena|269|8.4|48.5|4.4|4|90|panintegral||32|rebanada|dgx|ls|8.1,0.7,447,142,66,2.7,37,0,5,0
+pan|Pan de pasas|270|8.8|52.2|3.3|2.5|110|panintegral||32|rebanada|dgx|hls|11.3,0.7,408,180,196,3.2,28,0.2,0,0
+pan|Pan pita blanco|275|9.1|55.7|1.2|2.2|100|pita||60|pieza|dgx||1.3,0.2,536,120,86,2.6,26,0,0,0
+pan|Pan sin gluten|248|4.3|45.8|5.2|4.3|240|panblanco||28|rebanada|dhx|gls|3.5,1,447,75,138,2.6,12,0,0,0
+pan|Pan de huevo|287|9.5|47.8|6|2.3|140|bolillo||40|rebanada|dghx|l|1.8,1.6,380,115,93,3,19,0,63,0.1
+pan|Brioche|427|9|36.3|27.5|1.5|180|bolillo||50|pieza|dghlx||3.1,14.3,437,130,44,2.9,17,0,269,0.2
+pan|Pan negro de centeno|250|8.7|47.5|3.1|6.5|150|panintegral||32|rebanada|dgx|ls|0.5,0.4,596,208,68,2.9,54,0,0,0
+pan|Bagel integral|250|10.2|48.9|1.5|4.1|130|bagel||98|pieza|dgx|hjl|6.1,0,439,165,105,2.8,51,0,0,0
+pan|Bagel con pasas|268|9.8|55.1|1.2|1.9|130|bagel||98|pieza|dgx|hjl|14.1,0.3,382,171,69,3.4,30,0.2,0,0
+pan|Muffin inglés integral|223|8.7|44.8|2|4.6|120|panhamburguesa||57|pieza|dgx|ls|1.6,0.3,353,186,178,2.9,37,0,0,0
+pan|Pan integral para hamburguesa|269|12.4|44.9|4.4|6.1|90|panhamburguesa||50|pieza|gx|jls|5.9,0.9,477,242,198,2.4,81,1.3,33,0.2
+pan|Pan integral para hot dog|269|12.4|44.9|4.4|6.1|90|panhotdog||45|pieza|gx|jls|5.9,0.9,477,242,198,2.4,81,1.3,33,0.2
+pan|Palitos de pan suaves|342|12.2|44.4|12.9|2.4|150|bolillo||40|pieza|gx|ls|1.1,3,615,132,87,4.6,22,0,24,0.1
+pan|Tortilla para taco dorada|476|6.4|63.5|21.8|6.7|150|totopos||13|pieza|x||1.5,7.1,324,231,100,1.6,83,0,1,0
+pan|Lavash|179|14.3|32.1|4.5|14.3|160|tortillaharina||56|pieza|gx||1.8,0,500,,179,3.2,,0,,
+pan|Pan matzá|395|10|83.7|1.4|3|180|galletasalada||28|pieza|gx||0.3,0.2,0,112,13,3.2,25,0,0,0
+pan|Galletas crujientes de centeno|366|7.9|82.2|1.3|16.5|180|galletasalada||10|pieza|gx||1.1,0.1,410,319,31,2.4,78,0,0,0
+pan|Pan tostado melba|390|12.1|76.6|3.2|6.3|180|pantostado||5|pieza|gx||0.9,0.4,598,202,93,3.7,59,0,0,0
+pan|Galletas de agua|384|7.1|72.8|7.1|7.1|150|galletasalada||6|pieza|gx||0,0,571,99,0,0,20,0,0,0
+pan|Papel de arroz|323|5.9|72.3|1.1|0.5|160|tortillaharina||9|hoja|x||0.3,0.3,314,64,7,0.3,20,0,0,0
+pan|Casabe|299|2.5|71.2|0.5|3.4|120|tortillaharina||40|pieza|x||3.2,0.1,1185,507,31,0.5,39,29,2,0
+pan|Pan molido|395|13.4|72|5.3|4.5|80|harinamaiz||7|cucharada|gxy|hjls|6.2,1.2,732,196,183,4.8,43,0,0,0.3
+pan|Panko|357|14.3|71.4|3.6|3.6|120|harinamaiz||6|cucharada|gxy|hls|3.6,1.8,268,,357,0,,0,,
+ver|Espinaca cocida|33|3.4|3.1|0.7|1.9|45|espinaca|90|||x||0.5,0.1,262,540,79,1.2,109,25,341,0|1.5
+ver|Zanahoria cocida|50|1|10.7|0.4|3.2|18|zanahoria|100|||x||4.9,0,211,291,31,0.2,12,5.2,824,0|1.2
+ver|Brócoli crudo|39|2.6|6.3|0.3|2.4|38|brocoli|80|||x||1.4,0,36,303,46,0.7,21,91,8,0|1.5
+ver|Coliflor cruda|25|1.9|5|0.3|2|30|coliflor|80|||x||1.9,0.1,30,299,22,0.4,15,48,0,0|1.5
+ver|Calabacita cruda|17|1.2|3.1|0.3|1|28|calabacita|100|||x||2.5,0.1,8,261,16,0.4,18,17.9,10,0|1.05
+ver|Champiñón crudo|31|2.9|4.1|0.4|1.7|90|champinon|70|||x||2,0.1,6,371,5,0.2,10,2.1,0,0|1.05
+ver|Champiñón portobello|22|2.1|3.9|0.4|1.3|180|champinon||85|pieza|x||2.5,0,9,364,3,0.3,,0,0,0.1|1.05
+ver|Champiñón shiitake|34|2.2|6.8|0.5|2.5|300|setas|50|||x||2.4,,9,304,2,0.4,20,,,|1.1
+ver|Champiñón enoki|37|2.7|7.8|0.3|2.7|300|setas|50|||x||0.2,0,3,359,0,1.1,16,0,,0|1.1
+ver|Pimiento rojo|31|0.9|6.7|0.1|1.2|70|pimiento|80|||x||4.2,0.1,0,213,6,0.3,11,142,157,0|1.2
+ver|Pimiento amarillo|27|1|6.3|0.2|0.9|75|pimiento|80|||x||,0,2,212,11,0.5,12,184,10,0|1.2
+ver|Pimiento verde|23|0.7|4.8|0.1|0.9|40|pimiento|80|||x||2.4,0.1,0,163,7,0.2,9,100,18,0|1.2
+ver|Pimiento asado|55|0.9|6.7|2.8|1.2|75|pimiento|80|||x||4.2,0.8,126,215,6,0.4,11,122,162,0|1.4
+ver|Cebolla cocida|47|1.3|11|0.1|2|25|cebolla|80|||x||5,0,141,171,27,0.2,12,7.4,0,0|1.2
+ver|Col cocida|32|1|6.6|0.2|2.6|18|col|100|||x||3.3,0,137,215,44,0.1,15,36,5,0|1.25
+ver|Col china|13|1.5|2.2|0.2|1|35|col|80|||x||1.2,0,65,252,105,0.8,19,45,223,0|1.1
+ver|Kale cocido|46|3.1|4.7|1.6|4.4|90|kale|90|||x||0.9,0.2,181,373,272,1.7,35,70,245,0|1.5
+ver|Berza cocida|34|3.2|5.8|0.7|4.3|70|acelga|100|||x||0.5,0.1,143,228,249,0.5,29,26,256,0|1.5
+ver|Hojas de mostaza|27|2.9|4.7|0.4|3.2|80|acelga|60|||x||1.3,0,20,384,115,1.6,32,70,151,0|1.2
+ver|Hojas de betabel|22|2.2|4.3|0.1|3.7|40|acelga|60|||x||0.5,0,226,762,117,2.6,70,30,316,0|1.3
+ver|Diente de león|45|2.7|9.2|0.7|3.5|90|arugula|40|||x||0.7,0.2,76,397,187,3.1,36,35,508,0|1.2
+ver|Lechuga romana|21|1|4.1|0.1|1.8|32|lechuga|80|||x||1.2,0,23,260,28,0.3,12,4.6,436,0|1.2
+ver|Lechuga italiana|15|1.4|2.9|0.2|1.3|35|lechuga|80|||x||0.8,0,28,194,36,0.9,13,9.2,370,0|1.2
+ver|Mezcla de hojas verdes|21|1.3|3.4|0.2|1.4|130|arugula|60|||x||1,0,41,316,39,0.5,27,11.7,298,0
+ver|Calabaza butternut cruda|45|1|11.7|0.1|2|35|castillacalabaza|150|||x||2.2,0,4,352,48,0.7,34,21,532,0|1.4
+ver|Calabaza espagueti cocida|49|0.7|6.3|2.8|1.4|60|castillacalabaza|150|||x||2.5,0.7,138,114,21,0.3,11,3.4,17,0|1.5
+ver|Puré de calabaza en lata|56|1.1|7.9|2.8|2.8|90|castillacalabaza|120|||x||3.2,0.8,13,200,26,1.4,22,3.7,767,0
+ver|Raíz de apio|42|1.5|9.2|0.3|1.8|90|jicama|100|||x||1.6,0.1,100,300,43,0.7,20,8,0,0|1.2
+ver|Chirivía cocida|71|1.3|17|0.3|4|90|rabano|100|||x||4.8,0.1,246,367,37,0.6,29,13,0,0|1.2
+ver|Colinabo|27|1.7|6.2|0.1|3.6|60|jicama|100|||x||2.6,0,20,350,24,0.4,19,62,2,0|1.4
+ver|Okra cocida|35|2.1|8|0.2|3.4|90|ejote|80|||x||1.6,0,132,321,88,0.7,61,21,37,0|1.15
+ver|Palmito|30|3|5|0|2|180|esparrago|60|||x||0,0,240,455,60,1.8,,,,
+ver|Brotes de bambú|41|1.7|3.1|2.9|1.4|130|esparrago|60|||x||1.8,0.8,15,78,8,0.3,4,1,12,0
+ver|Castaña de agua|78|1.4|19.2|0.1|3.9|130|jicama|60|||x||3.8,0,12,184,6,1.4,8,2,0,0
+ver|Raíz de loto cocida|87|1.5|15.5|2.6|3|200|jicama|60|||x||0.5,0.7,165,352,26,0.9,21,26,11,0|1.2
+ver|Melón amargo cocido|41|0.8|4.2|2.7|1.9|110|pepino|80|||x||1.9,0.7,127,309,9,0.4,16,32,17,0|1.2
+ver|Betabel crudo|43|1.6|9.6|0.2|2.8|25|betabel|80|||x||6.8,0,78,325,16,0.8,23,4.9,2,0|1.3
+ver|Betabel en vinagre|65|0.8|16.3|0.1|0.8|90|betabel|60|||x||11.1,0,149,115,11,0.4,15,2.3,2,0
+ver|Espárrago crudo|20|2.2|3.9|0.1|2.1|110|esparrago|90|||x||1.9,0,2,202,24,2.1,14,5.6,38,0|1.6
+ver|Berenjena cruda|25|1|5.9|0.2|3|40|berenjena|100|||x||3.5,0,2,229,9,0.2,14,2.2,1,0|1.2
+ver|Col de Bruselas cruda|43|3.4|9|0.3|3.8|90|bruselas|90|||x||2.2,0.1,25,389,42,1.4,23,85,38,0|1.1
+ver|Nopal crudo|16|1.3|3.3|0.1|2.2|30|nopal|100|||x||1.1,0,21,257,164,0.6,52,9.3,23,0|1.1
+ver|Chalote|72|2.5|16.8|0.1|3.2|120|cebollamorada|20|||xy||7.9,0,12,334,37,1.2,21,8,0,0|1.15
+ver|Cebollín|30|3.3|4.4|0.7|2.5|300|cambray|5|||xy||1.9,0.1,3,296,92,1.6,42,58,218,0
+ver|Alcaparras|23|2.4|4.9|0.9|3.2|250|aceituna||9|cucharada|xy||0.4,0.2,2348,40,40,1.7,33,4.3,7,0
+ver|Chile güero|27|1.7|5.4|0.5|3.4|60|jalapeno|30|||xy||1.9,0,13,256,14,0.5,17,83,17,0|1.2
+ver|Chícharos con zanahoria|89|3.2|12.5|3|4.4|60|mixtas|100|||x||5.2,0.7,172,265,28,0.8,23,19.7,430,0
+ver|Jitomate en lata|32|1.6|7.3|0.3|1.9|45|jitomate|120|||x||4.4,0,186,293,34,1.3,20,9.2,11,0
+ver|Pasta de tomate|89|4.2|20.2|0.7|4.7|90|pure||16|cucharada|xy||11.7,,61,972,37,3.2,50,18.4,,
+ver|Hojas de parra|93|5.6|17.3|2.1|11|300|espinaca|15|||xy||6.3,0.3,9,272,363,2.6,95,11.1,1376,0
+ver|Alga wakame|45|3|9.1|0.6|0.5|500|espinaca|20|||xy|mp|0.7,0.1,872,50,150,2.2,107,3,18,0
+ver|Alga kelp|43|1.7|9.6|0.6|1.3|500|espinaca|20|||xy|mp|0.6,0.2,233,89,168,2.9,121,3,6,0
+ver|Hierbabuena|44|3.3|8.4|0.7|6.8|150|espinaca|5|||xy||,0.2,30,458,199,11.9,63,13.3,203,0|1.3
+ver|Romero fresco|131|3.3|20.7|5.9|14.1|250|epazote|2|||xy||,2.8,26,668,317,6.7,91,22,146,0|1.3
+ver|Tomillo fresco|101|5.6|24.5|1.7|14|300|epazote|2|||xy||,0.5,9,609,405,17.4,160,160,238,0|1.3
+ver|Eneldo fresco|43|3.5|7|1.1|2.1|300|cilantro|3|||xy||,0.1,61,738,208,6.6,55,85,386,0|1.2
+fru|Manzana verde|59|0.3|14.2|0.1|2.5|45|manzana||180|pieza|dx||10.5,,0,116,5,0.1,5.1,,,|1.1
+fru|Manzana sin cáscara|48|0.3|12.8|0.1|1.3|45|manzana||160|pieza|dx||10.1,0,0,90,5,0.1,4,4,2,0|1.25
+fru|Puré de manzana sin azúcar|52|0.3|12.3|0.2|1.1|90|pure|120|||dx||9.7,0,1,108,4,0,4,44,0,0
+fru|Nectarina|43|1.1|9.2|0.3|1.5|65|durazno||142|pieza|dx||7.9,0,13,131,2,0.3,9,2.9,21,0|1.1
+fru|Pera asiática|42|0.5|10.7|0.2|3.6|90|pera||275|pieza|dx||7,0,0,121,4,0,8,3.8,0,0|1.1
+fru|Naranja china|71|1.9|15.9|0.9|6.5|120|mandarina||19|pieza|dx||9.4,0.1,10,186,62,0.9,20,44,15,0|1.05
+fru|Pomelo|38|0.8|9.6|0|1|40|toronja|190|||dx||,,1,216,4,0.1,6,61,0,0|1.8
+fru|Arándano rojo fresco|46|0.5|12|0.1|3.6|200|cereza|50|||xy||4.3,0,2,80,8,0.2,6,14,3,0|1.02
+fru|Moras de árbol|43|1.4|9.8|0.4|1.7|180|zarzamora|100|||dx||8.1,0,10,194,39,1.9,18,36,1,0|1.02
+fru|Yaca|95|1.7|23.3|0.6|1.5|40|pina|150|||dx||19.1,0.2,2,448,24,0.2,29,13.7,5,0|3
+fru|Durián|147|1.5|27.1|5.3|3.8|500|guanabana|120|||dx||,,2,436,6,0.4,30,19.7,2,0|3
+fru|Membrillo|57|0.4|15.3|0.1|1.9|50|pera||92|pieza|xy||,0,4,197,11,0.7,8,15,2,0|1.6
+fru|Níspero|47|0.4|12.1|0.2|1.7|70|chabacano||16|pieza|dx||,0,1,266,16,0.3,13,1,76,0|1.6
+fru|Longan|60|1.3|15.1|0.1|1.1|180|lichi||4|pieza|dx||,,0,266,1,0.1,10,84,,0|1.9
+fru|Chirimoya|75|1.6|17.7|0.7|3|80|guanabana|160|||dx||12.9,0.2,7,287,10,0.3,17,12.6,0,0|1.4
+fru|Feijoa|61|0.7|15.2|0.4|6.4|150|guayaba||42|pieza|dx||8.2,0.1,3,172,17,0.1,9,33,0,0|1.8
+fru|Ruibarbo crudo|21|0.9|4.5|0.2|1.8|120|apio|100|||xy||1.1,0.1,4,288,86,0.2,12,8,5,0|1.3
+fru|Melón verde|36|0.5|9.1|0.1|0.8|25|melon|170|||dx||8.1,0,18,228,6,0.2,10,18,3,0|1.9
+fru|Kiwi amarillo|63|1|15.8|0.3|1.4|140|kiwi||81|pieza|dx||12.3,0.1,3,315,17,0.2,12,161,1,0.1|1.1
+fru|Grosella negra|63|1.4|15.4|0.4|0|300|arandano|100|||dx||,0,2,322,55,1.5,24,181,12,0|1.02
+fru|Cereza ácida|50|1|12.2|0.3|1.6|180|cereza|100|||dx||8.5,0.1,3,173,16,0.3,9,10,64,0|1.1
+fru|Frutos rojos congelados|52|0.8|12.5|0.3|4.1|140|frambuesa|140|||dx||6.6,0,1,124,17,0.6,14,17.4,3,0
+fru|Fresas congeladas|35|0.4|9.1|0.1|2.1|75|fresa|140|||dx||4.6,0,2,148,16,0.8,11,41,2,0
+fru|Mango congelado|60|0.8|15|0.4|1.6|90|mango|140|||dx||13.7,0.1,1,168,11,0.2,10,36,54,0
+fru|Piña en almíbar|62|0.4|15.6|0.1|0.7|70|pina|120|||x||14.9,0,1,117,14,0.4,17,7.1,2,0
+fru|Piña en su jugo|48|0.4|12.2|0.1|0.8|75|pina|120|||x||11.3,0,4,166,16,0.5,18,7,2,0
+fru|Coctel de frutas en almíbar|62|0.4|15.8|0.1|0.9|70|duraznoalmibar|120|||x||14.9,0,4,87,5,0.2,6,1.9,12,0
+fru|Pera en almíbar|59|0.2|15.2|0.1|1.5|75|pera|120|||x||13.6,0,2,49,4,0.2,4,0.9,0,0
+fru|Cereza en almíbar|165|0.2|42|0.2|3.2|200|cereza||5|pieza|xy||39,0,4,21,54,0.4,4,0,2,0
+fru|Chabacano seco|241|3.4|62.6|0.5|7.3|220|chabacano||8|pieza|dx||53,0,10,1162,55,2.7,32,1,180,0
+fru|Mango deshidratado|319|2.5|78.6|1.2|2.4|300|mango|30|||dx||66,0.3,162,279,0,0.2,20,42,67,0
+fru|Manzana deshidratada|243|0.9|65.9|0.3|8.7|280|manzana|30|||dx||57,0.1,87,450,14,1.4,16,3.9,0,0
+fru|Higo seco|277|3.3|63.9|0.9|9.8|280|higo||8|pieza|dx||48,0.1,10,680,162,2,68,1.2,0,0
+fru|Piña deshidratada|347|1.2|84.1|0.7|2.4|280|pina|30|||dx||77,0,0,365,32,0.2,35,31,4,0
+fru|Papaya deshidratada|302|1.3|75.4|0.8|4.5|280|papaya|30|||dx||68,0.2,22,484,54,0.7,56,32,62,0
+fru|Arándano azul deshidratado|317|2.5|80|2.5|7.5|400|arandanoseco|30|||dx||68,0.2,3,214,19,0.9,18,24,7,0
+fru|Cereza deshidratada|333|1.3|80.5|0.7|2.5|420|pasas|30|||dx||67,0.1,13,376,38,0.7,22,19.3,141,0
+fru|Fresa liofilizada|321|3.6|89.3|0|21.4|1500|fresa|15|||dx||43,0,18,1432,154,7.1,,,,
+fru|Manzana al horno|113|0.3|22.7|3.1|2.5|45|manzana||160|pieza|dx||19,1.6,4,114,14,0.2,6,3.9,29,0|1.2
+fru|Pulpa de açaí|70|1.8|5.3|5.3|5.3|300|zarzamora|100|||dx||0,0.9,26,105,35,0.6,,0,,
+gra|Nuez de Brasil|659|14.3|11.7|67.1|7.5|600|pecana|20|||nx|c|2.3,16.1,3,659,160,2.4,376,0.7,0,0
+gra|Castaña cocida|245|3.2|53|2.2|5.1|200|avellana|50|||x|n|10.6,0.4,2,592,29,0.9,33,26,1,0|1.3
+gra|Nueces mixtas con sal|620|16.3|22|55.5|6.9|420|almendra|28|||nx|c|4.5,7.2,320,610,133,4.1,227,0.9,1,0
+gra|Almendra tostada con sal|601|20.1|20.2|53.4|10.5|330|almendra|28|||nx|c|4.7,4.3,386,685,258,3.6,268,0,0,0
+gra|Almendras con miel|579|14.1|35.8|45.3|7.3|380|almendra|28|||enx|c|25,4.1,385,481,181,2.5,188,0,0,0
+gra|Nuez de la India con sal|578|14.7|31.4|47.5|2.9|380|cajou|28|||nx|c|4.8,9.2,399,543,44,5.8,250,0,0,0
+gra|Pistache con sal|576|20.2|27.2|47|9.9|480|pistache|28|||nx|c|7.4,5.8,389,967,103,3.9,105,2.9,12,0|1.9
+gra|Cacahuate tostado con sal|599|28|15.3|52.5|9.4|110|cacahuate|28|||cx|n|4.2,8.7,320,726,61,1.5,176,0.8,0,0
+gra|Cacahuate con miel|574|20.7|30|45.3|7.1|140|cacahuate|28|||cex|n|16.1,7,349,539,49,1.4,151,0,0,0
+gra|Cacahuate hervido|318|13.5|21.3|22|8.8|90|cacahuate|60|||cx||2.5,3.1,751,180,55,1,102,0,0,0|1.3
+gra|Crema de nuez de la India|609|12.1|30.3|53|3|480|cremaalmendra||16|cucharada|nx|c|9.1,10.6,295,447,61,4.9,206,0,0,0
+gra|Crema de cacahuate en polvo|375|33.3|50|8.3|8.3|500|cremacacahuate||6|cucharada|cx||33,0,583,,0,3,,0,,
+gra|Mantequilla clarificada|876|0.3|0|99.5|0|400|mantequilla||13|cucharada|lxy||0,62,2,5,4,0,0,0,840,0
+gra|Mantequilla vegana|714|0|0|78.6|0|260|margarina||14|cucharada|xy|ns|,29,750,,,,,,643,
+gra|Aceite de girasol|900|0|0|100|0|60|aceitevegetal||13.5|cucharada|xy||0,9,0,0,0,0,0,0,0,0
+gra|Aceite de maíz|900|0|0|100|0|60|aceitevegetal||13.5|cucharada|xy||0,13.4,0,0,0,0,0,0,0,0
+gra|Aceite de soya|900|0|0|100|0|45|aceitevegetal||13.5|cucharada|xy|s|0,14.9,0,0,0,0.1,0,0,0,0
+gra|Aceite de cacahuate|900|0|0|100|0|140|aceitevegetal||13.5|cucharada|cxy||0,16.2,0,0,0,0,0,0,0,0
+gra|Aceite de cártamo|900|0|0|100|0|60|aceitevegetal||13.5|cucharada|xy||0,7.7,0,0,0,0,0,0,0,0
+gra|Aceite de linaza|884|0.1|0|100|0|380|aceiteoliva||13.5|cucharada|xy||0,9,0,0,1,0,0,0,0,0
+gra|Aceite de nuez|884|0|0|100|0|700|aceiteoliva||13.5|cucharada|nxy||0,9.1,0,0,0,0,0,0,0,0
+gra|Aceite de uva|884|0|0|100|0|220|aceiteoliva||13.5|cucharada|xy||0,9.6,0,0,0,0,0,0,0,0
+gra|Manteca vegetal|884|0|0|100|0|70|manteca||13|cucharada|xy|s|0,25,4,0,1,0.1,0,0,0,0
+gra|Mayonesa light|238|0.4|9.2|22.2|0|90|mayonesa||15|cucharada|hxy|s|3.6,3.4,827,31,6,0.1,2,0,8,0
+gra|Mayonesa vegana|232|0.3|16|19.2|0|180|mayonesa||15|cucharada|xy|s|6,3.3,497,10,0,0,0,0,0,0
+gra|Aceitunas rellenas|141|1.2|5|12.9|4|130|aceituna||4|pieza|x|p|0,2.3,1620,43,121,0.3,12,0,25,0
+gra|Tapenade de aceituna|282|0.7|4.2|30.1|1.8|300|frijolnegro||15|cucharada|x|p|0.2,4.9,835,17,60,3.4,5,0.4,14,0
+gra|Semillas de cáñamo|553|31.6|8.7|48.8|4|600|ajonjoli||10|cucharada|x||1.5,4.6,5,1200,70,8,700,0.5,1,
+gra|Semilla de amapola|525|18|28.1|41.6|19.5|400|chia||9|cucharada|xy||3,4.5,26,719,1438,9.8,347,1,0,0
+gra|Mezcla de semillas|580|22|21.7|49.6|10|220|girasol|28|||x|cj|2.4,6,7,834,66,4.9,234,1.5,0,0
+gra|Mezcla de frutos secos|604|20.1|21.1|53|7.9|260|granola|30|||cnx|s|4.1,7.3,252,648,87,3.2,204,0.6,0,0
+gra|Mezcla de frutos secos con chocolate|503|11.7|48.3|32.3|5.9|260|granola|30|||clnx|s|35,7,146,489,79,2.1,119,0.8,15,0.1
+gra|Harina de almendra|578|26.2|16.2|50.2|9.3|330|coco|28|||nxy||,,0.9,667,232,3.2,251,,,
+gra|Harina de coco|438|16.1|58.9|15.3|34.2|180|coco|15|||xy||,14,47,2088,36,8,248,,,
+leg|Frijol adzuki cocido|128|7.5|24.8|0.1|7.3|120|frijolbayo|150|||x||,0,8,532,28,2,52,0,0,0|0.4
+leg|Gandul cocido|121|6.8|23.3|0.4|6.7|80|chicharo|150|||x||,0.1,5,384,43,1.1,46,0,0,0|0.4
+leg|Altramuz cocido|119|15.6|9.9|2.9|2.8|120|haba|100|||x|c|,0.4,4,245,51,1.2,54,1.1,0,0|0.45
+fru|Uchuva|53|1.9|11.2|0.7|0|200|cherry|80|||dx||,,,,9,1,,11,36,0|1.05
+beb|Agua natural|0|0|0|0|0|1|aguacoco||250|vaso|dx||0,0,4,0,3,0,1,0,0,0
+beb|Agua mineral|0|0|0|0|0|15|aguacoco|355|||dx||0,0,21,2,5,0,1,0,0,0
+beb|Agua mineral de sabor|0|0.1|0|0|0|20|aguacoco|355|||x||0,0,6,2,4,0,1,0,0,0
+beb|Agua tónica|34|0|8.8|0|0|30|aguacoco|355|||x||8.8,0,12,0,1,0,0,0,0,0
+beb|Café descafeinado|0|0.1|0|0|0|40|cafe|240|||dx||0,0,2,54,2,0.1,5,0,0,0
+beb|Cortado|23|1.2|2.7|0.8|0|40|cafeleche|60|||dlx||1.6,0.5,22,129,43,0.1,58,0.2,19,0.1
+beb|Café cubano|34|0.1|7.8|0.2|0|40|cafe|60|||dx||6.3,0.1,13,108,2,0.1,75,0.2,0,0
+beb|Café turco|27|0.1|6.5|0|0|40|cafe|90|||dx||6.5,0,2,46,2,0,3,0,0,0
+beb|Café frío en agua|11|0|2.9|0|0|40|cafe|300|||dx||2.9,0,3,3,,,,,,
+beb|Café embotellado con leche|71|2|12.6|1.4|0|40|cafeleche|280|||lx|s|10.7,0,26,175,74,0,9,0,0,0.5
+beb|Latte con bebida vegetal|28|1|2.8|1.4|0.1|40|cafeleche|350|||dx|ns|1.7,0.1,44,63,128,0.3,22,0,29,0.3
+beb|Capuchino con bebida vegetal|17|0.6|1.8|0.8|0.1|40|cafeleche|240|||dx|ns|1,0.1,29,46,79,0.2,19,0,18,0.2
+beb|Té de manzanilla|1|0|0.2|0|0|40|te|240|||dx||0,0,1,9,2,0.1,1,0,1,0
+beb|Té de jengibre|1|0|0.2|0|0|40|te|240|||dx||0,0,4,4,3,0,1,0,0,0
+beb|Té de jamaica sin azúcar|0|0|0|0|0|40|jamaica|240|||dx||0,0,4,20,8,0.1,3,0,0,0
+beb|Té verde sin azúcar|1|0.2|0|0|0|40|te|240|||dx||0,0,1,8,0,0,1,0,0,0
+beb|Té negro sin azúcar|1|0|0.3|0|0|40|te|240|||dx||0,0,3,37,0,0,3,0,0,0
+beb|Té oolong sin azúcar|1|0|0.2|0|0|40|te|240|||dx||0,0,3,12,1,0,1,0,0,0
+beb|Jugo de naranja natural|47|0.8|10|0.4|0.3|40|jugo|250|||dx||8.1,0,0,183,9,0.1,10,30,2,0
+beb|Jugo de mandarina|43|0.5|10.1|0.2|0.2|40|jugo|250|||dx||9.9,0,1,178,18,0.2,8,29,12,0
+beb|Jugo de limón|22|0.4|6.9|0.2|0.3|60|limon||15|cucharada|xy||2.5,0,1,103,6,0.1,6,39,0,0
+beb|Jugo de arándano|32|0|7.3|0.3|0.1|40|jamaica|250|||x||3.4,0,6,71,7,0.1,4,0,2,0
+beb|Bebida de arándano con azúcar|54|0|13.5|0.1|0|40|jamaica|250|||x||11.9,0,2,14,3,0.1,1,42,0,0
+beb|Jugo de granada|54|0.2|13.1|0.3|0.1|40|jamaica|250|||x||12.7,0.1,9,214,11,0.1,7,0.1,0,0
+beb|Jugo de ciruela pasa|71|0.6|17.5|0|1|40|tamarindo|200|||x||16.4,0,4,276,12,1.2,14,4.1,0,0
+beb|Jugo de sandía|30|0.6|7.6|0.2|0.4|40|jamaica|250|||x||6.2,0,1,112,7,0.2,10,8.1,28,0
+beb|Jugo de papaya|57|0.2|14.5|0.2|0.6|40|jugo|250|||x||13.9,0,5,31,10,0.3,3,3,18,0
+beb|Jugo de maracuyá|51|0.4|13.6|0.1|0.2|40|jugo|200|||x||13.4,0,6,278,4,0.2,17,30,36,0
+beb|Jugo de mora azul|42|0.5|9.5|0.2|1.6|40|jamaica|250|||x||6.1,0,1,56,9,0.2,4,5.3,2,0
+beb|Jugo de tomate|23|0.9|4.3|0.3|0.4|40|jamaica|250|||x||2.6,0,236,198,10,0.3,10,50,23,0
+beb|Néctar de pera|60|0.1|15.8|0|0.6|40|jugo|250|||x||15.2,0,4,13,5,0.3,3,1.1,0,0
+beb|Néctar de papaya|57|0.2|14.5|0.2|0.6|40|jugo|250|||x||13.9,0,5,31,10,0.3,3,3,18,0
+beb|Néctar de chabacano|56|0.2|13.6|0.5|0.1|40|jugo|250|||x||12.8,0,8,67,11,0.1,5,30,16,0
+beb|Néctar de maracuyá|69|0.2|17.4|0.1|0.1|40|jugo|250|||x||17.3,0,4,112,3,0.1,7,11.9,14,0
+beb|Néctar de plátano|74|0.3|18|0.1|0.6|40|jugo|250|||x||15.5,0,2,115,4,0,10,4.3,0,0
+beb|Bebida de sábila|15|0|3.8|0|0|40|aguacoco|250|||x||3.8,0,8,0,8,0.1,0,3.8,0,0
+beb|Jugo de caña|74|0|20.2|0|0|40|agave|250|||x||20,0,43,11,7,0.1,3,0,0,0
+beb|Bebida de arroz|47|0.3|9.2|1|0.3|40|horchata|250|||x||5.3,0,39,27,118,0.2,11,0,63,0.6
+beb|Bebida de coco|31|0.2|2.9|2.1|0|40|bebidaavena|250|||x||2.5,2.1,19,19,188,0.3,0,0,63,0.6
+beb|Bebida de avena para barista|47|0.4|9.3|2.1|0|40|bebidaavena|250|||x|g|4.2,0.2,53,0,114,0,,,,
+beb|Bebida de soya con chocolate|64|3.4|8.3|2|0.1|40|lechechocolate|250|||sx||7.5,0.3,32,151,94,0.6,22,0,54,0.4
+beb|Bebida de almendra con chocolate|43|0.6|7.4|1.2|0.1|40|lechechocolate|250|||nx||7,0.1,56,33,161,0.3,8,0,38,0.3
+beb|Leche malteada|66|3.2|8.6|2.1|0|40|lechechocolate|250|||glx||7.8,1.2,60,149,159,0.7,21,2.4,114,0.5
+beb|Malteada de vainilla|112|3.9|17.8|3|0|40|horchata|350|||lx|s|17.8,1.9,95,183,146,0.1,12,0,25,0.5
+beb|Malteada embotellada de chocolate|150|3.7|20.4|6.7|1.6|40|lechechocolate|350|||lx|s|13.4,4,80,193,115,0.7,23,0,89,0.2
+beb|Malteada de proteína|39|7.3|1.2|0.7|0.5|40|lechechocolate|325|||lx|s|0.5,0.2,99,92,145,1.1,29,3.6,,0.4
+beb|Smoothie de verduras y fruta|63|1.1|13.8|0.4|1|40|p-licuadob|350|||x||9.8,0.1,19,300,39,0.2,30,22,47,0
+beb|Smoothie de fruta con yogur|66|2.3|12|1.1|1.1|40|p-licuado|350|||lx||8.9,0.6,28,174,80,0.2,14,9.5,20,0.3
+beb|Smoothie con proteína añadida|86|7.5|12.2|0.8|1.1|40|p-licuado|350|||lx|s|8.5,0.3,36,311,84,0.3,43,15.3,53,0.3
+beb|Refresco con helado|85|0.9|14|2.9|0.2|40|cola|350|||lx|s|13.4,1.8,31,53,37,0.1,4,0.2,31,0.1
+beb|Refresco de toronja|41|0|10.9|0|0|40|agave|355|||x||10.9,,14,,,,,,,
+beb|Refresco de limón|39|0|9.9|0|0|40|agave|355|||x||9.9,,11,,,,,,,
+beb|Refresco de raíz|41|0|10.6|0|0|40|cola|355|||x||10.6,0,13,1,5,0.1,1,0,0,0
+beb|Refresco de vainilla|51|0|13.3|0|0|40|cola|355|||x||13.3,0,12,1,5,0.1,1,0,0,0
+beb|Granizado de máquina|28|0|7.7|0|0|40|jamaica|350|||x||7.7,0,10,0,4,0,1,0,0,0
+beb|Moscow mule|91|0|8.6|0|0|40|limon|300|||x|g|8.7,0,5,1,2,0.1,1,0,0,0
+beb|Cerveza sin alcohol|37|0.2|8.1|0.1|0|40|cerveza|355|||gx||8.1,0,13,8,7,0.1,7,0.5,0,0
+beb|Cerveza artesanal fuerte|58|0.9|0.3|0|0|40|cerveza|355|||gx||0,0,4,62,8,0,12,0,0,0
+beb|Agua mineral con alcohol|24|0.1|0.6|0|0|40|aguacoco|355|||x|g|0,0,17,6,4,0,2,0,0,0
+beb|Vino rosado|83|0.4|3.8|0|0|40|jamaica||150|copa|x||3.8,0,5,59,10,0.2,10,0,0,0
+beb|Vino de arroz sake|134|0.5|5|0|0|40|agave|90|||x||0,0,2,25,5,0.1,6,0,0,0
+beb|Vino sin alcohol|6|0.5|1.1|0|0|40|jamaica||150|copa|x||1.1,0,7,88,9,0.4,10,0,0,0
+beb|Vino con agua mineral|49|0|1.6|0|0|40|agave|200|||x||0.5,0,11,60,7,0.2,7,0,0,0
+beb|Ginebra|231|0|0|0|0|40|aguacoco||42|medida|x|g|0,0,1,2,0,0,0,0,0,0
+beb|Brandy|231|0|0|0|0|40|te||42|medida|x||0,0,1,2,0,0,0,0,0,0
+beb|Licor de café|336|0.1|46.8|0.3|0|40|cafe||42|medida|x||38,0.1,8,30,1,0.1,3,0,0,0
+beb|Licor de crema|296|0.2|33.5|2.7|0|40|cafeleche||42|medida|lx||33,1.5,2,9,5,0,0,0,24,0
+beb|Mimosa|64|0.4|6.5|0.2|0.2|40|jugo|180|||x||4.7,0,4,128,33,0.2,10,14.7,1,0
+beb|Gin tonic|84|0|6.6|0|0|40|aguacoco|250|||x|g|6.6,0,9,1,1,0,0,0,0,0
+beb|Bloody Mary|73|0.7|3.8|0.2|0.4|40|jamaica|250|||x|gps|2.3,0,200,166,10,0.3,8,39,17,0
+beb|Daiquirí|119|0.1|15.6|0.1|0.1|40|limon|120|||x||14.9,0,64,28,3,0.1,2,2.5,0,0
+beb|Margarita frozen|122|0.1|16.1|0.1|0|40|limon|250|||x||16.1,0,204,22,2,0.1,1,2,0,0
+beb|Martini|201|0.1|0.2|0|0|40|agave|90|||x|g|0.1,0,2,13,1,0.1,1,0,0,0
+beb|Manhattan|222|0|1.8|0|0|40|te|90|||x|g|1,0,2,14,1,0.1,1,0,0,0
+beb|Old fashioned|164|0.2|6.1|0|0.5|40|te|90|||x|g|5.6,0,4,32,10,0.1,2,8.6,2,0
+beb|Whisky sour|123|0.1|16.1|0.1|0|40|limon|120|||x|gh|16.1,0,77,22,2,0.1,1,2,0,0
+beb|Whisky con refresco de cola|89|0|7.8|0.2|0|40|cola|300|||x|g|7.5,0,3,4,1,0,0,0,0,0
+beb|Vodka con jugo de naranja|92|0.6|7.7|0.3|0.2|40|jugo|250|||x|g|6.2,0,2,137,43,0.1,8,22,2,0
+beb|Vodka tonic|84|0|6.6|0|0|40|aguacoco|250|||x|g|6.6,0,9,1,1,0,0,0,0,0
+beb|Ruso blanco|181|2.2|11.2|7.9|0|40|cafeleche|150|||lx|g|9.6,4.8,43,96,73,0.1,7,0.6,66,0.1
+beb|Tequila sunrise|111|0.5|12.6|0.2|0.2|40|jugo|250|||x||9.5,0,4,125,38,0.1,7,19.3,1,0
+beb|Mai tai|149|0.2|16.5|0.1|0.1|40|jugo|180|||x|n|12.8,0,4,70,7,0.2,7,5.1,0,0
+beb|Té helado Long Island|107|0|8.7|0.2|0|40|te|250|||x|g|8.4,0,16,7,1,0,0,0.4,0,0
+beb|Ponche de huevo con alcohol|113|3.7|6.6|3.5|0|40|horchata|150|||hlx||6.6,2.1,45,136,107,0.2,16,1.2,49,0.4
+beb|Ponche de frutas con alcohol|90|0.1|8.1|0|0.1|40|jamaica|250|||x||7.1,0,4,50,6,0.2,5,3.8,0,0
+beb|Café con licor|88|0.2|2.1|2.4|0|40|cafeleche|240|||lx|g|2,1.4,3,40,5,0,2,0,22,0
+ext|Salsa de tomate para pasta|51|1.4|8.1|1.5|1.8|80|salsaroja|125|||x||5.5,0.2,419,319,27,0.8,18,2,32,0
+ext|Salsa boloñesa|90|5.9|6.5|4.4|1.5|120|p-picadillo|125|||ox|gl|4.5,1.3,412,316,26,1.1,18,1.6,27,0.5
+ext|Salsa rosa para pasta|75|1.2|3.6|6.6|1.3|130|salsaroja|125|||lx||2.5,3,247,190,29,0.6,10,7.8,60,0
+ext|Salsa de curry|95|1.4|5|8.2|1.4|130|p-curry|60|||x|ln|3.4,2.5,383,268,21,0.9,15,5.8,21,0
+ext|Salsa holandesa|546|5.4|1|58|0|180|cremaalmendra||16|cucharada|hlx||0.8,30,329,57,52,0.9,3,3.9,569,0.5
+ext|Salsa tártara|211|1|13.3|16.7|0.5|120|ranch||15|cucharada|hx|s|4.2,3.3,667,68,26,0.2,6,2.3,11,0
+ext|Salsa coctelera|128|1.4|28.2|1.1|1.8|110|catsup||17|cucharada|x|p|11.8,0,1262,309,26,0.8,17,11.6,18,0
+ext|Salsa para carne|95|1.3|22|0.2|1.5|160|bbq||17|cucharada|x|gps|9.8,0,1647,312,19,1.4,17,6.8,15,0
+ext|Salsa de cacahuate|257|6.3|22|16|1.8|180|cremacacahuate||17|cucharada|csx|glp|17.1,2.9,1338,235,22,0.9,45,0,0,0
+ext|Salsa de ciruela china|245|0.4|60.7|0.1|0.6|150|mermelada||17|cucharada|x|s|31,0.1,712,87,11,0.4,5,0.9,8,0
+ext|Salsa dulce tailandesa|74|1|16.6|0.7|0.5|140|picante||17|cucharada|x||16.1,0.1,2055,103,12,0.9,10,3.6,66,0
+ext|Salsa de frijol negro fermentado|168|6.3|17.4|8.5|2.6|180|frijolnegro||17|cucharada|gsx||9.3,1.3,5843,307,27,1.3,54,0,0,0
+ext|Salsa de ajo|683|1.4|2.9|74|0.3|140|ranch||15|cucharada|x|hls|0.6,41,473,61,37,0.2,4,1,682,0
+ext|Salsa de queso|163|3.1|7.9|13.3|0.3|120|amarillo|60|||lx|g|0.3,3.1,656,27,71,0.6,6,0,19,0.1
+ext|Salsa verde para enchiladas|38|1.1|6.4|0.9|1.9|60|salsaverde|60|||x|g|3.5,0,906,259,9,0.7,19,12.3,11,0
+ext|Salsa roja para enchiladas|30|0.6|4.9|0.9|0.5|60|salsaroja|60|||x|g|1.8,0.1,547,101,7,0.7,6,0.3,36,0
+ext|Salsa de arándano|159|0.9|40.4|0.2|1.1|140|mermelada|35|||x||32,0,5,28,3,0.4,2,1,2,0
+ext|Salsa ponzu|33|0|6.7|0|0|180|salsasoya||15|cucharada|gsx|p|0,,2267,100,,,,,,
+ext|Aminos de coco|100|0|26.7|0|0|300|salsasoya||15|cucharada|x||20,,3000,,,1.3,,,,
+ext|Pasta gochujang|267|3.3|53.3|5|0|250|salsaroja||17|cucharada|sx|g|43,0,967,233,0,0,,,,
+ext|Pasta de curry rojo|163|4.7|23.3|5.8|2.3|280|salsaroja||16|cucharada|x|mp|2.3,1.2,3791,,47,3.4,,14,,
+ext|Vino dulce de arroz mirin|233|0|46.7|0|0|200|agave||15|cucharada|x||43,,600,,,,,,,
+ext|Wasabi|292|2.2|46.1|10.9|6.1|500|guacamole||5|cucharadita|x||13.2,2,3390,182,41,0.5,21,0,0,0
+ext|Rábano picante|48|1.2|11.3|0.7|3.3|200|crema||5|cucharadita|x||8,0.1,420,246,56,0.4,27,25,0,0
+ext|Chutney|246|0.3|60.6|0.1|1|200|mermelada||17|cucharada|x||43,0,802,68,19,0.4,4,7.7,0,0
+ext|Pepinillo dulce picado|130|0.4|35.1|0.5|1.1|90|pepinillos||15|cucharada|x||29,0.1,811,25,3,0.9,5,1,61,0
+ext|Aderezo francés|419|0.9|18.8|39.1|2.4|120|catsup||16|cucharada|x||17.4,6.1,661,108,27,0.3,7,0,23,0.1
+ext|Aderezo de ajonjolí|443|3.1|8.6|45.2|1|160|ranch||15|cucharada|jsx|g|8.3,6.2,1000,157,19,0.6,0,0,2,0
+ext|Aderezo de semilla de amapola|399|0.9|23.7|33.3|0.3|140|ranch||15|cucharada|x|h|23,6.1,933,61,59,0.2,9,0.3,51,0.1
+ext|Aderezo de aguacate|427|1.9|7.4|43.3|0.1|150|guacamole||15|cucharada|x|hl|6.7,6,867,58,34,0.3,7,0.2,10,0.3
+ext|Aderezo italiano cremoso|268|0.6|11.2|24.6|0|130|ranch||15|cucharada|lx|h|9.9,3.5,966,81,15,0.3,5,0.3,4,0
+ext|Aderezo ruso|355|0.7|31.9|26.2|0.7|130|bbq||15|cucharada|hx||17.7,2.4,1133,173,13,0.6,10,6,29,0
+ext|Aderezo para ensalada de col|404|0.9|22.4|34.5|0|120|mayonesa||16|cucharada|hx||21,5.3,850,35,9,0.3,3,0.6,17,0.1
+ext|Dip de cebolla|346|2.2|3.9|35.8|0.2|130|ranch|30|||lx||2.6,8.7,563,103,65,0.1,7,0.9,73,0.1
+ext|Dip ranch|432|2.6|3.9|45.2|0.3|130|ranch|30|||hlx||2.5,10.9,718,126,79,0.3,10,1.7,83,0.1
+ext|Dip de siete capas|146|5.4|6.7|11.3|2.1|140|refritos|60|||lx||1.7,5.1,538,227,142,1.1,19,5,82,0.2
+ext|Miel de maple|260|0|67|0.1|0|450|miel||20|cucharada|dx||60,0,12,212,102,0.1,21,0,0,0
+ext|Melaza|290|0|74.7|0.1|0|120|piloncillo||20|cucharada|x||75,0,37,1464,205,4.7,242,0,0,0
+ext|Jarabe de maíz|283|0|76.8|0.2|0|90|agave||20|cucharada|x||77,0,62,1,13,0,1,0,0,0
+ext|Jarabe de dátil|300|0|75|0|0|300|miel||20|cucharada|x||0,0,50,700,50,0.9,40,3,,
+ext|Azúcar mascabado|380|0.1|98.1|0|0|45|piloncillo||4|cucharadita|xy||97,0,28,133,83,0.7,9,0,0,0
+ext|Azúcar glass|389|0|99.8|0|0|45|azucar||8|cucharada|xy||98,0,2,2,1,0.1,0,0,0,0
+ext|Azúcar de coco|400|0|100|0|0|250|piloncillo||4|cucharadita|xy||100,0,0,0,600,0,,,,
+ext|Stevia|0|0|100|0|0|900|azucar||1|sobre|xy||0,,0,,,,,,,
+ext|Fruta del monje|0|0|0|0|0|1500|azucar||1|sobre|xy||0,,0,,,,,,,
+ext|Sucralosa en polvo|336|0|91.2|0|0|700|azucar||1|sobre|xy||80,0,0,4,0,0,0,0,0,0
+ext|Jalea|266|0.2|70|0|1|110|mermelada||20|cucharada|x||51,0,30,54,7,0.2,6,0.9,0,0
+ext|Mermelada de naranja|246|0.3|66.3|0|0.7|130|mermelada||20|cucharada|x||60,0,56,37,38,0.1,2,4.8,3,0
+ext|Crema de manzana para untar|173|0.4|42.5|0.3|1.5|160|mermelada||18|cucharada|x||35,0.1,15,91,14,0.3,4,0.6,1,0
+ext|Betún de chocolate|397|1.1|63.2|17.6|0.9|130|cremaavellana||20|cucharada|x|ls|58,5.5,183,196,8,1.4,21,0,0,0
+ext|Betún blanco|418|0|67.9|16.2|0|130|crema||20|cucharada|x|ls|63,3,184,34,3,0.2,1,0,0,0
+ext|Cubierta de caramelo|216|1.2|57|0|0|140|cajeta||20|cucharada|lx||57,0,341,66,49,0,5,0.5,19,0.2
+ext|Cubierta de malvavisco|322|0.8|79|0.3|0.1|200|crema||20|cucharada|x|h|47,0.1,80,5,3,0.2,2,0,0,0
+ext|Cubierta batida vegetal|318|1.3|23.1|25.3|0|140|crema||5|cucharada|lx||23,22,25,18,6,0.1,2,0,7,0
+ext|Grenetina sin sabor|335|85.6|0|0.1|0|500|azucar||7|sobre|oxy||0,0.1,196,16,55,1.1,22,0,0,0
+ext|Caldo de pollo líquido|6|0.6|0.4|0.2|0|35|p-crema|240|||ox|gs|0.4,0,371,18,4,0.1,1,0,0,0
+ext|Caldo de verduras líquido|5|0.2|0.9|0.1|0|35|p-crema|240|||x|gs|0.6,0,296,19,3,0.1,1,0.4,12,0
+ext|Caldo de res líquido|6|0.9|0.2|0.2|0|40|caldo|240|||ox|gs|0.2,0.1,372,36,5,0.1,2,0,0,0
+ext|Canela molida|247|4|80.6|1.2|53.1|400|cacao||2.6|cucharadita|xy||2.2,0.3,10,431,1002,8.3,60,3.8,15,0
+ext|Comino|375|17.8|44.2|22.3|10.5|300|ajonjoli||2|cucharadita|xy||2.2,1.5,168,1788,931,66,366,7.7,64,0
+ext|Orégano seco|265|9|68.9|4.3|42.5|300|epazote||1|cucharadita|xy||4.1,1.6,25,1260,1597,37,270,2.3,85,0
+ext|Pimienta negra|251|10.4|64|3.3|25.3|450|cacao||2.3|cucharadita|xy||0.6,1.4,20,1329,443,9.7,171,0,27,0
+ext|Pimentón|282|14.1|54|12.9|34.9|350|picante||2.3|cucharadita|xy||10.3,2.1,68,2280,229,21,178,0.9,2463,0
+ext|Cúrcuma|312|9.7|67.1|3.3|22.7|350|mostaza||3|cucharadita|xy||3.2,1.8,27,2080,168,55,208,0.7,0,0
+ext|Curry en polvo|325|14.3|55.8|14|53.2|350|mostaza||2|cucharadita|xy||2.8,1.6,52,1170,525,19.1,255,0.7,1,0
+ext|Ajo en polvo|331|16.6|72.7|0.7|9|260|ajo||3|cucharadita|xy||2.4,0.2,60,1193,79,5.7,77,1.2,0,0
+ext|Cebolla en polvo|342|10.4|79.1|1|15.2|260|cebolla||2.4|cucharadita|xy||6.6,0.2,73,985,384,3.9,113,23,0,0
+ext|Chile en polvo|282|13.5|49.7|14.3|34.8|250|guajillo||2.7|cucharadita|xy||7.2,2.5,2867,1950,330,17.3,149,0.7,1483,0
+ext|Extracto de vainilla|288|0.1|12.7|0.1|0|700|cafe||4|cucharadita|xy||12.7,0,9,148,11,0.1,12,0,0,0
+pos|Pan de plátano|374|6|47.3|18.1|1.2|200|pandulce||60|rebanada|ghlx|n|25,2.6,302,171,146,2.1,25,1.3,34,0.2
+pos|Pan de calabacita|306|5.1|42.6|13.1|0.9|200|pandulce||60|rebanada|ghx|ln|23,2.2,290,164,137,1.9,16,3,34,0.2
+pos|Pastel de ángel|257|6.1|58.7|0.3|0.2|200|pandulce||60|rebanada|ghx||31,0,511,135,84,0.2,8,0,0,0
+pos|Pastel de jengibre|276|3.6|45.3|9.2|1|200|hotcakes||80|rebanada|ghlx|s|28,2.4,411,217,62,3,14,0.1,14,0.1
+pos|Pastel de especias|410|2.7|56.4|19.4|0.9|200|pandulce||80|rebanada|ghlx|s|42,3.5,311,51,78,1,5,0,23,0.1
+pos|Pastel de manzana|376|2.4|52.5|17.5|0.9|200|pandulce||80|rebanada|ghlx|ns|39,3.2,280,52,71,0.9,5,0.2,21,0.1
+pos|Pastel de calabaza|373|2.5|51.6|17.5|1.1|200|pandulce||80|rebanada|ghlx|s|38,3.2,280,66,73,1,7,0.4,95,0.1
+pos|Pastel de crema de cacahuate|382|6.1|47.5|19.9|2|200|pandulce||80|rebanada|cghlx|s|32,4.1,332,158,74,1.4,42,0,19,0.1
+pos|Pastel alemán de chocolate|360|3.7|49.9|17.6|2.4|200|chocolate||100|rebanada|ghlnx|s|35,5.6,297,169,71,1.8,30,0,19,0.1
+pos|Pastel de frutas secas|324|2.9|61.6|9.1|3.7|200|pandulce||60|rebanada|ghnx|l|27,1,101,153,33,2.1,16,0.5,7,0
+pos|Pastel de crema Boston|252|2.4|42.9|8.5|1.4|200|pandulce||100|rebanada|ghlx|s|36,2.4,254,39,23,0.4,6,0.2,24,0.2
+pos|Pastel helado|283|3|39.3|12.7|0.5|200|helado||120|rebanada|ghlx|ns|31,4.8,196,121,99,0.5,9,0.3,68,0.2
+pos|Pay de fresa|289|2.9|44.2|11.6|2.2|200|pandulce||130|rebanada|gx|ls|23,3.7,189,89,15,1.4,11,15.8,0,0
+pos|Pay de frutos rojos|306|3.2|39.5|15.4|3.6|200|pandulce||130|rebanada|gx|ls|16.5,5.3,217,110,23,1.5,17,1.4,42,0
+pos|Pay de natilla|210|5.5|20.8|11.6|1.6|200|flan||130|rebanada|ghlx|s|11.6,2.3,275,106,80,0.6,11,0.6,57,0.4
+pos|Pay de coco|297|2.6|32|17.8|1.1|200|pandulce||130|rebanada|ghlx|s|18.7,8.8,169,91,40,0.7,8,0.4,83,0.1
+pos|Pay de camote|269|5|41.1|9.8|1.3|200|pandulce||130|rebanada|ghlx|s|25,4.1,269,242,90,1.1,19,10.3,189,0.2
+pos|Pay de piña|274|2.4|31.2|15.6|0.7|200|pandulce||130|rebanada|ghlx|s|18.6,7.1,168,79,40,0.6,7,0.6,79,0.1
+pos|Pay de crema de cacahuate|421|5.9|33.1|30.1|1.1|200|pandulce||130|rebanada|cghlx|s|22,12.6,236,159,49,0.8,33,0.2,155,0
+pos|Pay de manzana de comida rápida|316|3|42.6|16.1|2.6|200|pandulce||85|pieza|gx|hls|21,2.5,333,65,22,1.2,10,1.3,5,0.1
+pos|Cobbler de frutos rojos|231|2.7|36.2|8.9|4|200|pandulce|150|||glx|h|17.6,2.8,179,118,24,1.3,18,1.9,4,0
+pos|Cobbler de cereza|237|2.4|38.1|8.7|1.8|200|pandulce|150|||glx|h|22,2.8,179,107,13,1,10,1.2,4,0
+pos|Crumble de durazno|214|3|29.6|9.6|2.7|200|pandulce|150|||gx|ln|15.5,4.8,121,159,15,1.1,32,1.7,90,0
+pos|Strudel de queso|358|5.9|39.1|19.8|0.4|200|pandulce||70|pieza|ghlx|s|19.4,11,190,105,103,0.3,12,0,190,0.1
+pos|Strudel de cereza|296|2.2|40.7|14.1|1|200|pandulce||70|pieza|gx|hls|25,7.6,131,89,12,0.3,9,0.9,129,0
+pos|Beignet|417|5.5|53.7|20.2|1.9|200|dona||35|pieza|ghlx||31,8.4,281,91,90,2.1,15,1.1,4,0.1
+pos|Bolitas de dona|426|5.5|49.5|22.9|1.8|200|dona||13|pieza|ghlx|s|24,9.9,378,113,69,2.4,16,0.6,4,0.1
+pos|Dona de pastel|434|5.3|47.1|24.9|1.7|200|dona||50|pieza|ghlx|s|18.1,11.1,477,134,40,2.5,17,0,4,0.1
+pos|Buñuelo relleno de fruta|403|6.3|37.3|25.6|1.2|200|dona||60|pieza|ghlx||12.4,5.3,321,143,61,2,16,1,73,0.2
+pos|Pastel frito de feria|353|7.9|43.5|16.6|1|200|hotcakes||120|pieza|ghlx||15.9,3.1,278,174,138,2.3,19,0,65,0.4
+pos|Sopaipilla con miel|361|4.4|51.7|16.3|1.1|200|dona||50|pieza|egx|l|21,4,670,67,75,2.5,12,0.1,0,0
+pos|Pan danés|403|7|44.6|22.4|1.3|200|cuernito||65|pieza|ghlx|n|19.8,5.7,414,125,71,2,19,0.1,6,0.1
+pos|Pastel de café con migajas|396|6.5|51.3|18.4|1.4|200|pandulce||70|rebanada|ghlx||27,6.9,319,132,134,2.2,26,0.1,123,0.1
+pos|Rol dulce sin glaseado|321|10|53.6|7.4|3.1|200|concha||60|pieza|ghlx||15.4,3.5,253,149,62,2.7,24,0.2,40,0.2
+pos|Tarta para tostador|385|4|71.8|9|1.8|200|galletaavena||50|pieza|gx|ls|31,3.1,311,86,12,4.3,11,0,202,0
+pos|Muffin de avena|370|6.4|43.9|18.9|1.5|200|pandulce||60|pieza|ghlx||21,3.1,404,134,174,2.1,24,0,45,0.2
+pos|Muffin integral|372|7.8|44|18.4|3.5|200|pandulce||60|pieza|ghlx||20,3.1,393,195,173,1.8,51,0,44,0.2
+pos|Muffin de calabaza|305|5|43.2|12.9|1.4|200|pandulce||60|pieza|ghlx|n|23,2.2,285,153,137,2.1,18,0.8,209,0.1
+pos|Hot cakes integrales|273|7.9|32.9|12.3|3.2|200|hotcakes||40|pieza|dghlx||6.9,3,722,252,138,3.1,42,0,79,0.4
+pos|Hot cakes sin gluten|215|3.3|40.3|4.6|1.5|200|hotcakes||40|pieza|dhlx|s|4.1,0.5,331,127,39,0.7,34,0.3,0,1.6
+pos|Hot cakes de proteína|193|13.8|24.8|3.2|0.9|200|hotcakes||36|pieza|dghlx|s|4.6,0.5,367,55,61,1.8,,,,
+pos|Waffle integral|364|9.2|38.6|19.2|3.8|200|hotcakes||75|pieza|dghlx||8.1,4.2,847,295,162,3.7,50,0,93,0.5
+pos|Waffle con fruta|307|6.9|36.3|14.9|2.8|200|hotcakes||90|pieza|dghlx||9.1,3.3,467,175,192,1.4,20,0.7,71,0.3
+pos|Palitos de pan francés|278|7.5|40.6|9.2|1.3|200|p-panfrances||22|pieza|dghlx|s|12.9,1.7,535,128,104,2.3,20,0,24,0.2
+pos|Brownie con betún|401|2.9|63.6|17|1.5|200|chocolate||60|pieza|ghlx|ns|47,4.9,234,173,18,1.8,26,0,10,0
+pos|Barra de limón|437|5.1|62.7|18.9|0.8|200|galletaavena||45|pieza|ghlx||42,3.8,224,71,41,1.8,10,3.5,201,0.2
+pos|Galleta de avena con pasas|450|6.2|68.7|18.1|2.8|200|galletaavena||15|pieza|ghx|lns|25,4.5,520,142,37,2.6,33,0.5,5,0
+pos|Galleta de avena con chocolate|457|5.7|67.6|20.9|3.5|200|galletaavena||15|pieza|ghlx|ns|32,7.7,399,195,36,2.7,52,0.4,4,0
+pos|Galleta de crema de cacahuate con chocolate|475|7.8|59.5|25.3|3|200|galletaavena||15|pieza|cghlx|s|35,9.4,356,241,39,2.4,61,0,7,0
+pos|Galleta de melaza|430|5.6|73.8|12.8|1|200|galletaavena||15|pieza|ghx|ls|17.6,3.2,459,346,74,6.4,52,0,0,0
+pos|Galleta de calabaza|450|6.2|68.7|18.1|2.8|200|galletaavena||20|pieza|ghx|ls|25,4.5,520,142,37,2.6,33,0.5,5,0
+pos|Galleta de vainilla|455|4.9|72.6|16.4|1.6|200|marias||4|pieza|ghx|ls|35,4.2,325,99,36,2.8,12,0,0,0
+pos|Galleta de la fortuna|378|4.2|84|2.7|1.6|200|marias||8|pieza|ghx|s|45,0.7,31,41,12,1.4,7,0,1,0
+pos|Galleta de merengue|350|5.7|81.3|0.3|0|200|concha||5|pieza|hx||81,0,244,88,5,0.1,6,0,0,0
+pos|Galleta granola|464|9.8|66.7|17.6|3.1|200|galletaavena||20|pieza|gx|lns|28,12.7,251,326,60,3.2,101,1,8,0
+pos|Galleta sin gluten|474|2.2|76|17.9|2.5|200|galletaavena||15|pieza|x|hls|49,7.9,275,157,19,2.8,40,0,0,0
+pos|Galleta con betún|507|4.5|67.9|24.2|2.3|200|galletaavena||15|pieza|glx|hs|32,16.5,380,95,15,3,25,0,0,0
+pos|Rugelach|348|3.7|70.9|7.3|4.6|200|cuernito||20|pieza|glnx|h|46,1.1,350,207,64,2.9,27,0.3,9,0.1
+pos|Pizzelle|417|8.1|79|6.9|3|200|marias||7|pieza|ghlx||6,1.2,256,112,25,3.6,26,0,0,0
+pos|Galletas graham|430|6.7|77.7|10.6|3.4|200|marias||7|pieza|gx|ls|25,1.6,516,170,77,3.8,40,0,0,0
+pos|Galletas graham con chocolate|500|4|66.8|25.8|2.2|200|chocolate||14|pieza|glx|s|37,17.2,265,267,46,2,16,0.1,2,0.1
+pos|Palitos de galleta con chocolate|447|10|51.1|22.5|5|200|chocolate|25|||glx|cns|25,12.6,213,181,50,0.9,36,0,1,0.4
+pos|Mochi con helado|286|3.6|46.4|9.3|1.1|200|helado||35|pieza|lx|s|32,6.1,46,,71,0.6,,2.1,,
+pos|Halva de ajonjolí|543|11.4|48.6|34.3|5.7|200|mazapan|30|||jx|cn|31,7.1,29,,114,3.1,,0,,
+pos|Mazapán de almendra|429|4.8|76.2|14.3|7.1|200|mazapan|30|||nx|ch|57,1.2,0,,95,1.7,,0,,
+pos|Delicias turcas|419|3.2|93.6|1|3.2|200|ate|30|||x|cn|77,0.7,0,,0,,,0,,
+pos|Basbousa|282|4.8|43.8|9.9|0.8|200|pandulce||60|pieza|glnx|h|30,2.4,81,148,119,1.2,21,0.2,12,0.1
+pos|Barfi|284|5.4|40.4|11.4|0.4|200|mazapan||35|pieza|lnx|c|37,6.1,71,185,148,0.2,19,0.3,96,0.2
+pos|Ladoo|411|6.9|46.7|22.3|4|200|mazapan||35|pieza|lx|cgn|30,11.4,140,196,26,1.3,24,0.9,187,0
+pos|Budín de plátano|160|2.6|28|4.3|0.7|200|flan|150|||ghlx||19.7,1.2,128,149,41,0.4,13,3.2,20,0.2
+pos|Budín de fideo dulce|209|5.9|31|7.4|1.6|200|flan|150|||ghlx||11.1,1.7,68,141,27,1.6,22,1.6,78,0.2
+pos|Pudín de chocolate listo para comer|142|2.1|23|4.6|0|200|cremaavellana|110|||lx|s|17.2,1.3,152,184,51,1.3,18,0.3,14,0.1
+pos|Gelatina firme de coco|274|2|23.5|20.5|2|200|flan|100|||x||14.7,18.1,83,226,14,1.4,32,2.4,0,0
+pos|Ambrosía de frutas|75|0.8|16.5|1|2|200|crema|120|||lx|n|12.8,0.7,1,201,24,0.1,15,44,6,0
+pos|Helado de fresa|197|3|24.2|9.7|0|200|helado|66|||lx|gns|20,6.1,53,,110,,,,,
+pos|Helado sin lácteos|159|0.9|18.2|9.3|0.1|200|helado|90|||x|ns|17.5,7,39,40,117,0.3,8,0,27,0.3
+pos|Helado frito|282|3.9|32.8|15.2|1.2|200|helado|130|||ghlx|s|21,6.7,159,184,112,0.8,18,0.5,90,0.3
+pos|Cono de helado de bola|215|3.7|25.8|10.8|0.8|200|helado|110|||glx|hs|21,6.6,87,196,124,0.2,14,0.6,113,0.4
+pos|Paleta de helado de naranja con crema|165|1.5|32.8|3.1|0|200|helado||65|pieza|lx|s|18.5,1.8,46,174,62,0,12,13.8,93,0.4
+pos|Paleta de helado de chocolate|163|2.6|30|3.7|1|200|chocolate||65|pieza|lx|s|17.5,2.7,104,177,162,1.1,19,0,0,0.1
+pos|Nieve con leche|144|1.1|30.4|2|1.3|200|helado|90|||lx||24,1.2,46,96,54,0.1,8,2.3,12,0.1
+pos|Yogur helado de chocolate|131|3|21.6|3.6|2.3|200|helado|110|||lx|s|19.2,2.3,63,234,100,0.5,25,0,39,0.1
+pos|Yogur helado en cono|139|3.2|23.9|3.7|0.1|200|helado|120|||glx|s|19.4,2.3,71,154,97,0.6,11,0.7,47,0.1
+pos|Barra de yogur griego congelada|167|5|30|2.5|0|200|helado||60|pieza|lx||22,1.7,117,,167,0,,6,,
+pos|Fruta cubierta de chocolate|133|1.4|20.1|6.7|2.7|200|fresa|60|||lx|ns|15.7,3.9,2,205,20,0.9,35,47,1,0
+pos|Manzana acaramelada|134|1.3|29.6|2.2|1.8|200|manzana||190|pieza|x|cl|24,0.6,62,134,39,0.1,8,3.6,5,0.1
+pos|Pizza dulce|204|1.8|32.4|7.5|1.7|200|pizza||100|rebanada|glx|hs|15.8,1.8,130,120,21,0.9,13,24,13,0
+bot|Chispas de chocolate|480|4.2|63.9|30|5.9|250|chocolate||15|cucharada|lx|ns|54,17.8,11,365,32,3.1,115,0,0,0
+bot|Chocolate oscuro 85%|567|13.3|36.7|46.7|13.3|250|chocolate|30|||x|lns|13.3,27,33,897,83,10,,,,
+bot|Chocolate oscuro con nueces|560|8.3|52.2|36.3|7.9|250|chocolate|30|||nx|cls|38,16,19,597,99,7.2,177,0,2,0.2
+bot|Fudge de chocolate|396|1.7|79.4|7.9|0.8|250|chocolate|30|||lx|ns|76,4.9,46,92,44,0.9,20,0,45,0.1
+bot|Chocolate sin azúcar|400|2.5|60|32.5|7.5|250|chocolate|30|||lx|ns|0,20,38,,875,4.5,,0,0,
+bot|Regaliz|396|0|98.9|0|0.1|250|ate|30|||gx||59,0,44,5,3,0.4,1,0,0,0
+bot|Chicle|360|0|96.7|0.3|2.4|250|mazapan||3|pieza|x||66,0,1,2,0,0,0,0,0,0
+bot|Dulce de menta|394|0|98.3|0.1|0|250|mazapan||2|pieza|x||31,0,19,2,2,0.1,2,0,0,0
+bot|Caramelo de toffee|560|1.1|64.7|32.8|0|250|cajeta|20|||lx|n|63,21,135,51,34,0,4,0.2,319,0.1
+bot|Gomitas de fruta en sobre|371|0.1|85.8|3|0|250|gelatina|25|||ox||49,0.7,317,294,32,1,20,120,6,0
+bot|Chicharrones de cerdo en bolsa|544|61.3|0|31.3|0|250|chicharron|15|||kox||0,11.4,1818,127,30,0.9,11,0.5,12,0.6
+bot|Barrita de carne seca|321|21.4|7.1|21.4|0|250|chorizo||28|pieza|ox|gls|3.6,8.9,714,,0,2.6,,8.6,,
+bot|Carne seca de pavo|250|46.4|10.7|0|0|250|cecina|28|||osx|g|10.7,0,1286,482,71,5.1,,0,,
+bot|Queso crujiente|607|35.7|3.6|50|0|250|amarillo|28|||lx||0,36,1179,150,1250,0,,0,,
+bot|Chícharos con wasabi|432|14.1|62.2|14.1|3.8|250|chicharo|30|||x|s|14.1,5.3,300,732,123,3.8,102,0,77,0
+bot|Soya tostada|469|38.6|30.2|25.4|17.7|250|cacahuate|28|||sx||4.2,3.7,163,1470,138,3.9,145,2.2,10,0
+bot|Chips de plátano dulce|519|2.3|58.4|33.6|7.7|250|platano|30|||x||35,29,6,536,18,1.2,76,6.3,4,0
+bot|Chips de coco|661|7.1|32.1|64.3|17.9|250|cocorallado|28|||x||7.1,57,0,,71,12.2,,10.7,,
+bot|Chips de manzana|393|0|92.9|0|14.3|250|manzana|28|||x||75,0,0,,0,0,,54,0,
+bot|Palitos de verdura|464|3.6|57.1|25|3.6|250|papasfritas|28|||x|s|3.6,1.8,714,,,,,,,
+bot|Papas de bolsa infladas|469|5|71.4|18.2|4.8|250|papasbolsa|28|||x|ls|5,2.6,536,721,125,0.8,43,0,0,0
+bot|Papas sabor barbacoa|487|6.5|55.9|31.1|3.8|250|papasbolsa|28|||x|gls|5.5,4,545,1186,32,1.4,58,62,20,0
+bot|Chips de proteína|406|71.9|12.5|7.8|6.2|250|papasbolsa|32|||lx|s|0,0,750,0,625,1.1,,0,,
+bot|Alga tostada|400|40|40|0|40|250|espinaca|5|||x|jmps|0,0,0,,800,14.4,,96,,
+bot|Tortita de arroz con chocolate|497|6|59.9|24|6|250|chocolate||17|pieza|lx|s|24,12,42,329,114,2,,,,
+bot|Tortita de arroz con caramelo|385|7.7|84.6|0|0|250|galletaarroz||13|pieza|x|s|23,0,192,154,0,0.8,,,,
+bot|Pretzels rellenos de crema de cacahuate|454|14|60.8|19|3.9|250|cacahuate|30|||cgx|ls|5,3.7,1039,333,34,3.6,75,1.4,0,0
+bot|Galletas saladas con queso crema|477|9.3|61.7|21.1|1.9|250|galletasalada||7|pieza|glx|s|3.2,6.1,978,429,257,2.4,36,0.1,17,0.1
+bot|Galletas saladas con crema de cacahuate|494|11.5|58.4|24.5|2.3|250|galletasalada||7|pieza|cgx|ls|10.5,4.8,801,215,81,2.8,55,0,1,0
+bot|Galletas de trigo entero tejido|441|8.9|70.1|15.3|8.6|250|galletasalada||4.5|pieza|gx||8.3,2.6,750,314,64,3,91,0,0,0
+bot|Chips de bagel|451|12.3|66.4|15.1|4.1|250|pantostado|28|||gx|hjls|6,6.8,233,140,24,5,39,0,0,0
+bot|Barra de fruta y nuez|502|13.9|43.7|32.3|5.8|250|barragranola||40|pieza|nx|cgls|23,3.8,45,460,109,3.1,162,0.1,0,0
+bot|Barra de desayuno con fruta|376|4.4|72.8|7.5|2.1|250|barragranola||37|pieza|gx|lns|35,1.5,337,197,41,4.9,27,0,608,0
+cas|Filete de pollo a la parrilla|151|22.3|2.4|5.8|0|170|pechuga|100|||ox|s|0,0.9,450,226,11,0.4,21,0,4,0.2
+cas|Pavo con relleno de pan|172|20|11.7|4.9|0.5|170|p-guisorojo|250|||gox|hls|1.3,1.2,454,229,25,1.1,22,0,6,0.2
+cas|Relleno de pan|177|3.1|21.7|8.5|0.9|170|p-tortitas|100|||gx|hls|2.4,1.7,471,72,30,1.1,12,0,77,0
+cas|Pollo con dumplings|144|15.7|8|5.6|0.3|170|p-crema|250|||gox|hls|0.5,1.4,488,176,50,1,17,0,9,0.2
+cas|Pollo con arroz en crema|136|8.1|12.8|5.9|0.5|170|p-arrozfrito|250|||lox|g|2,1.4,380,147,48,0.8,15,1.2,59,0.2
+cas|Pollo gratinado con brócoli|140|15.5|4|7.3|1.3|170|p-pastacrema|250|||lox|g|0.9,2.6,295,206,97,0.7,19,16.9,69,0.3
+cas|Pollo a la barbacoa|167|19|12.2|4.6|0.3|170|pierna|150|||ox|gs|10,1.1,550,265,20,0.7,20,0.2,9,0.3
+cas|Chili de pollo con frijoles|99|10.2|10.3|2.1|3|170|p-picadillo|250|||ox|g|1.5,0.6,341,282,18,1.5,26,6.3,13,0.1
+cas|Chili blanco de pollo|95|9.9|9.7|1.9|2.4|170|p-lentejas|250|||ox|gl|1,0.5,324,280,36,1.5,29,4.6,10,0.1
+cas|Chili vegetariano|119|6.3|18.9|2.4|6|170|p-lentejas|250|||x|gs|1.6,0.3,316,351,31,2,36,6.4,11,0
+cas|Chili con macarrones|126|9|14.4|3.7|2.8|170|p-picadillo|250|||gox|l|1.3,1.3,311,236,18,1.8,23,5,9,0.5
+cas|Macarrones con queso y carne|210|11.8|15.1|11.2|0.7|170|p-pastacrema|250|||glox||2.4,4.4,238,135,47,1.3,17,0.1,53,1.1
+cas|Macarrones con queso y atún|164|7.6|18.2|6.8|0.8|170|p-pastacrema|250|||glpx||2.8,2.7,176,75,51,0.9,17,0.1,66,0.7
+cas|Pasta con salsa de tomate y queso|119|3.7|15|4.8|1.7|170|p-bolonesa|250|||glx||3.5,1.3,403,212,50,0.9,18,1.2,33,0.1
+cas|Pasta con verduras sin salsa|144|4.5|23.1|3.5|2.3|170|pasta|200|||gx|l|1.2,0.5,148,102,15,1,18,8.2,107,0
+cas|Res con fideos en salsa de tomate|115|8.7|10.7|3.9|0.4|170|p-bolonesa|250|||gox|hl|2,1.5,274,114,24,1.2,11,0.1,8,0.5
+cas|Res con fideos en crema|140|7.9|15|5.3|0.6|170|p-pastacrema|250|||gox|hl|1.6,2.1,293,102,43,1.2,17,0,44,0.4
+cas|Res con arroz en salsa de tomate|136|6.4|15.9|5.2|0.7|170|p-guisorojo|250|||ox|g|1.1,1,308,146,11,1.3,14,2.1,7,0.3
+cas|Res en salsa de tomate|149|21.7|1.6|6.4|0.4|170|p-guisorojo|200|||ox|g|1.1,2.4,363,264,9,2,18,2,6,1.2
+cas|Picadillo con huevo y cebolla|228|21.9|1.1|14.5|0.1|170|p-picadillo|150|||hox||0.5,5.5,732,270,26,2.1,18,0.5,16,2.3
+cas|Carne con papa en hash|140|13.2|10.7|5.1|1|170|p-picadillo|200|||ox|g|1.5,1.3,486,335,14,1.4,17,5.5,2,0.8
+cas|Col con codillo de cerdo|75|7.8|4.9|2.6|1.7|170|col|200|||kox||2.7,0.8,344,255,32,0.4,17,24,5,0.2
+cas|Jamón con fideos en crema|139|6.8|15.3|5.4|0.6|170|p-pastacrema|250|||gklox|h|1.6,2.1,479,127,44,1,18,0,44,0.3
+cas|Pescado con arroz en salsa de tomate|135|5.4|16.5|5.1|0.7|170|p-guisorojo|250|||px|g|1.1,0.7,310,151,12,1,18,2.4,9,0.2
+cas|Tortitas de pescado|212|13.6|10.4|12.6|1.2|170|p-tortitas||85|pieza|ghpx|l|1,3.9,429,430,34,0.7,30,0.5,47,0.6
+cas|Tortitas de salmón|285|16.1|4.5|22.1|0.3|170|p-tortitas||85|pieza|ghpx|l|0.7,4,404,282,23,0.7,22,1.9,51,2.2
+cas|Tortitas de camarón|218|13.9|5.3|15.3|0.3|170|p-tortitas||85|pieza|ghmx|l|0.7,2.6,329,133,63,0.7,23,0.2,65,0.9
+cas|Ensalada de salmón con mayonesa|213|10.8|2.7|17.4|0.4|170|atun|120|||hpx|s|2,2.8,507,245,126,0.4,19,0.7,20,2.4
+cas|Ensalada de langosta|187|10.3|1.2|15.4|0.4|170|camaron|120|||hmx|s|0.6,2.5,508,188,62,0.2,25,2.8,8,0.8
+cas|Ensalada de mariscos|190|10.1|1.3|15.8|0.4|170|camaron|150|||hmpx|s|0.6,2.5,585,167,69,0.5,22,4.2,9,1
+cas|Ensalada de frijoles y ejotes|109|3.5|13|5|3.4|170|p-ensalada|150|||x||3.5,0.7,266,210,27,1.3,23,9.1,5,0
+cas|Ensalada de frijol negro|94|3.1|12.6|3.9|3.4|170|p-ensalada|150|||x||3.5,0.6,350,211,20,0.9,20,4.4,7,0
+cas|Ensalada de chícharo con queso|203|5|9.8|16|2.4|170|chicharo|150|||hlx||4.4,3.9,293,114,95,0.8,16,12.1,97,0.1
+cas|Ensalada de brócoli rallado|123|2|10.4|8.1|1.9|170|brocoli|150|||hx|l|6.3,1.2,295,233,35,0.5,16,60,82,0
+cas|Ensalada de papa alemana|108|2.9|17.2|3.2|1.9|170|papa|200|||kox|g|1.5,1.2,181,446,17,0.9,24,7.8,2,0
+cas|Ensalada de zanahoria con manzana|181|0.9|8.6|16|2.3|170|zanahoria|150|||hx||4.5,2.5,189,198,23,0.2,9,6.4,532,0
+cas|Arroz con frijoles|164|6.5|25.2|4.2|3.7|170|arroz|200|||x||0.2,0.6,231,327,54,2.5,40,0,0,0
+cas|Arroz integral con frijoles|162|6.4|24.3|4.5|3.9|170|arrozintegral|200|||x||0.3,0.7,213,345,53,2.2,51,0,0,0
+cas|Arroz con leche salado|144|5.1|25|2.3|0.3|170|arroz|200|||lx||4.9,1.3,357,183,133,1,18,0,58,0.3
+cas|Arroz con pasas|162|2.7|32.1|2.6|0.8|170|arroz|200|||x|l|6.5,0.5,447,104,15,1.2,14,0.2,23,0
+cas|Papas guisadas|103|2|16.3|3.4|2.1|170|papa|200|||x||1,0.4,147,435,8,0.4,23,15.1,0,0
+cas|Papas guisadas con jitomate|87|1.7|12.9|3.3|1.9|170|papa|200|||x||1.7,0.4,146,386,10,0.4,20,15.1,13,0
+cas|Cáscaras de papa con queso|199|6.1|16.3|12.4|1.5|170|papa|150|||klox||1.1,4.4,417,376,141,0.7,25,8,59,0.1
+cas|Zanahorias glaseadas|97|0.9|17.3|2.8|2.9|170|zanahoria|120|||x|l|12.1,1.4,214,270,35,0.2,12,4.6,756,0
+cas|Espinaca a la crema|90|2.4|6.1|6.1|1.2|170|espinaca|150|||lx|g|0.8,3.3,450,340,58,0.8,67,15.1,257,0
+cas|Elote a la crema|72|1.7|18.1|0.4|1.2|170|elotegrano|150|||x|gl|3.2,0.1,261,134,3,0.4,17,4.1,4,0
+cas|Camote gratinado con malvavisco|99|1.9|17.2|2.6|2.4|170|camote|150|||x|l|8.1,1.4,132,420,39,0.3,17,10.4,565,0
+cas|Ejotes fritos empanizados|223|4|22.9|12.9|2|170|ejote|100|||gx|hl|1.2,1.8,314,156,40,1.8,19,4.1,18,0
+cas|Calabacita frita empanizada|216|3.8|21.5|12.9|1.2|170|calabacita|100|||gx|hl|1.5,1.8,317,149,33,1.7,17,7,8,0
+cas|Brócoli frito empanizado|223|4.3|22.4|12.9|1.7|170|brocoli|100|||gx|hl|0.9,1.8,329,161,43,1.8,17,31,8,0
+cas|Okra frita empanizada|219|3.9|22.4|12.8|1.6|170|ejote|100|||gx|hl|1.4,1.8,316,111,52,1.7,23,3.6,10,0
+cas|Berenjena con carne|96|7.1|4.7|5.5|1.5|170|berenjena|250|||ox|gl|2.9,1.9,176,224,57,0.8,15,4.5,31,0.6
+cas|Sopa de res con verduras|47|3.3|4|2.1|0.8|170|caldo|250|||ox|g|1.1,0.7,249,152,12,0.4,11,6.8,33,0.2
+cas|Sopa de res enlatada|37|1.9|4.9|1.2|0.9|170|caldo|250|||gox|s|1.2,0.4,266,161,12,0.2,9,5.2,47,0.1
+cas|Sopa de pollo enlatada|42|2.4|6|1|0.8|170|p-sopafideo|250|||gox|hs|1.2,0.2,267,96,12,0.3,9,2.7,48,0
+cas|Sopa de tomate enlatada|34|0.6|7.7|0.3|0.6|170|salsaroja|250|||gx|l|4.2,0.1,263,113,8,0.4,7,2.8,6,0
+cas|Sopa de verduras enlatada|38|1.1|7.6|0.4|1.2|170|caldo|250|||gx|s|0.9,0.1,260,183,8,0.2,12,6.4,23,0
+cas|Sopa de lentejas enlatada|43|2.5|7.2|0.6|2.5|170|p-lentejas|250|||x|g|1.5,0.1,264,148,15,0.9,12,1.8,52,0
+cas|Sopa de frijol con carne|84|5.9|10|2.4|3.5|170|p-chilafrijol|250|||kox||0.9,0.8,248,199,19,1,29,1.1,42,0.2
+cas|Sopa de albóndigas|52|2.7|5.5|2.2|0.9|170|p-caldillo|250|||ox|gh|1.4,0.8,285,204,12,0.5,13,6.8,25,0.2
+cas|Sopa de arroz con pollo|51|3.5|6.8|1.2|0.5|170|caldo|250|||ox|g|0.8,0.3,247,106,9,0.3,10,3.7,28,0
+cas|Sopa de papa con carne|109|3.8|8.8|6.4|1|170|p-crema|250|||lox|g|0.9,3.1,246,210,17,0.5,13,5.5,60,0.1
+cas|Sopa de pescado|30|2.6|4|0.5|0.8|170|caldo|250|||mpx|g|1.1,0.1,253,153,12,0.2,11,6.8,34,0.2
+cas|Sopa de cerdo o jamón|48|3.1|4|2.2|0.8|170|caldo|250|||kox|g|1.1,0.7,247,152,13,0.3,11,6.8,33,0.1
+cas|Avena instantánea de maple en sobre|372|9.3|74.4|4.7|7|170|avena||43|sobre|dx|g|28,1.2,605,267,186,6.3,93,0,,
+cas|Avena de comida rápida con fruta|110|2.4|20.3|2.3|1.6|170|granola|250|||dx|gln|9.9,1,163,81,31,0.7,24,0.1,11,0
+cas|Avena remojada|171|5.3|22.4|7.7|3.5|170|granola|170|||dx|gln|6.5,0.6,62,,88,1.1,,0,0,
+cas|Tazón de açaí|124|1.8|20.6|3.5|4.1|170|zarzamora|170|||dx|gns|11.2,1.2,0,,0,0.6,,,,
+cas|Sándwich de mortadela|274|9.9|28.5|13.3|1.2|170|p-sandwich||110|pieza|gkox|hls|3.7,4,764,215,169,2.3,21,0,0,0.2
+cas|Sándwich de roast beef con queso|217|15.7|20.9|7.6|2.4|170|p-sandwich||160|pieza|glox|hs|2.8,3.4,696,370,211,2.3,37,0.1,42,1.1
+cas|Sándwich integral de jamón y queso|212|14.9|20.8|7.6|2.4|170|p-sandwich||150|pieza|gklox|hs|2.7,3.3,711,279,211,1.7,37,0.1,41,0.4
+cas|Sándwich integral de pavo|187|13.1|24.6|3.9|2.8|170|p-sandwich||145|pieza|gox|hls|3.1,0.8,619,277,90,1.8,38,0.1,0,0.2
+cas|Sándwich integral de atún|217|10.5|17.1|11.9|2.1|170|p-sandwich||150|pieza|ghpx|ls|3.1,1.9,425,166,68,1.7,29,0.5,14,0.9
+cas|Sándwich integral de huevo|259|10.6|15.8|16.8|1.8|170|p-sandwich||150|pieza|ghx|ls|2.4,3.5,399,133,82,1.7,24,0,82,0.6
+cas|Sándwich de claras|166|9.4|24.1|3.6|1.8|170|p-sandwich||130|pieza|ghx|ls|2.2,1.1,357,130,89,2.1,17,0.9,12,0.1
+cas|Sándwich de crema de almendra|395|14.6|37|20.9|6.9|170|p-sandwich||90|pieza|gnx|ls|4.9,1.9,368,381,197,3.5,130,0.1,0,0
+cas|Sándwich de mermelada|267|5.7|57.5|2.2|1.8|170|p-sandwich||90|pieza|gx|ls|24,0.5,282,92,129,2.1,19,0.4,0,0
+cas|Sándwich de sardina|234|17.9|21.9|8|1|170|p-sandwich||150|pieza|gpx|hls|2.4,1.2,371,273,306,3.1,34,0,18,5
+cas|Sándwich caliente de res en su jugo|184|13.2|24.5|3.5|1.1|170|torta||220|pieza|gox|ls|2.8,1,631,357,106,2.6,23,0,1,0.9
+rap|Pollo frito empanizado|274|13.1|9.5|17.9|0|220|nuggets||90|pieza|gox|hls|1.2,4.2,726,119,0,0.4,,0,,
+rap|Sándwich de pollo a la plancha|179|14.7|18.9|5|1.1|220|hamburguesa||225|pieza|gox|hls|,1,427,221,25,1.6,24,1.1,,0.3
+rap|Hamburguesa vegetariana|224|13|30.8|5.2|3.5|220|hamburguesa||150|pieza|gsx|hl|3.9,1.2,534,236,140,2.9,41,3,1,1.2
+rap|Hamburguesa vegetariana con queso|243|14|27.2|8.4|3|220|hamburguesa||170|pieza|glsx|h|3.8,3.3,600,224,245,2.5,39,2.6,38,1.2
+rap|Hamburguesa integral|281|18.2|18.7|14.4|2.2|220|hamburguesa||190|pieza|gox|jls|2.1,5.4,333,256,73,2.7,34,0,0,1.6
+rap|Sándwich de pescado a la plancha|180|16.1|21.2|3.3|0.8|220|p-sandwich||170|pieza|gpx|hls|3.1,0.8,379,261,69,1.6,25,0.6,16,1.3
+rap|Sándwich de cangrejo|231|12.7|19.4|11.2|1|220|p-sandwich||170|pieza|ghmx|ls|2.2,1.9,436,180,123,1.7,28,1.7,14,1.6
+rap|Sándwich de costilla BBQ|223|13.7|26.5|6.5|0.9|220|torta||200|pieza|gkox|ls|9.1,2.2,466,215,72,2.1,20,0.9,2,0.4
+rap|Sándwich de pollo BBQ|204|15.9|24.9|4.4|0.8|220|torta||180|pieza|gox|ls|9.1,1,531,217,61,1.6,21,0.6,6,0.2
+rap|Sub de pollo|176|13.7|24.3|2.7|1.1|220|torta||220|pieza|gox|ls|2.9,0.7,763,248,103,1.8,26,0,1,0.1
+rap|Hot dog de pavo|248|11.1|24.2|11.4|0.8|220|hotdog||100|pieza|gox|ls|3.9,2.6,702,262,146,2.3,18,0.6,0,0.5
+rap|Hot dog de res|296|10.9|23.7|17.4|0.8|220|hotdog||100|pieza|gox|ls|3.9,6.7,681,236,72,2.1,17,0.6,1,0.6
+rap|Hot dog vegetariano|251|15.8|24.3|9.9|3.1|220|hotdog||100|pieza|gsx|hl|2.9,1.3,466,104,76,2.2,19,0.5,0,1.3
+rap|Wrap de jamón|230|13.5|22.5|9.4|1.5|220|burrito||160|pieza|gkox|ls|2,4.2,825,252,204,1.9,22,0,41,0.4
+rap|Wrap de pescado|262|14.7|22.6|12.4|1.4|220|burrito||180|pieza|gpx|hls|1.8,5.1,562,220,188,1.8,24,0,45,1.1
+rap|Burrito de huevo con salchicha|257|11.3|18.9|15|1.3|220|burrito||180|pieza|ghklox||1.7,4.9,484,137,140,2.2,16,0,105,0.5
+rap|Burrito de res con arroz y frijol|225|10.8|26.1|8.3|2|220|burrito||280|pieza|glox||1.6,3.4,465,169,102,2.3,21,0.1,11,0.6
+rap|Burrito de pollo con arroz|215|10.8|28.2|6.2|1.5|220|burrito||260|pieza|glox||1.5,2.5,446,125,96,2,19,0,13,0.1
+rap|Taco dorado de res estilo tex-mex|249|15.5|15.3|13.9|2.1|220|p-dorados||100|pieza|lox|g|0.3,4.5,375,214,69,1.6,35,0,12,1.3
+rap|Taco suave de pollo estilo tex-mex|220|17.5|18.9|7.9|1.3|220|tacobistec||110|pieza|glox||1.4,2.9,446,195,91,1.8,23,0,15,0.2
+rap|Ensalada en tortilla con carne|179|7.5|16.5|9.3|2.9|220|p-ensalada|300|||lox|g|1.8,2.9,319,222,84,1.8,20,3.1,30,0.4
+rap|Ensalada en tortilla con pollo|167|7.8|16.3|8|2.8|220|p-ensalada|300|||lox|g|1.8,2.3,315,220,82,1.6,20,3.1,31,0.1
+rap|Pizza blanca de queso|285|12.4|27.6|13.7|1.1|220|pizza||100|rebanada|glx||3,5.2,521,135,272,1.9,24,0.1,73,0.3
+rap|Pizza integral de queso|267|11.8|28.6|12.4|3.5|220|pizza||100|rebanada|glx||3.6,4.2,543,202,240,2.4,54,0.3,58,0.2
+rap|Pizza sin gluten de queso|264|8.7|26.5|13.6|2.5|220|pizza||100|rebanada|lx|hs|3.2,4.4,485,120,259,1.6,16,0.3,58,0.2
+rap|Pizza de masa gruesa con carne|278|13.3|26.6|13|1.8|220|pizza||140|rebanada|gklox||2.7,5.1,571,199,146,2.3,23,1,57,0.5
+rap|Pizza con extra queso|268|12.1|31.7|10.3|2.2|220|pizza||110|rebanada|glx||3.5,4.9,549,169,216,2.4,24,1.3,77,0.5
+rap|Pizza de base de coliflor|106|3.5|15.9|3.5|2.4|220|pizza||85|rebanada|lx|gh|1.8,1.2,318,,35,0.8,,0,,
+rap|Bocadillos de pizza|345|9.2|53.4|10.5|1.3|220|nuggets||14|pieza|gklox|s|3.9,2.6,631,317,132,1.9,21,0,63,0.3
+rap|Bolsita rellena de pepperoni|260|7.9|30.7|11.8|0.8|220|torta||127|pieza|gklox|hs|3.1,5.5,543,173,142,2,,,,
+rap|Papas en gajos|197|1.9|18.4|13|1.6|220|papasfritas|150|||x||1.2,1.8,340,399,9,0.6,23,9.7,0,0
+rap|Camote frito de restaurante|305|1.9|31.6|23.9|5.1|220|papasfritas|120|||x|g|11.5,6.3,267,364,46,0.7,23,6.3,386,0
+rap|Pepinillos fritos|213|3.4|20.7|12.9|1.2|220|pepinillos|80|||gx|hl|0.8,2,620,84,45,1.6,11,0.8,6,0
+rap|Camarones fritos de comida rápida|308|7.8|28|18.9|0.7|220|camaron|150|||ghmx|l|0.1,3.8,897,82,29,0.9,16,0,32,0.5
+rap|Ensalada de col de comida rápida|153|1|14.9|9.9|1.9|220|col|100|||hx||12.2,1.6,203,129,30,0.2,8,14.6,28,0
+rap|Sándwich de hot cake con salchicha|278|10.5|17|18.7|0.6|220|hotcakes||150|pieza|ghklox||6.3,5.6,505,174,76,1.2,13,0,96,0.6
+rap|Biscuit con tocino y huevo|309|11.9|21.8|19.2|1.2|220|p-sandwich||140|pieza|ghklox||2,9,774,170,54,2.1,15,0,86,0.4
+rap|Cuernito con huevo y salchicha|325|12.7|16.6|23|0.9|220|cuernito||160|pieza|ghklox||4.4,9.9,459,168,135,1.5,16,0.1,167,0.7
+rap|Muffin inglés con salchicha|300|13.5|22.8|17.2|1.7|220|p-sandwich||115|pieza|gklox|s|2.5,7,615,183,237,2.4,22,0.9,55,0.6
+mun|Pollo moo goo gai pan|69|7.1|4.9|2.4|1.4|220|p-fajitasp|250|||gosx|m|2,0.4,106,209,11,0.4,12,6.4,10,0
+mun|Res Hunan|105|7.1|7.3|5.3|1.5|220|p-fajitas|250|||gosx||2.4,1,409,204,22,1.1,15,11.6,63,0.5
+mun|Res kung pao|216|17.9|4.6|14.4|1|220|p-fajitas|250|||cgosx||1.4,3.2,175,225,16,1.6,29,11.7,15,0.9
+mun|Camarones kung pao|173|13.9|5.3|10.7|1|220|p-fajitasp|250|||cgmsx||1.4,1.7,210,184,59,0.5,37,11.7,58,0.7
+mun|Cerdo kung pao|219|16.9|4.6|14.8|1|220|p-fajitas|250|||cgkosx||1.4,3.2,183,313,22,0.8,33,12,16,0.4
+mun|Camarones agridulces|172|5.9|16.2|9.2|0.6|220|p-guisorojo|250|||gmx|hs|8.4,1.3,347,136,33,0.7,16,12,20,0.3
+mun|Fideos lo mein con res|129|9.7|16.2|2.8|1|220|fideo|250|||gosx|h|2.1,0.7,358,160,20,1.4,14,1.4,8,0.4
+mun|Fideos lo mein con camarón|121|8.6|16.2|2.2|1|220|fideo|250|||gmsx|h|2.1,0.5,363,119,36,0.9,19,1.3,26,0.3
+mun|Fideos lo mein con cerdo|138|9.5|16.2|3.8|1|220|fideo|250|||gkosx|h|2.1,1.1,357,168,20,1.1,17,1.5,8,0.1
+mun|Pad thai vegetariano|165|5.8|16.3|9.2|1.8|220|fideo|250|||chsx|p|4.7,1.4,344,126,65,1.2,29,5.1,18,0.1
+mun|Rollo primavera frito de pollo|266|7.6|27|14.1|2|220|p-dorados||90|pieza|gosx|h|5.1,2.1,449,215,44,1.7,22,5.7,42,0
+mun|Rollo primavera frito de camarón|258|6.7|27.1|13.6|2|220|p-dorados||90|pieza|gmsx|h|5.1,2,440,202,49,1.7,22,5.7,48,0.1
+mun|Rollo de sushi de verduras|93|1.8|17.7|1.5|1.4|220|sushi||30|pieza|x|js|1.2,0.2,361,71,6,0.2,7,1.7,5,0
+mun|Sushi con cangrejo|95|3.9|18.6|0.3|0.8|220|sushi||35|pieza|mpx|ghs|3,0.1,474,37,6,0.2,18,0,0,0.2
+mun|Sushi con huevo|119|7.3|10.3|5.2|0.4|220|sushi||40|pieza|hx|gps|0.7,1.7,338,75,27,0.9,8,0.3,95,0.4
+mun|Sushi con anguila|126|7.6|13.4|4.2|0.6|220|sushi||35|pieza|px|gs|0.8,0.8,308,100,9,0.3,10,0.5,307,0.9
+mun|Ramen con res|137|6.8|15.4|5.2|1|220|p-sopafideo|450|||gosx|hm|0.4,1.3,353,92,16,1.1,14,3.1,14,0.4
+mun|Ramen con pescado|112|5.8|15.4|2.9|1|220|p-sopafideo|450|||gpsx|hm|0.4,0.4,359,94,15,0.8,14,3.1,15,0.3
+mun|Pho vegetariano|37|1.4|5.9|0.9|0.5|220|p-sopafideo|450|||x|gs|0.6,0.1,357,53,26,0.3,7,5.5,22,0
+mun|Congee con huevo|60|3.1|6.9|2.1|0.1|220|arroz|300|||hx|s|0.1,0.7,213,35,14,0.6,6,0,36,0.2
+mun|Pan bao vegetariano|268|6.7|54.3|2.9|3.4|220|z-harina||80|pieza|gx|js|22,0.9,268,174,107,2.6,23,0.3,0,0
+mun|Pan tostado de camarón|222|8.5|12|15.4|0.8|220|p-aguacatepan||30|pieza|ghmx|s|1.4,2.2,558,132,59,0.8,17,2.6,31,0.4
+mun|Camarones en salsa de langosta|151|16.8|2.2|7.9|0|220|p-crema|250|||hkmosx|g|0.8,1.7,1031,114,100,1.6,25,2.6,10,0.6
+mun|Tempura de pescado y verduras|177|4|4.5|16|1.1|220|nuggets|200|||ghpsx|m|1.6,2.4,22,180,35,0.5,15,17,68,0.2
+mun|Curry de pescado con arroz|107|4|15.2|3.4|1|220|p-curry|300|||px|lmn|1.6,0.8,309,179,19,0.8,16,5.4,33,0.2
+mun|Curry de lentejas con arroz|118|3.3|18.6|3.5|2.2|220|p-curry|300|||x|l|1.9,0.8,328,189,19,1.3,19,4.6,22,0
+mun|Upma|87|2|13.8|2.6|1.3|220|cuscus|200|||gx|cln|1.6,0.4,98,111,96,4.1,10,11,11,0
+mun|Papadam|371|25.6|59.9|3.3|18.6|220|tortilla||10|pieza|x||0,1.1,1745,1000,143,7.8,271,0,13,0
+mun|Pan puri|409|6.8|39.2|24.9|3.5|220|tortillaharina||27|pieza|gx|l|0.2,3.3,170,134,16,2.5,43,0,0,0
+mun|Sopa mulligatawny|48|1.7|7|1.7|1.8|220|p-curry|250|||ox|gl|2.3,0.4,259,187,14,0.6,14,7,34,0
+mun|Sopa de matzá|73|3.1|10.7|2|0.9|220|p-caldillo|250|||ghox||1.1,0.5,264,88,19,0.6,8,1.4,79,0.1
+mun|Pescado gefilte|82|10.4|8.7|0.4|0.4|220|p-tortitas||42|pieza|hpx|g|0.5,0.1,453,171,10,0.7,16,0.5,1,1.1
+mun|Sopa de almejas Manhattan|35|2.5|5.3|0.5|0.8|220|caldo|250|||mox|g|1.2,0.1,249,164,14,0.5,11,4.6,35,1.3
+mun|Gumbo sin arroz|83|8.5|4|3.7|0.9|220|p-guisorojo|250|||gkmox|p|1.8,0.8,433,186,28,0.6,15,4.9,11,0.2
+mun|Camarones a la criolla|124|14.3|4.5|5.2|1|220|p-guisorojo|250|||mx|g|1.3,1.1,153,198,70,0.6,28,8.1,103,1
+mun|Arroz cajún con carne|112|5.1|17.3|2.3|0.6|220|p-arrozfrito|250|||kox||0.9,0.4,316,85,15,1.8,9,5.4,208,1.1
+mun|Camarones al ajillo con mantequilla|192|15.4|2.3|13|0.2|220|camaron|180|||mx|l|0.1,4.3,168,156,72,0.5,27,3.8,117,1
+mun|Coctel de camarón americano|99|13.2|7.9|1.2|0.4|220|camaron|120|||mx|p|3,0.2,502,184,58,0.4,25,2.9,53,0.9
+mun|Ostiones Rockefeller|134|7.6|9.4|7.5|1.9|220|ostion|120|||lmx|g|1.2,3.2,430,245,106,3.4,47,1.2,280,3.5
+mun|Almejas casino|162|11.8|10.3|7.9|1|220|ostion|120|||gklmox||1.8,2.2,454,185,43,1.2,20,15.9,66,4
+mun|Ravioles de espinaca y queso|150|6.6|20.8|4.5|1|220|pasta|200|||ghlx||0.3,2,528,185,75,1.9,31,4.4,113,0.2
+mun|Ravioles de queso en crema|160|6.1|16.2|7.9|0.5|220|p-pastacrema|250|||ghlx||1.7,3.1,475,138,107,1.1,14,0.1,100,0.4
+mun|Ravioles de queso con carne|137|6.4|14.3|6.1|0.8|220|p-bolonesa|250|||ghlox||1.4,2.5,598,176,64,1.4,15,1.9,62,0.3
+mun|Tortellini de espinaca|188|8.9|21.4|7.4|0.9|220|pasta|200|||ghlx||0.2,2.5,201,134,82,2.1,22,2.1,110,0.4
+mun|Canelones de queso|207|10.4|20.4|9.3|0.6|220|p-pastacrema|200|||ghlx||0.5,5,443,156,203,1.5,19,0,104,0.6
+mun|Lasaña de carne con espinaca|207|13.3|13.8|10.8|1.1|220|p-bolonesa|250|||ghklox||2.2,5.4,412,209,262,1,26,1.3,98,0.6
+mun|Lasaña de pollo con espinaca|201|13.5|13.8|10.1|1.1|220|p-bolonesa|250|||ghlox||2.2,5.1,381,208,262,0.9,27,1.3,101,0.5
+mun|Pasta Alfredo con mariscos|145|5.9|2|12.5|0|220|p-pastacrema|150|||lmpx|g|0.7,7,541,98,73,0.5,10,0.5,125,1.9
+mun|Antipasto|158|11.6|3.8|10.7|1.1|220|p-ensalada|150|||klopx||1.5,4.6,854,248,178,0.8,21,1.5,288,0.5
+mun|Pan tostado con salsa de queso|165|7.5|6.3|12.3|0.1|220|p-molletes|180|||glx|hp|4.2,5.4,280,151,241,0.2,16,0.1,149,0.4
+mun|Stroganoff vegetariano|167|7.7|11.8|10|2.6|220|p-pastacrema|250|||glsx|h|1.8,3.4,460,207,82,1.2,28,2.3,32,0.8
+mun|Crepa china|207|4.1|45.4|0.4|0.7|220|tortillaharina||30|pieza|gx|j|0.1,0.1,5,62,17,2.3,15,0,0,0
+mun|Arepa dominicana|267|5.7|30.5|14|2.4|220|p-tortitas||60|pieza|x|hl|3.2,9.1,399,202,82,2.3,28,0.8,62,0.2
+mun|Pupusa de frijol|229|5.6|31.5|9|5.8|220|sope||120|pieza|x|l|1.3,2.2,305,305,51,1.5,54,0.1,10,0.3
+mun|Pupusa de carne|232|11.5|23|10.4|2.6|220|sope||120|pieza|kox||1.4,3.2,426,255,49,1,38,0.1,10,0.3
+mun|Bacalaítos fritos|281|14.4|36.1|8.6|1.2|220|p-tortitas||50|pieza|gpx||0.1,1.2,233,208,105,2.9,26,0,1,1.1
+mun|Ensalada de pulpo|170|9.7|5.6|12|1|220|pulpo|180|||mx||2.1,1.9,129,297,44,3.3,24,8.9,38,9.7
+mun|Guiso de res caribeño|115|10.9|2.5|6.6|0.5|220|p-guisorojo|250|||ox||0.6,2.5,305,188,14,1.1,12,2.8,53,1
+mun|Guiso de cerdo caribeño|118|10.3|2.5|7.1|0.5|220|p-guisorojo|250|||kox||0.6,2.6,300,186,16,0.8,13,2.8,52,0.4
+mun|Arroz guisado con habichuelas|138|3.7|23|3.2|1.5|220|p-arrozfrito|250|||kox||0.1,0.5,464,134,25,1.5,20,0,0,0
+mun|Fufu|166|1.5|33.6|3|3.1|220|pure|200|||x||1.1,0.8,143,449,31,0.4,28,11.1,15,0
+mun|Buñuelo de maíz|296|6.2|40.2|13.3|2.9|220|p-tortitas||22|pieza|ghx|l|3.8,2.6,813,256,100,2.5,40,0,0,0
+mun|Frijoles con arroz y carne|162|7.5|23.5|4.2|4.4|220|p-arrozfrito|250|||kox||0.2,0.7,263,240,25,1.6,33,0.3,1,0.1
+mun|Gyoza de cerdo|222|7.4|23.5|9.9|1.2|220|p-dorados||20|pieza|gkosx|j|3.7,3.1,432,173,25,1.8,,4.4,,
+mun|Dolmades de carne|228|8.2|11.3|17|3.1|220|p-ensalada||40|pieza|ox|l|2.5,3.7,420,225,98,1.9,36,9.7,337,0.5
+mun|Col rellena de carne y arroz|114|8.3|8.8|5.1|1.3|220|col|250|||ox|g|3.5,1.9,338,253,28,1.1,16,13.4,19,0.8
+mun|Labneh con aceite de oliva|286|17.9|0|21.4|0|220|yogur|40|||lx||0,14.3,1893,,500,1.3,,0,,
+ave|Pechuga de pollo en crudo|120|22.5|0|2.6|0|130|pechuga|150|||wx||0,0.6,45,334,5,0.4,28,0,9,0.2
+ave|Muslo de pollo en crudo sin piel|121|19.7|0|4.1|0|80|muslo|150|||wx||0,1,95,242,7,0.8,23,0,7,0.6
+ave|Pierna de pollo en crudo sin piel|116|19.4|0|3.7|0|70|pierna|150|||wx||0,0.9,110,239,9,0.7,21,0,5,0.4
+ave|Alitas de pollo en crudo|168|18.4|0|10.6|0|80|alitas|150|||wx||,,84,194,13.6,0.5,16.5,,,
+ave|Molida de pollo en crudo|143|17.4|0|8.1|0|110|molidapollo|150|||wx||0,2.3,60,522,6,0.8,21,0,0,0.6
+ave|Pechuga de pavo en crudo|114|23.7|0.1|1.5|0|150|pavo|150|||wx||0.1,0.3,113,242,11,0.7,28,0,6,0.6
+ave|Molida de pavo en crudo|150|18.7|0|8.3|0|140|molidapollo|150|||wx||0,2.2,69,213,21,1.2,21,0,22,1.2
+ave|Pato en crudo sin piel|135|18.3|0.9|6|0|260|muslo|150|||wx||0,2.3,74,271,11,2.4,19,5.8,24,0.4
+res|Bistec de res en crudo|140|22|0.2|5.7|0|190|bistec|150|||wx||,,43,349,3.7,2.2,22,,,
+res|Rib eye en crudo|260|18.7|0|20|0|380|bistec|200|||wx||,8,43,288,4.2,1.6,16.7,,,
+res|Filete de res en crudo|143|21.1|0.2|6.5|0|420|filetered|150|||wx||,,45,345,4.1,2.5,22,,,
+res|Arrachera en crudo|170|20.1|0|9.4|0|300|arrachera|150|||wx||,3.6,51,332,3.8,1.8,18.9,,,
+res|Molida de res 95/5 en crudo|137|21.4|0|5|0|210|molidares|150|||wx||0,2.2,66,346,9,2.4,22,0,4,2.2
+res|Molida de res 90/10 en crudo|176|20|0|10|0|190|molidares|150|||wx||0,3.9,66,321,12,2.2,20,0,4,2.2
+res|Molida de res 80/20 en crudo|254|17.2|0|20|0|150|molidares|150|||wx||0,7.6,66,270,18,1.9,17,0,4,2.1
+res|Lomo de cerdo en crudo|125|21.6|0|3.9|0|130|lomo|150|||kwx||,0.9,41,397,4.5,0.9,25,,,
+res|Chuleta de cerdo en crudo|138|22.8|0|5.5|0|110|chuleta|150|||kwx||,,39,366,4.1,0.4,23,,,
+res|Molida de cerdo en crudo|263|16.9|0|21.2|0|100|molidacerdo|150|||kwx||,7.9,56,287,14,0.9,19,0.7,2,0.7
+res|Tocino en crudo|393|13.7|0|37.1|0|180|tocino||28|rebanada|kwx|gs|0.3,12.6,751,201,6,0.4,13,0,11,0.5
+res|Cordero molido en crudo|282|16.6|0|23.4|0|260|molidares|150|||wx||0,10.2,59,222,16,1.6,21,0,0,2.3
+mar|Salmón en crudo|208|20.4|0|13.4|0|320|salmon|150|||pwx||0,3,59,363,9,0.3,27,3.9,58,3.2
+mar|Tilapia en crudo|96|20.1|0|1.7|0|110|blanco|150|||pwx||0,0.6,52,302,10,0.6,27,0,0,1.6
+mar|Bacalao en crudo|82|17.8|0|0.7|0|260|blanco|150|||pwx||0,0.1,54,413,16,0.4,32,1,12,0.9
+mar|Atún en crudo|109|24.4|0|0.5|0|320|atunfresco|150|||pwx||0,0.2,45,441,4,0.8,35,0,18,2.1
+mar|Huachinango en crudo|100|20.5|0|1.3|0|220|blanco|150|||pwx||0,0.3,64,417,32,0.2,32,1.6,32,3
+mar|Trucha en crudo|141|19.9|0|6.2|0|180|trucha|150|||pwx||0,1.4,51,377,25,0.3,25,2.9,84,4.3
+mar|Lenguado en crudo|70|12.4|0|1.9|0|200|blanco|150|||pwx||0,0.4,296,160,21,0.2,18,0,10,1.1
+mar|Camarón en crudo|85|20.1|0|0.5|0|220|camaron|150|||mwx||,0.1,119,264,64,0.5,35,,,
+mar|Pulpo en crudo|82|14.9|2.2|1|0|240|pulpo|150|||mwx||0,0.2,230,350,53,5.3,30,5,45,20
+mar|Calamar en crudo|92|15.6|3.1|1.4|0|160|calamar|150|||mwx||0,0.4,44,246,32,0.7,33,4.7,10,1.3
+cer|Arroz blanco en crudo|370|7|80.3|1|0.1|32|arroz|60|||wx||,,0.5,82,4.5,0.1,27,,,
+cer|Arroz integral en crudo|368|7.3|76.7|3.3|3|45|arrozintegral|60|||wx||,,0,250,8.1,1.2,115,,,
+cer|Arroz basmati en crudo|349|9.3|76.7|1.2|0|70|arroz|60|||wx||0,0,0,81,0,4.2,,0,,
+cer|Pasta en seco|371|13|74.7|1.5|3.2|45|pasta|60|||gwx||2.7,0.3,6,223,21,3.3,53,0,0,0
+cer|Pasta integral en seco|357|12.5|73.2|2.7|8.9|60|pastaintegral|60|||gwx||2.7,0.4,6,375,29,3.3,120,0,0,0
+cer|Fideos de arroz en seco|364|6|80.2|0.6|1.6|90|fideo|60|||wx||0.1,0.2,182,30,18,0.7,12,0,0,0
+cer|Fideos de huevo en seco|384|14.2|71.3|4.4|3.3|70|fideo|60|||ghwx||1.9,1.2,21,244,35,4,58,0,17,0.3
+cer|Quinoa en crudo|368|14.1|64.2|6.1|7|120|quinoa|50|||wx||,0.7,5,563,47,4.6,197,,1,0
+cer|Cuscús en seco|376|12.8|77.4|0.6|5|90|cuscus|50|||gwx||,0.1,10,166,24,1.1,44,0,0,0
+cer|Trigo bulgur en seco|342|12.3|75.9|1.3|12.5|60|bulgur|50|||gwx||0.4,0.2,17,410,35,2.5,164,0,0,0
+cer|Cebada perla en crudo|352|9.9|77.7|1.2|15.6|50|bulgur|50|||gwx||0.8,0.2,9,280,29,2.5,79,0,1,0
+cer|Papa en crudo|77|2.1|17.5|0.1|2.1|28|papa|200|||wx||0.8,0,6,425,12,0.8,23,19.7,0,0
+cer|Camote en crudo|86|1.6|20.1|0.1|3|30|camote|200|||wx||4.2,0,55,337,30,0.6,25,2.4,709,0
+cer|Yuca en crudo|160|1.4|38.1|0.3|1.8|35|yuca|200|||wx||1.7,0.1,14,271,16,0.3,21,21,1,0
+cer|Plátano macho en crudo|122|1.3|31.9|0.4|1.7|30|machoplatano|180|||wx||17.5,0,4,487,3,0.6,36,18.4,56,0
+leg|Frijol negro en crudo|341|21.6|62.4|1.4|15.5|40|frijolnegro|50|||wx||2.1,0.4,5,1483,123,5,171,0,0,0
+leg|Frijol pinto en crudo|347|21.4|62.6|1.2|15.5|38|pinto|50|||wx||2.1,0.2,12,1393,113,5.1,176,6.3,0,0
+leg|Alubia en crudo|333|23.4|60.3|0.9|15.2|50|alubia|50|||wx||2.1,0.2,16,1795,240,10.4,190,0,0,0
+leg|Lenteja en crudo|352|24.6|63.4|1.1|10.7|40|lenteja|50|||wx||2,0.2,6,677,35,6.5,47,4.5,2,0
+leg|Lenteja roja en crudo|358|23.9|63.1|2.2|10.8|90|lenteja|50|||wx||,0.4,7,668,48,7.4,59,1.7,3,0
+leg|Garbanzo en crudo|378|20.5|63|6|12.2|55|garbanzo|50|||wx||10.7,0.6,24,718,57,4.3,79,4,3,0
+leg|Haba seca|341|26.1|58.3|1.5|25|55|haba|50|||wx||5.7,0.3,13,1062,103,6.7,192,1.4,3,0
+leg|Soya texturizada en seco|366|51.1|32.9|3.3|17.5|70|soya|25|||swx|g|16.4,0.1,2,2480,338,7.3,313,0,2,0
+leg|Frijol adzuki en crudo|329|19.9|62.9|0.5|12.7|120|frijolbayo|50|||wx||,0.2,5,1254,66,5,127,0,1,0
+leg|Frijol mungo en crudo|347|23.9|62.6|1.2|16.3|80|chicharo|50|||wx||6.6,0.3,15,1246,132,6.7,189,4.8,6,0
+leg|Frijol rojo en crudo|337|22.5|61.3|1.1|15.2|50|frijolbayo|50|||wx||2.1,0.2,12,1359,83,6.7,138,4.5,0,0
+mar|Cazón en crudo|130|21|0|4.5|0|150|blanco|150|||pwx||0,0.9,79,160,34,0.8,49,0,70,1.5
+mar|Abulón en crudo|105|17.1|6|0.8|0|1300|calamar|100|||mwx||0,0.1,301,250,31,3.2,48,2,2,0.7
+mrc|Oreo|483|3.5|72.4|20.7|0|230|chocolate||11.3|galleta|gsx|l|45,6.9,310,121,35,3.3,,0,,
+mrc|Oreo Golden|517|3.5|72.4|24.1|0|230|marias||11.3|galleta|gsx|l|41,6.9,276,34,0,1.7,,,,
+mrc|Oreo Double Stuf|483|3.5|72.4|24.1|3.4|230|chocolate||14.5|galleta|gsx|l|45,6.9,310,121,36,3.2,,0,,
+mrc|Chips Ahoy|485|3|66.7|24.2|0|230|galletaavena||11|galleta|gsx|ln|33,7.6,333,130,15,3.3,,,,
+mrc|Nutella|541|5.4|62.2|32.4|2.7|230|cremaavellana||18.5|cucharada|lnsx|c|57,10.8,41,,108,1.9,,0,,
+mrc|Nido leche en polvo|533|26.7|43.3|26.7|0|230|lechepolvo||30|porción|lx|s|43,20,367,800,900,10,,43,500,2.3
+mrc|Nutter Butter|480|8|64|20|0|230|galletaavena||12.5|galleta|cgsx|l|32,8,360,140,0,2.9,,0,,
+mrc|Ritz|433|6.7|70|15|0|230|galletasalada||3.3|galleta|gsx|l|6.7,0,700,967,200,1.7,,,,
+mrc|Triscuit|429|10.7|71.4|12.5|10.7|230|galletasalada||4.7|galleta|gx|s|0,0,571,429,36,5,,,,
+mrc|Goldfish de queso cheddar|467|10|66.7|16.7|3.3|230|galletasalada|30|||glx|s|0,3.3,833,167,133,4.3,,,,
+mrc|Cheez-It|511|11.5|57|26.4|1.9|230|galletasalada|30|||glsx||0.5,5.9,766,111,135,3.9,19,0,,0
+mrc|belVita|460|8|72|16|6|230|galletaavena||12.5|galleta|gsx|ln|22,1,440,190,33,3.6,,0.2,,
+mrc|Galletas Biscoff|480|4|72|20|0|230|galletaavena||7.8|galleta|gsx||40,8,380,0,0,0,,,,
+mrc|Crema Biscoff|533|3.3|66.7|26.7|0|230|cremacacahuate||15|cucharada|gsx||33,15,333,67,20,0,,,,
+mrc|Pocky de chocolate y coco|569|8.1|56.9|32.5|0|230|chocolate|25|||glx|cns|20,20,163,,0,0,,0,,
+mrc|Emperador|471|5.9|70.6|17.7|2.9|230|marias||11.3|galleta|gsx|l|35,10.3,441,,0,4.2,,0,,0
+mrc|Maravillas Gamesa|464|7.1|75|14.3|3.6|230|marias||7|galleta|gx|ls|25,7.1,571,,0,2.6,,0,,
+mrc|Gansito|400|4|60|18|2|230|chocolate||50|pieza|ghlsx|cn|48,12,180,,40,2.2,,,,
+mrc|Pingüinos galleta rellena|500|5|65|25|5|230|chocolate||10|galleta|gsx|hln|40,15,100,290,120,5,,,,
+mrc|Takis Fuego|500|7.1|57.1|28.6|7.1|230|totopos|28|||x|gls|0,8.9,1393,,143,1.3,,0,,
+mrc|Doritos Nacho|535|6.3|62.9|25.2|3.1|230|totopos|28|||lx|gs|3.1,3.1,692,,63,1.1,,0,,
+mrc|Doritos Cool Ranch|536|7.1|64.3|28.6|7.1|230|totopos|28|||lx|gs|3.6,3.6,643,,71,0,57,0,,
+mrc|Cheetos Crunchy con jalapeño|571|7.1|46.4|35.7|3.6|230|totopos|28|||lx|gs|3.6,5.4,1036,,71,1.3,,0,,
+mrc|Fritos|571|7.1|57.1|35.7|3.6|230|totopos|28|||x|s|0,5.4,571,,71,0,57,0,,
+mrc|Papas Lay's clásicas|571|7.1|53.6|35.7|3.6|230|papasbolsa|28|||x|s|3.6,5.4,607,1250,0,1.3,57,21,,
+mrc|Ruffles con chile|571|7.1|53.6|35.7|3.6|230|papasbolsa|28|||x|gls|3.6,5.4,679,1143,0,1.3,,21,,
+mrc|Pringles original|531|4.3|56.5|32.3|2.5|230|papasbolsa|28|||gx|ls|1.3,8.9,541,422,10,0.6,25,28,,0
+mrc|Pringles crema y cebolla|524|4.4|57.2|31|2.5|230|papasbolsa|28|||glx|s|2.8,8.7,579,409,30,0.6,24,13,,0
+mrc|Pringles queso cheddar|529|4.4|55.7|32.2|2.4|230|papasbolsa|28|||glx|s|3.1,9.4,654,399,43,0.6,24,13,,0
+mrc|Tostitos|500|7.1|67.9|25|3.6|230|totopos|28|||x|s|0,3.6,429,,71,0,57,0,,
+mrc|SunChips Garden Salsa|500|7.1|67.9|21.4|7.1|230|totopos|28|||gx|ls|7.1,1.8,500,321,36,2.1,,,,
+mrc|Bugles|563|4.7|56.3|37.6|0|230|totopos|28|||x|gls|4.7,2.4,704,,0,0,,0,,
+mrc|Funyuns|500|7.1|67.9|25|3.6|230|totopos|28|||lx|gs|3.6,3.6,1000,,0,2.6,,0,,
+mrc|Chex Mix|419|6.5|67.7|16.1|3.2|230|galletasalada|30|||gsx|ln|9.7,3.2,871,,,1.2,,,,
+mrc|SkinnyPop|536|7.1|53.6|35.7|10.7|230|palomitas|28|||x||0,3.6,268,,0,2.6,,0,,
+mrc|Planters cacahuate con sal|607|25|17.9|50|7.1|230|cacahuate|28|||cx|n|3.6,7.1,339,714,71,5.1,143,0,,
+mrc|Snickers|486|5.7|65.7|22.9|2.9|230|chocolate||50|barra|chlsx|g|51,12.9,214,,57,1,,,,
+mrc|Twix|500|4.6|68.2|22.7|0|230|chocolate||25|barra|glsx|cn|50,13.6,205,,91,0,,0,,
+mrc|Milky Way|471|2.9|70.6|17.7|0|230|chocolate||52|barra|hlsx|cgn|62,13.2,132,,59,1.1,,,,
+mrc|Kit Kat|518|6.5|64.6|26|1|230|chocolate||42|barra|glsx|cn|49,18,54,231,125,1,37,0,24,0.6
+mrc|Reese's|529|8.8|58.8|29.4|2.9|230|chocolate||21|pieza|clsx|n|56,11.8,309,,59,1.1,,0,,
+mrc|Hershey's con leche|512|7|60.5|30.2|2.3|230|chocolate||43|barra|lsx|cn|58,18.6,81,372,209,3.7,58,2.3,,0.7
+mrc|Hershey's Kisses|500|6.3|59.4|28.1|3.1|230|chocolate||4.6|pieza|lsx|cn|56,18.8,78,328,188,3.4,,,,
+mrc|Hershey's Cookies'n'Creme|526|7.9|60.5|26.3|0|230|chocolate||43|barra|glsx|cn|45,15.8,211,,211,0,,0,,
+mrc|Butterfinger|463|5.6|72.2|18.5|1.9|230|chocolate||54|barra|clsx|g|44,9.3,185,,0,0.7,,0,,
+mrc|Ferrero Rocher|605|7.9|47.4|42.1|2.6|230|chocolate||12.5|pieza|glnsx|c|39,13.2,66,,105,1.9,,0,,
+mrc|Kinder Bueno|567|9.3|51.2|37.2|4.7|230|chocolate||21.5|barra|glnsx|c|42,18.6,107,,,,,,,
+mrc|Kinder Chocolate|568|8.8|53.6|35.2|0.8|230|chocolate||12.5|barra|lsx|gn|53,22,120,,,,,,,
+mrc|Toblerone|528|5.6|61.2|28.4|0|230|chocolate|25|||hlnx|cs|60,16.8,48,,,,,,,
+mrc|Lindt Lindor|611|5.6|44.4|47.2|2.8|230|chocolate||12|pieza|lx|gns|39,33,97,,167,1,,0,,
+mrc|Milka con Oreo|559|5.4|55.6|34.5|1.5|230|chocolate|33|||glsx|n|48,19.2,601,,,,,,,
+mrc|Dove con leche|550|5|60|32.5|2.5|230|chocolate|40|||lsx|cn|58,20,75,,150,0.9,,3,,
+mrc|3 Musketeers|436|2.6|77.8|12.8|1.5|230|chocolate||54|barra|hlsx|cgn|67,8.6,194,133,54,0.7,29,0.2,20,0.2
+mrc|Reese's Pieces|497|12.5|59.9|24.8|3|230|cacahuate|40|||clsx|g|53,16.4,194,359,69,0.5,88,0,0,0.1
+mrc|Rolo|474|5.1|68|20.9|0.9|230|chocolate||6|pieza|lsx|n|64,14.5,188,188,145,0.4,0,0.9,33,0.3
+mrc|After Eight|432|1.7|79.5|11.9|2.4|230|chocolate||8|pieza|lx|ns|67,8.3,1,,13,0.6,,0,0,
+mrc|Skittles|400|0|90|5|0|230|ate|40|||x||72,3.8,25,,0,0,,0,,
+mrc|Starburst|400|0|80|7.5|0|230|ate||5|pieza|ox||52,7.5,0,,0,0,,52,,
+mrc|Haribo ositos|325|7.5|77.5|0|0|230|gelatina|40|||ox|g|50,,25,,,,,,,
+mrc|Sour Patch Kids|350|0|85|0|0|230|ate|40|||x||72,0,38,,0,0,,0,,
+mrc|Jolly Rancher|389|0|94.4|0|0|230|ate||6|pieza|x|s|61,,56,,,,,,,
+mrc|Werther's Original|421|2.6|86.8|6.6|0|230|cajeta||6|pieza|lx|s|42,4,211,,105,0.9,,0,,
+mrc|Mentos|333|0|100|0|0|230|mazapan||2.7|pieza|x||67,,0,,,,,,,
+mrc|Twizzlers|333|2.2|77.8|1.1|0|230|ate||11|pieza|gsx||40,0,467,,0,0.8,,0,,
+mrc|Pulparindo|429|0|92.9|0|0|230|tamarindo||14|pieza|x||86,0,929,,0,0,,8.6,,
+mrc|Duvalin|533|0|66.7|30|0|230|cremaavellana||15|pieza|lsx|cn|60,13.3,67,,0,2.4,,0,,
+mrc|Zucaritas|364|4.3|88.4|0.3|2.9|230|hojuelas|40|||dx|g|33,0,508,104,4,19.5,,,,1.3
+mrc|Froot Loops|398|5.3|84.3|3.7|2.3|230|hojuelas|30|||dgx||39,1,360,,,10,,,,
+mrc|Special K|388|19.3|68|2.5|6|230|hojuelas|40|||dglx|s|14,0.8,330,,500,7.5,,,,
+mrc|Raisin Bran|318|7.7|78.3|1.9|12|230|salvado|59|||dgx||30,0.4,357,653,39,7.6,142,1,,2.5
+mrc|Rice Krispies|387|6.6|89.4|0.6|0.7|230|amaranto|40|||dx|g|10.8,0.2,502,90,10,28,,,,1.8
+mrc|Choco Krispis|391|4.6|88.3|2.6|1.2|230|cacao|40|||dx|gls|38,2.1,387,171,10,14.5,35,48,,4.8
+mrc|Krave|407|6.9|76.4|11.5|8.5|230|cacao|31|||dgsx|l|36,2.5,311,243,56,13.3,35,1,,0.1
+mrc|Corn Flakes|362|6.1|84.7|0.4|3.3|230|hojuelas|42|||dx|g|10,0.1,719,147,6,29,,,,1.7
+mrc|Cheerios|359|12.8|74.4|6.4|10.3|230|avena|39|||dx|g|5.1,1.3,487,641,333,32,154,15.4,231,3.1
+mrc|Cheerios de miel|393|7.1|78.6|5.4|7.1|230|avena|37|||denx|g|32,0,571,411,357,16.1,86,21,,5.4
+mrc|Cinnamon Toast Crunch|419|3.2|80.7|9.7|6.5|230|hojuelas|41|||dgsx||29,1.6,581,177,323,14.5,52,19.4,,4.8
+mrc|Lucky Charms|390|8|83|4|6|230|hojuelas|36|||dox|g|33,0,640,220,360,10,83,12.5,188,3.1
+mrc|Trix|410|5.1|84.6|5.1|2.6|230|hojuelas|39|||dx|g|31,0,462,0,333,9.2,41,15.4,231,3.1
+mrc|Cocoa Puffs|385|5.5|86.1|5.2|5.7|230|cacao|36|||dx|g|33,0.8,361,278,361,10,,12,180,3
+mrc|Reese's Puffs|414|6.9|75.9|10.3|3.4|230|cacao|39|||cdx|gs|31,1.7,552,241,345,15.5,55,21,,5.2
+mrc|Fiber One|217|6.9|82.5|2|45.2|230|salvado|40|||dgx|s|1.3,0.3,362,412,325,9,,15,,3
+mrc|Cap'n Crunch|407|3.7|85.2|5.6|3.7|230|hojuelas|38|||dx|gs|44,3.7,815,185,0,16.7,,0,,
+mrc|Life de Quaker|375|9.4|78.1|4.7|6.2|230|hojuelas|42|||dgx|s|18.8,0,500,281,312,28,,0,,
+mrc|Honey Bunches of Oats|400|6.7|83.3|5|6.7|230|granola|41|||degnx|ls|20,0,450,183,0,36,53,0,,5
+mrc|Avena Quaker|375|12.5|67.5|7.5|10|230|avena|40|||dx|g|2.5,1.2,0,375,50,3.8,100,,,
+mrc|Quaker Chewy de caramelo y manzana|390|5|76.4|8.5|4.3|230|barragranola||24|barra|dgx|clns|33,2.5,308,,353,1.8,,2.2,,
+mrc|Granola Nature Valley avena y miel|467|8.2|69.6|17.4|5.7|230|granola|42|||dsx|cgn|26,1.8,356,209,35,2.4,,,,
+mrc|Granola Nature Valley con proteína|419|20|63.1|11.2|6|230|granola|60|||delsx|cgn|24,1.4,255,230,88,4.8,,,,
+mrc|Clif Bar de brownie|368|13.2|66.2|7.4|7.4|230|barragranola||68|barra|dsx|cgln|32,2.2,250,397,294,4,147,8.8,,0.9
+mrc|Kind de fruta y nuez|500|15|42.5|32.5|7.5|230|barragranola||40|barra|censx|j|22,3.8,25,475,100,2.7,150,3,,
+mrc|Lärabar de zanahoria|422|6.7|71.1|17.8|8.9|230|barragranola||45|barra|nx|cs|53,4.4,33,756,89,1.6,89,2.7,,
+mrc|RXBAR|404|23.1|46.2|17.3|9.6|230|barragranola||52|barra|hnx|c|25,3.9,462,942,96,3.9,,,,
+mrc|ONE Bar|367|36.7|38.3|11.7|16.7|230|barragranola||60|barra|clsx|hn|1.7,8.3,250,142,167,0.6,,0,,
+mrc|Pure Protein|380|40|34|10|2|230|barragranola||50|barra|closx|gn|6,8,240,200,200,1.4,,0,,
+mrc|thinkThin de brownie|383|33.3|38.3|13.3|1.7|230|barragranola||60|barra|lsx|cgn|0,5,350,,167,3,,0,,
+mrc|Nutri-Grain|362|4.1|68.5|9.4|4|230|barragranola||37|barra|dglx|s|34,1.6,324,240,351,4.9,,,,0.6
+mrc|Pop-Tarts de fresa|398|4.2|71.6|10.6|1.4|230|galletaavena||48|pieza|gosx|l|26,3.4,358,59,12,3.5,7,0,,0
+mrc|Pop-Tarts de chocolate|382|4.8|71.1|9.1|2|230|chocolate||48|pieza|glosx||36,3.1,438,182,192,3.5,25,0,,0
+mrc|Eggo waffles|257|5.7|38.6|8.6|1.4|230|hotcakes||35|pieza|dghlsx||2.9,2.1,429,71,371,5.1,,,,0.9
+mrc|Premier Protein|39|7.3|1.2|0.7|0.5|28|lechechocolate|325|||dlsx||0.5,0.2,99,92,145,1.1,29,3.6,,0.4
+mrc|Muscle Milk listo para tomar|48|6.1|3.6|1.2|0.3|28|lechechocolate|330|||dlsx||3,0.3,39,133,136,0.3,10,0,,
+mrc|Muscle Milk en polvo|396|60.4|22.6|6.6|0|230|proteina||35|medida|dlsx||3.8,2.8,217,642,755,6.8,151,23,,2.3
+mrc|Gold Standard listo para tomar|43|7.4|1.2|0.9|0.3|28|lechechocolate|325|||dlx|s|0.3,0.1,65,123,120,0.9,26,5.5,,0.1
+mrc|Isopure|344|82|0|1.6|0|230|proteina||31|medida|dlx|s|0,0.8,557,1230,984,1.8,328,49,,4.9
+mrc|Core Power de vainilla|71|7.7|7.7|1|0|28|leche|340|||dlx||7.7,0.6,35,100,206,,,,,
+mrc|Chobani griego natural|53|9.7|4|0|0|230|yogur|150|||dlx||2.6,0,37,141,110,0,,0,,
+mrc|Fage 2%|75|10.1|4|2|0|230|yogur|170|||dlx||4,1.3,33,,110,0,,0,,
+mrc|Oikos natural 0%|60|10.7|4|0|0|230|yogur|150|||dlx||4,0,33,125,130,0,,,,
+mrc|Oikos vainilla|71|9.4|8.2|0|0|230|yogur|170|||dlx||7.7,0,32,100,106,0,,,,
+mrc|Yoplait de fruta|88|3.5|15.3|1.2|0|230|yogur|170|||dlox||11.2,0.6,62,,118,0,,0,,
+mrc|Activia para beber|82|2.9|13.5|1.5|0|28|yogurbebible|207|||dlx||12.6,1,36,101,97,0,,0,,
+mrc|Danimals|58|2.4|11.1|0.7|0|28|yogurbebible|93|||dlx||10.6,0.5,41,111,121,0,,0,,
+mrc|Yakult|62|1.3|15|0|0|28|yogurbebible||80|frasco|dlx||12.5,0,19,62,50,0,,,,
+mrc|Lala leche entera|62|3.3|4.6|3.3|0|28|leche|240|||dlx||4.6,2.1,48,,125,0,,1,,
+mrc|Lala yogur bebible|81|5.1|13.1|0.8|1.5|28|yogurbebible|198|||dlx||9.1,0.2,48,157,152,0,,1.8,,0.3
+mrc|Lala yogur de durazno|88|3.5|17.7|0.9|0|230|yogur|170|||dlox||12.9,0.6,56,182,118,0,,1.4,,
+mrc|Philadelphia original|357|7.1|3.6|32.1|0|230|quesocrema||15|cucharada|dlx||3.6,21,375,,71,0,,0,,
+mrc|Philadelphia untable|258|6.5|6.5|22.6|0|230|quesocrema||15|cucharada|dlx||3.2,14.5,403,,129,0,,0,,
+mrc|Babybel|333|23.8|0|28.6|0|230|manchego||21|pieza|dlx||0,19.1,762,,714,0,,0,,
+mrc|Kraft Singles|316|15.8|10.5|21.1|0|230|amarillo||19|rebanada|dlx|s|5.3,13.2,1053,,1053,0,,0,,
+mrc|Velveeta|250|14.3|10.7|14.3|0|230|amarillo|28|||lx||7.1,5.4,1393,0,786,0,,,,
+mrc|Almond Breeze sin azúcar|12|0.4|0.4|1|0.4|28|lechealmendra|240|||dnx||0,0,71,67,188,0.3,7,0,,
+mrc|Silk almendra original|25|0.4|3.3|1|0|28|lechealmendra|240|||dnx|s|2.9,0,62,0,196,0.2,6,,62,
+mrc|Silk soya natural|41|2.9|3.3|1.7|0.4|28|soya|240|||dsx||2.5,0.2,49,123,123,0.4,16,0,,1.2
+mrc|Silk avena|50|0.4|7.5|2.1|0|28|bebidaavena|240|||dx|gs|2.9,0.2,46,92,192,0.3,,,75,0.9
+mrc|La Lechera dulce de leche|316|5.3|55.3|7.9|0|230|cajeta||19|cucharada|lx||55,5.3,158,0,289,0,,,,
+mrc|Carnation evaporada|133|6.7|10|6.7|0|230|evaporada||15|cucharada|lx||10,5,100,333,200,0,,,,
+mrc|Chocolate Abuelita en polvo|400|5|85|5|5|230|cacao||20|porción|x|lns|75,2.5,0,350,600,6.5,,,,
+mrc|Swiss Miss|429|5.7|82.9|8.6|5.7|230|cacao||35|sobre|lx|s|60,7.1,400,1029,57,3.1,,0,,
+mrc|International Delight para café|233|0|40|10|0|230|crema||15|cucharada|x|ls|40,6.7,0,,0,0,,0,,
+mrc|Ben & Jerry's vainilla|234|3.7|19.6|15|0|230|helado|107|||hlx|cgns|18.7,9.3,47,,140,0,,0,,
+mrc|Ben & Jerry's Half Baked|257|3.8|31.4|13.3|1|230|helado|105|||ghlsx|cn|26,7.6,62,,95,1.4,,0,,
+mrc|Breyers vainilla|197|3|21.2|10.6|0|230|helado|66|||lx|cgns|21,6.1,53,,121,0,,0,,
+mrc|Breyers chocolate|212|3|25.8|10.6|1.5|230|helado|66|||lx|cgns|24,6.8,83,,91,0.6,,0,,
+mrc|Talenti tiramisú|240|5|28|13|0|230|helado|100|||ghlx|ns|27,7,60,,150,0.4,,0,,
+mrc|Talenti sorbete de mango|130|1|33|0|1|230|mango|100|||x|ln|32,0,0,,0,0,,12,,
+mrc|Coca-Cola|39|0|11|0|0|28|cola|355|||x||11,,13,,,,,,,
+mrc|Coca-Cola sin azúcar|0|0|0|0|0|28|colalight|355|||x||0,0,11,17,,0,,0,,
+mrc|Pepsi|42|0|11.6|0|0|28|cola|355|||x||11.6,,8,,,,,,,
+mrc|Fanta de naranja|45|0|12.6|0|0|28|jugo|355|||x||12.6,,16,,,,,,,
+mrc|7Up|39|0|9.9|0|0|28|agave|355|||x||9.9,,11,,,,,,,
+mrc|Dr Pepper|42|0|11.3|0|0|28|cola|355|||x||11.3,,15,,,,,,,
+mrc|Mountain Dew|48|0|13|0|0|28|agave|355|||x||13,,18,,,,,,,
+mrc|Canada Dry Ginger Ale|39|0|10.1|0|0|28|agave|355|||x||9.9,,14,,,,,,,
+mrc|A&W Root Beer|48|0|12.9|0|0|28|cola|355|||x||12.5,,22,,,,,,,
+mrc|Squirt|41|0|10.9|0|0|28|agave|355|||x||10.9,,14,,,,,,,
+mrc|Jarritos de mandarina|50|0|12.1|0|0|28|jugo|370|||x||12.1,,19,,,,,,,
+mrc|Topo Chico|0|0|0|0|0|28|aguacoco|355|||x||,,6,,8,0,,0,,
+mrc|Red Bull|45|0.3|11.3|0|0|28|deportiva|250|||x||10.7,,28,,,,,0.3,,2
+mrc|Monster|42|0|10|0|0|28|deportiva|473|||x||9.6,,17,,,,,,,2.5
+mrc|Rockstar|50|0|12.1|0|0|28|deportiva|473|||x||12.1,,71,,,,,,,2.5
+mrc|Gatorade|22|0|5.8|0|0|28|deportiva|500|||x||5.8,0,83,39,0,0,0,0,,
+mrc|Gatorade bajo en calorías|8|0|2|0|0|28|deportiva|500|||x||2,,45,12,,,,,,
+mrc|Powerade|22|0|5.8|0|0|28|deportiva|500|||x||5.8,,42,10,,,,,,0.6
+mrc|BodyArmor|30|0|7.6|0|0|28|deportiva|473|||x||7.6,,6,127,,,14,12.7,,2.5
+mrc|Pedialyte|11|0|2.8|0|0|28|deportiva|360|||x||2.5,,103,78,,,,,,
+mrc|AriZona té verde|29|0|7.5|0|0|28|te|680|||ex||7.1,0,4,,0,0,,25,,
+mrc|AriZona té con limón|38|0|10.4|0|0|28|te|680|||x||10,0,4,,0,0,,25,,
+mrc|Pure Leaf de durazno|18|0|4.7|0|0|28|te|547|||x||4.7,,0,,,,,,,
+mrc|Frappuccino embotellado|71|2.2|12.9|1.1|0|28|cafeleche|405|||lx||11.2,0.7,39,,85,0.1,,0,,
+mrc|Nescafé con crema y azúcar|471|0|70.6|17.7|0|230|cafe||17|sobre|lx|s|47,17.6,324,,,,,,,
+mrc|Tropicana de naranja|46|0.8|10.8|0|0|28|jugo|240|||dx||9.2,0,0,188,42,,10,30,,
+mrc|Minute Maid limonada|45|0|12.4|0|0|28|limon|240|||x||11.9,,8,,56,,,34,,
+mrc|V8|18|0.9|3.8|0|0.6|28|jamaica|240|||x||2.9,0,271,197,12,0.2,,30,,
+mrc|Ocean Spray arándano y manzana|54|0|13.3|0|0|28|jamaica|240|||x||13.3,,33,6,,,,25,,
+mrc|Jumex de durazno|50|0|12.5|0|0.4|28|jugo|335|||x||12.1,0,17,,0,0,,0,,
+mrc|Jumex de guayaba|48|0.3|11.3|0|1.2|28|jugo|335|||x||10.2,0,16,,0,0.5,,17.9,,
+mrc|Boing de guayaba|50|0|12.1|0|0|28|jugo|354|||x||12.1,0,12,,8,0,,1.5,,
+mrc|Welch's de uva|58|0.4|15.8|0|0|28|jamaica|240|||x||15,,6,58,8,,10,25,,
+mrc|Naked Green Machine|57|0.7|13|0|0|28|p-licuadob|300|||x||11.7,0,7,167,7,0.2,11,10,50,
+mrc|Vita Coco|24|0|6.1|0|0|28|aguacoco|330|||x||6.1,0,18,191,6,,2,18.2,,
+mrc|Kool-Aid preparado|42|0|10.8|0|0|28|jamaica|360|||x||10.6,,8,,,,,16.7,,
+mrc|Pan Bimbo blanco|255|8.5|48.9|2.1|2.1|230|panblanco||23.5|rebanada|dgx|jlns|4.3,0,468,,213,3.1,,0,,
+mrc|Pan Bimbo de trigo|250|9.6|46.2|2.9|3.8|230|panintegral||26|rebanada|dgx|jlns|3.9,0,481,,192,2.8,,0,,
+mrc|Wonder blanco|265|8.2|53.1|3.1|2|230|panblanco||24.5|rebanada|dgx|ls|6.1,0,531,,41,2.9,,0,,
+mrc|Sara Lee integral|240|12|46|3|6|230|panintegral||25|rebanada|dgx|ls|6,0,460,,120,2.9,,0,,
+mrc|Dave's Killer Bread|311|11.1|55.6|6.7|8.9|230|panintegral||45|rebanada|dgjx|s|11.1,0,378,256,44,3.2,89,0,,
+mrc|Pan Ezekiel|225|15|40|2.5|7.5|230|panintegral||34|rebanada|dgsx||2.5,0,138,,50,2.7,,0,,
+mrc|King's Hawaiian con mantequilla|357|10.7|57.1|8.9|3.6|230|panhamburguesa||28|pieza|dghlx|s|14.3,5.4,446,,71,2.6,,0,,
+mrc|Thomas' muffin inglés|211|7|43.9|1.8|1.8|230|panhamburguesa||57|pieza|dgx|ls|1.8,0,351,,140,2.5,,0,,
+mrc|Tortilla Mission de harina|286|8.2|49|7.1|2|230|tortillaharina||49|pieza|dgx|s|2,3.1,857,,163,2.9,,0,,
+mrc|Tortilla Guerrero de maíz|213|4.3|44.7|2.1|4.3|230|tortilla||23.5|pieza|dx||4.3,0,43,170,43,0.6,,,,
+mrc|Heinz cátsup|118|0|29.4|0|0|230|catsup||17|cucharada|x||24,0,941,0,0,0,,5.9,,
+mrc|Hellmann's|714|0|0|78.6|0|230|mayonesa||14|cucharada|hx|s|,10.7,679,,,,,,,
+mrc|McCormick mayonesa con limón|714|0|0|78.6|0|230|mayonesa||14|cucharada|hx|s|,14.3,607,,,,,,,
+mrc|Miracle Whip|267|0|13.3|23.3|0|230|mayonesa||15|cucharada|hx|s|6.7,3.3,633,0,0,0,,,,
+mrc|Kikkoman soya|67|13.3|0|0|0|230|salsasoya||15|cucharada|gsx||,,6133,,,2.4,,,,
+mrc|Kikkoman teriyaki|100|6.7|20|0|0|230|salsasoya||15|cucharada|gsx||20,,4133,,,,,,,
+mrc|A1|88|0|17.7|0|0|230|bbq||17|cucharada|x||11.8,,1647,,,,,,,
+mrc|Sweet Baby Ray's|194|0|47.2|0|0|230|bbq||18|cucharada|x||42,,778,,,1,,10,,
+mrc|Prego tradicional|58|1.7|10.8|1.3|1.7|230|salsaroja|120|||x|s|7.5,0,400,308,25,0.7,,,,
+mrc|Pasta Barilla en seco|357|12.5|75|1.8|3.6|230|pasta|56|||gwx|hs|3.6,0,0,,0,3.2,,0,,
+mrc|Cup Noodles de res|469|10.9|59.4|20.3|3.1|230|p-sopafideo||64|vaso|gosx|hlmp|3.1,10.9,1734,,0,7,,0,,
+mrc|Campbell's sopa de tomate preparada|53|1.2|9|1.2|1.2|230|salsaroja|245|||gx|ls|4.5,0.8,196,,8,0.3,,2.4,,
+mrc|Kraft Mac & Cheese preparado|141|6.2|15.8|6.2|1.2|230|p-pastacrema|241|||glx||2.5,2.5,257,174,50,0.9,,,,
+mrc|Bush's Baked Beans|112|4.8|23.2|0.8|4|230|flordemayo|130|||kox|s|9.6,0,440,,32,2,,0,,
+mrc|Skippy|594|21.9|18.8|50|6.2|230|cremacacahuate||16|cucharada|cx|ns|9.4,9.4,469,,0,1.1,,0,,
+mrc|Jif|581|20.9|25.6|51.2|7|230|cremacacahuate||16|cucharada|cx|ns|9.3,8.1,419,,47,2.5,,,,
+mrc|Mermelada Smucker's|250|0|65|0|0|230|mermelada||20|cucharada|x||60,,25,,,,,,,
+mrc|Spam clásico|321|12.5|1.8|28.6|0|230|jamon||56|porción|kox||0,10.7,1411,,0,0.6,,0,,
+mrc|Oscar Mayer mortadela|286|10.7|3.6|25|0|230|jamon||28|rebanada|kox|s|3.6,8.9,893,,71,1.3,,21,,
+mrc|Ball Park salchicha de res|261|12.3|1.8|22.8|0|230|salchicha||57|pieza|ox|s|0,10.5,842,,0,1,,4,,
+mrc|Johnsonville bratwurst|352|15.4|5.5|30.8|1.1|230|salchicha||66|pieza|kox|ls|1.1,11,1099,,22,0.8,,0,,
+mrc|Tyson nuggets de pollo|253|15.2|17.7|13.9|0|230|nuggets||16|pieza|gox|hls|0,3.2,456,,0,0.9,,0,,
+mrc|Tyson tiras de pollo|226|16.7|14.3|11.9|0|230|nuggets|84|||gox|hls|0,2.4,500,,0,0.4,,0,,
+mrc|Gorton's palitos de pescado|244|9.3|22.1|12.8|2.3|230|pescadoempanizado||17|pieza|gpx|hls|3.5,2.9,360,209,23,0.8,,,,
+mrc|StarKist atún en agua|107|23.2|0|0.9|0|230|atun|85|||psx||,0,429,214,,0.6,,,,3.2
+mrc|Beyond Burger|204|17.7|6.2|12.4|1.8|230|hamburguesa||113|pieza|x|s|0,4.4,345,292,88,3.5,,,,2.1
+mrc|Gardein tiras tipo pollo|197|22.4|7.9|9.2|1.3|230|nuggets||38|pieza|gsx||1.3,0,342,,53,4.7,,0,,
+mrc|Hot Pockets de hamburguesa con queso|239|7.1|33.6|8|0.9|230|torta||113|pieza|gklox|hs|4.4,4.4,496,204,150,2.1,,,,
+mrc|Stouffer's lasaña|106|5.3|13.5|3.5|1.2|230|p-bolonesa|300|||ghklox|s|3.5,1.8,382,,59,1.1,,10.6,,
+mrc|Lean Cuisine ravioles de queso|104|4.2|16.6|2.5|1.2|230|p-bolonesa||241|paquete|ghlx|s|4.2,1.2,257,212,62,0.6,,2.5,,
+mrc|DiGiorno de tres carnes|277|12.3|26.2|13.9|1.5|230|pizza||130|rebanada|gklox|s|3.1,6.2,600,,231,2.1,,0.9,,
+mrc|Red Baron de pepperoni|264|9.4|30.2|12|1.3|230|pizza||159|pieza|gklox|s|9.4,6.3,623,189,126,2.3,,0,,
+mrc|Totino's bocadillos de pizza|247|7.1|32.9|9.4|2.4|230|nuggets||14|pieza|gklox|s|2.4,1.8,376,,24,2.1,,0,,
+mrc|Amy's chili mac|165|5.9|23.1|5.5|1.2|230|p-picadillo||255|paquete|glx|s|1.2,2.8,282,,98,0.7,,0.5,,
+mrc|Carne seca Jack Link's|286|50|17.9|3.6|0|230|cecina|28|||gosx||17.9,0,2143,,0,5.1,,0,,
+mrc|Slim Jim|473|20|18.2|34.6|3.6|230|chorizo||8|pieza|kox|gls|3.6,12.7,1582,545,109,2.6,,0,,
+mrc|Sabra hummus|263|7|15.8|19.3|5.3|230|hummus|30|||jx|s|1.8,2.6,456,,35,1.9,,0,,
+mrc|Guacamole Wholly|200|3.3|10|16.7|6.7|230|guacamole|30|||x||0,3.3,350,,0,0,,4,,
+rap|McDonald's hamburguesa|264|12.9|30.3|10.1|1.3|220|hamburguesa||95|pieza|gox|jls|6,3.5,494,192,127,2.9,21,0.6,,0.8
+rap|McDonald's hamburguesa con queso|263|13|27.8|11.8|1.1|220|hamburguesa||119|pieza|glox|js|6.2,4.4,626,200,167,2.4,20,0.6,,0.9
+rap|McDonald's doble con queso|282|15.5|18.8|16.1|0.8|220|hamburguesa||155|pieza|glox|js|4.2,7,668,216,178,2.2,21,0.4,,
+rap|McDonald's Filet-O-Fish|282|11.3|26.4|14.6|1.4|220|p-sandwich||134|pieza|ghlpx|s|3.7,2.8,434,220,120,1.6,27,0.3,,1.1
+rap|McDonald's McNuggets|302|15.8|15.1|19.8|0|220|nuggets||16|pieza|gox|s|0.1,3.3,566,252,11,0.9,24,1.2,,0.3
+rap|McDonald's papas|323|3.4|42.6|15.5|3.9|220|papasfritas|117|||x|gl|0.2,2.3,189,596,19,0.8,37,5.6,0,
+rap|McDonald's Egg McMuffin|228|13.6|21.7|9.7|1.1|220|p-sandwich||126|pieza|ghklox|s|2.1,3.6,617,173,192,2.3,20,1.2,,
+rap|McDonald's McMuffin de salchicha con huevo|274|12.6|17.3|17.8|0.9|220|p-sandwich||165|pieza|ghklox|s|1.6,6,572,171,172,2,18,0,,0.7
+rap|McDonald's hash brown|271|2.5|28.6|16.3|2.8|220|p-tortitas||53|pieza|x|gl|0.5,2.3,580,341,19,0.6,20,5.6,0,
+rap|McDonald's hot cakes|228|6|38.3|5.8|1.4|220|hotcakes||151|orden|ghlx|s|8.8,1.2,358,173,84,1.8,19,,3,
+rap|McDonald's McFlurry Oreo|165|4|25.6|5.7|0.1|220|helado||337|vaso|glsx|n|21,2.6,75,198,129,0.6,14,,,0.6
+rap|McDonald's McFlurry M&M|177|4|26.8|6.5|0.2|220|helado||348|vaso|lsx|cgn|24,3.4,54,208,135,0.3,17,,,0.6
+rap|McDonald's sundae de chocolate|186|4.1|30.1|5.9|0.4|220|helado||179|pieza|lx|cns|27,3.6,94,246,139,0.8,19,,81,0.6
+rap|McDonald's wrap de pollo crujiente|275|11.5|23.2|15.1|1.3|220|burrito||118|pieza|ghlox|s|2.5,3.8,607,173,88,1.5,19,0.3,24,
+rap|McDonald's wrap de pollo a la parrilla|222|13.8|18.4|10.3|0.9|220|burrito||119|pieza|ghlox|s|1.5,3.4,577,192,93,1.4,20,0.4,26,0.2
+rap|Burger King hamburguesa|261|14.9|26.8|10.6|1|220|hamburguesa||99|pieza|gox|jls|5.6,3.8,461,217,76,2.9,25,0.2,,
+rap|Burger King hamburguesa con queso|286|14.6|23.7|14.8|1|220|hamburguesa||133|pieza|glox|js|4.5,6.8,602,178,93,2.5,24,0.2,,
+rap|Burger King Whopper doble con queso|266|14.5|13.5|17.1|1.6|220|hamburguesa||399|pieza|ghlox|js|3.6,7,387,189,78,5.3,19,0.2,,
+rap|Burger King sándwich de pollo|286|12.1|26.2|14.7|2.4|220|hamburguesa||199|pieza|ghox|jls|3,2.7,638,196,46,1.8,23,0.2,,
+rap|Burger King tiras de pollo|292|18.2|20.5|15.3|1.3|220|nuggets||36|pieza|gox|ls|0,2.7,859,315,13,0.6,27,1.1,3,0.1
+rap|Burger King papas|280|3.2|38.7|12.5|2.9|220|papasfritas|117|||x|g|0.5,2.1,279,467,17,0.7,27,2.2,,
+rap|Burger King aros de cebolla|417|3.9|43.6|25.2|2.7|220|papasfritas|91|||gx|ls|5.4,4.2,776,167,115,0.8,19,1.4,0,
+rap|KFC tiras de pollo|274|20.3|13.7|15.4|1.4|220|nuggets||47|pieza|gox|hls|0,2.9,948,333,25,0.7,33,,,0.2
+rap|KFC pollo palomita|351|17.7|21.2|21.7|1|220|nuggets|114|||gox|hls|0,4,1140,288,32,1.4,28,,,0.1
+rap|KFC ensalada de col|144|0.9|15.7|8.6|2|220|col|130|||hx|s|13.5,1.3,189,140,28,0.2,9,14.6,1,0
+rap|KFC biscuit|358|7.5|43.6|17.1|2|220|bolillo||54|pieza|glx|s|4,11.9,1070,115,55,2.9,16,,0,
+rap|Popeyes tiras de pollo|271|19.2|19.3|13|0.8|220|nuggets||55|pieza|gox|hls|0,5.4,922,269,12,0.9,26,0,,0.1
+rap|Popeyes biscuit|401|6|41|23.7|3.8|220|bolillo||60|pieza|glx|s|3.5,11.5,745,173,108,2.5,13,,64,0
+rap|Chick-fil-A sándwich de pollo|250|16.3|20.9|11.2|1.4|220|hamburguesa||187|pieza|ghlox|cs|3.6,2.1,753,245,58,1.8,24,,,0.1
+rap|Chick-fil-A tiras de pollo|228|21.4|10.4|11.2|0.9|220|nuggets||45|pieza|ghlox|cs|1.2,2.1,577,497,25,1,30,1,,0.2
+rap|Wendy's hamburguesa sencilla|213|12.6|16.8|10.6|1.3|220|hamburguesa||218|pieza|ghox|jls|,3.7,395,195,34,2.7,18,0.5,,1.4
+rap|Wendy's doble con queso|241|16.5|11.7|14.2|1.1|220|hamburguesa||310|pieza|ghlox|js|,5.9,422,214,58,2.9,19,0.7,,1.9
+rap|Wendy's nuggets|326|16.5|14.3|22.6|0|220|nuggets||14|pieza|gox|ls|0.1,4.8,708,250,11,0.6,22,1.3,,0.3
+rap|Wendy's Frosty|132|3.5|23.6|2.6|3.3|220|lechechocolate|227|||lx|s|,1.6,98,185,128,1,20,0,,0.6
+rap|Taco Bell burrito de frijol|209|7.4|31.2|6.1|4.2|220|burrito||185|pieza|glx|s|1.7,2.3,563,261,124,2.4,34,0.4,3,0.2
+rap|Taco Bell burrito supremo de res|183|7|23.4|6.8|3.7|220|burrito||241|pieza|glox|s|2.1,2.7,451,204,90,1.8,23,,52,0.3
+rap|Taco Bell burrito supremo de pollo|179|9.8|20.5|6.4|2.4|220|burrito||248|pieza|glox|s|,2.4,564,264,94,1.6,28,,4,0.3
+rap|Taco Bell taco suave de bistec|225|11.8|17.2|12.1|1.6|220|tacobistec||127|pieza|glox|hs|,3.4,551,183,117,2.2,21,,1,1
+rap|Taco Bell nachos supremos|223|6.2|21.4|12.5|3.7|220|totopos||222|orden|lox|gs|1.6,2.5,348,298,47,1,33,0,42,0.3
+rap|Pizza Hut de queso, masa pan|276|10.9|32.9|11.3|2.1|220|pizza||117|rebanada|glx|s|2.5,4.4,580,170,192,2.5,21,1.9,,0.3
+rap|Pizza Hut de pepperoni, masa pan|291|11.5|31.8|13.1|2|220|pizza||113|rebanada|gklox|s|1.9,4.8,676,187,147,2.6,22,1,,0.5
+rap|Pizza Hut de orilla rellena|274|12.2|30|11.6|1.7|220|pizza||117|rebanada|glx|s|2.9,5.8,615,229,238,2,22,3.1,117,0.4
+rap|Domino's de queso, masa delgada|298|12.3|28.2|15.1|2.5|220|pizza||69|rebanada|glx|s|4.1,6.3,628,202,292,0.9,24,1.7,,0.6
+rap|Papa John's de queso|260|11.5|32.7|9.3|1.9|220|pizza||117|rebanada|glx|s|5.3,3.9,578,138,166,2,24,0,60,0.7
+rap|Little Caesars de queso, masa delgada|309|16.2|22.9|17|1.6|220|pizza||48|rebanada|glx|s|2.8,7.3,455,177,422,0.6,28,0,123,0.7
+mrc|Concha para taco Old El Paso|480|6|64|22|7|230|totopos||13.5|pieza|x|s|1,9,390,220,100,2,,,,`;
+const HECHOS = { mrc: 1, cas: 1, rap: 1, mun: 1, mex: 1, pos: 1, bot: 1 };
 for (const l of PLATOS.split('\n')) {
   const [c, n, k, p, h, f, fi, pr, img, po, u, un, t, tz, m, fa] = l.split('|'), x = {};
   m.split(',').forEach((v, i) => { if (v !== '') x[MASN[i]] = +v; });
@@ -1741,5 +2853,8 @@ for (const g in GRUPO) for (const i of GRUPO[g].split(' ')) FOODS.find(f => f.id
 // otras formas de llamarles; las marcas llevan a uno parecido
 const SINON2 = { 'crema-de-avellana-con-cacao': 'nutella nutela', 'crema-de-cacahuate': 'mantequilla de mani cacahuate peanut butter crema de mani', 'galletas-de-arroz': 'tortitas tostadas de arroz inflado salmas', 'cacahuate': 'mani', 'torta-de-tamal': 'guajolota', 'menudo': 'pancita panza mondongo', 'pastel-azteca': 'budin azteca', 'pay-de-queso': 'cheesecake tarta', 'pay-de-queso-con-fruta': 'cheesecake tarta', 'pay-de-queso-con-chocolate': 'cheesecake', 'hot-cakes': 'hotcakes panqueques pancakes', 'hot-cakes-con-fruta': 'hotcakes panqueques', 'waffle': 'wafle gofre', 'chocolate-caliente-con-leche': 'cocoa choco milk', 'leche-con-chocolate': 'choco milk chocomilk malteada', 'papas-a-la-francesa': 'fritas mcdonalds', 'nuggets-de-comida-rapida': 'mcnuggets', 'galleta-sandwich-de-chocolate': 'oreo', 'galleta-sandwich-de-vainilla': 'emperador', 'galleta-con-chispas-de-chocolate': 'chokis chips ahoy', 'galletas-saladas-con-mantequilla': 'ritz', 'pastelito-relleno-de-chocolate': 'gansito pinguinos choco roles', 'pastelito-relleno-de-vainilla': 'submarinos twinkie', 'panque': 'mantecada', 'muffin-de-vainilla': 'mantecada panquecito', 'chocolate-con-galleta': 'kit kat kitkat', 'chocolate-con-cacahuate-y-turron': 'snickers', 'chocolate-con-crema-de-cacahuate': 'reeses', 'chocolate-relleno-de-caramelo': 'milky way carlos quinto', 'chocolate-con-leche': 'hersheys carlos v kiss', 'confitados-de-chocolate': 'm&m lunetas', 'confitados-de-chocolate-con-cacahuate': 'm&m lunetas', 'chocolate-con-almendras': 'ferrero', 'frituras-de-maiz-con-queso': 'cheetos chetos', 'totopos-sabor-queso': 'doritos nachos', 'frituras-de-maiz-saladas': 'fritos', 'papas-apiladas-de-tubo': 'pringles', 'papas-fritas-de-bolsa': 'sabritas ruffles', 'papas-adobadas': 'sabritas', 'cereal-de-maiz-azucarado': 'zucaritas', 'arroz-inflado-con-chocolate': 'choco krispis', 'aritos-de-avena-con-miel': 'cheerios', 'aritos-de-avena': 'cheerios', 'aritos-de-fruta': 'froot loops', 'hojuelas-de-maiz': 'corn flakes', 'hojuelas-de-salvado': 'all bran', 'bebida-energetica': 'red bull monster vive 100', 'sopa-instantanea-de-vaso': 'maruchan nissin ramen', 'frappe-de-cafe': 'frappuccino starbucks', 'frappe-de-cafe-con-crema-batida': 'frappuccino starbucks', 'bebida-deportiva': 'gatorade powerade', 'suero-oral-con-electrolitos': 'electrolit pedialyte', 'refresco-de-sabor': 'fanta sprite squirt mundet', 'te-helado-embotellado': 'fuze lipton arizona', 'gomitas': 'panditas', 'yogur-para-beber': 'danup', 'costillas-bbq': 'ribs', 'alitas-picantes-estilo-bufalo': 'wings boneless', 'alitas-bbq': 'wings boneless', 'dogo-estilo-sonora': 'hot dog jocho', 'hot-dog': 'jocho perro caliente', 'elote-preparado': 'esquite', 'dumplings-al-vapor': 'gyoza', 'dumplings-fritos': 'gyoza', 'cuernito': 'croissant', 'pan-frances': 'torrijas french toast', 'nieve-de-agua': 'sorbete limon', 'cerveza': 'chela', 'jugo-verde': 'jugo nopal', 'enmoladas-de-pollo': 'enchiladas de mole', 'refresco-de-cola': 'coca pepsi' };
 for (const i in SINON2) { if (!FOODS.some(f => f.id === i)) throw new Error('sin alimento ' + i); SINON[i] = ((SINON[i] || '') + ' ' + SINON2[i]).trim(); }
+const SINON3 = {"pechuga-de-pollo-en-crudo": "cruda", "leche-entera-deslactosada": "sin lactosa", "suero-de-leche-para-cocinar": "buttermilk", "crema-ligera-para-cafe": "half and half media crema", "skyr-natural": "yogur islandes", "queso-en-tiras": "string cheese palitos", "mantequilla-clarificada": "ghee", "eglefino-cocido": "haddock", "cazon-en-crudo": "tiburon", "bagre-cocido": "catfish", "robalo-cocido": "lubina", "dorado-o-mahi-mahi-cocido": "dorada", "caballa-cocida": "macarela", "rape-cocido": "monkfish", "cangrejo-cocido": "centolla king crab", "new-york-cocido": "strip steak", "rib-eye-cocido": "ribeye ojo de bife entrecot", "diezmillo-cocido": "chuck", "pecho-de-res-cocido": "brisket", "panza-de-res-cocida": "mondongo callos pancita", "panceta-de-cerdo-cocida": "pork belly", "filete-de-cerdo-cocido": "solomillo caña", "carne-seca-en-tiras": "jerky", "tocino-de-pavo": "bacon beicon", "carne-en-salmuera-cocida": "corned beef", "okra-cocida": "quimbombo", "berza-cocida": "collard", "colinabo": "kohlrabi", "chirivia-cocida": "parsnip pastinaca", "malanga-cocida": "taro", "naranja-china": "kumquat", "yaca": "jackfruit", "uchuva": "aguaymanto goldenberry physalis", "feijoa": "guayaba brasileña", "kiwi-amarillo": "gold", "frutos-rojos-congelados": "berries", "raiz-de-apio": "celeriac apio nabo", "pimiento-rojo": "morron rojo", "pimiento-verde": "morron verde", "pimiento-amarillo": "morron amarillo", "palmito": "palmitos", "calabaza-butternut-cruda": "calabaza cacahuate", "jitomate-en-lata": "tomate triturado", "pasta-de-tomate": "extracto concentrado", "espinaca-cocida": "espinacas", "polenta-cocida": "grits semola", "trigo-sarraceno-cocido": "alforfon buckwheat", "espelta-cocida": "spelt farro", "salvado-de-avena": "oat bran", "arroz-de-coliflor": "coliflor rallada", "fideos-shirataki": "konjac", "pan-pita-blanco": "arabe", "galletas-crujientes-de-centeno": "crispbread wasa", "tortilla-para-taco-dorada": "taco shell", "perlas-de-tapioca-secas": "boba", "suero-de-proteina-aislado-en-polvo": "whey isolate", "caseina-en-polvo": "casein", "proteina-vegetal-en-polvo": "vegana plant based", "levadura-nutricional": "nutritional yeast", "tiras-vegetales-tipo-pollo": "heura not chicken", "crema-de-cacahuate-en-polvo": "pb2", "mezcla-de-frutos-secos": "trail mix", "semillas-de-canamo": "hemp", "refresco-de-limon": "sprite seven up", "refresco-de-toronja": "squirt", "refresco-de-raiz": "root beer", "agua-mineral-con-alcohol": "hard seltzer white claw", "granizado-de-maquina": "icee slurpee slush", "agua-mineral": "topo chico agua con gas soda", "cafe-frio-en-agua": "cold brew", "malteada-de-proteina": "shake batido proteina", "salsa-para-carne": "steak sauce", "miel-de-maple": "arce", "azucar-mascabado": "morena", "fruta-del-monje": "monk fruit", "aminos-de-coco": "coconut aminos", "salsa-de-tomate-para-pasta": "marinara", "stevia": "svetia endulzante", "sucralosa-en-polvo": "splenda endulzante", "relleno-de-pan": "stuffing", "pollo-frito-empanizado": "kfc kentucky", "papas-en-gajos": "gajos wedges", "bocadillos-de-pizza": "pizza rolls", "palitos-de-galleta-con-chocolate": "pocky", "barra-de-limon": "lemon bar", "rol-dulce-sin-glaseado": "roll", "tarta-para-tostador": "pop tart", "mochi-con-helado": "mochi", "pollo-gratinado-con-brocoli": "divan", "avena-remojada": "overnight oats avena nocturna", "tazon-de-acai": "acai bowl", "gyoza-de-cerdo": "potsticker empanadilla", "res-hunan": "china", "coca-cola": "refresco soda", "coca-cola-sin-azucar": "coca zero light refresco", "pepsi": "refresco soda", "monster": "energetica", "red-bull": "energetica", "rockstar": "energetica", "gatorade": "bebida deportiva", "powerade": "bebida deportiva", "nutella": "nutela crema de avellana", "zucaritas": "frosted flakes kelloggs cereal", "choco-krispis": "cocoa krispies kelloggs cereal", "froot-loops": "kelloggs cereal", "corn-flakes": "kelloggs cereal", "special-k": "kelloggs cereal", "rice-krispies": "kelloggs cereal", "raisin-bran": "kelloggs cereal", "krave": "kelloggs cereal", "cheerios": "cereal", "cheerios-de-miel": "cereal honey nut", "lucky-charms": "cereal", "trix": "cereal", "cinnamon-toast-crunch": "cereal", "cocoa-puffs": "cereal", "oreo": "galleta", "chips-ahoy": "galleta chispas", "gansito": "marinela pastelito", "pinguinos-galleta-rellena": "marinela", "emperador": "gamesa galleta", "takis-fuego": "barcel", "doritos-nacho": "sabritas", "papas-lay-s-clasicas": "sabritas", "frappuccino-embotellado": "starbucks", "quaker-chewy-de-caramelo-y-manzana": "barra granola", "clif-bar-de-brownie": "barra energia", "pure-protein": "barra proteina", "one-bar": "barra proteina", "rxbar": "barra proteina", "kind-de-fruta-y-nuez": "barra", "premier-protein": "malteada batido proteina", "isopure": "whey polvo", "muscle-milk-en-polvo": "whey", "beyond-burger": "vegetal vegana", "cup-noodles-de-res": "nissin sopa instantanea maruchan", "heinz-catsup": "ketchup salsa de tomate", "skippy": "crema de cacahuate mani", "jif": "crema de cacahuate mani", "philadelphia-original": "queso crema", "hellmann-s": "mayonesa best foods", "yakult": "probiotico", "squirt": "refresco toronja", "jarritos-de-mandarina": "refresco", "kit-kat": "kitkat nestle", "hershey-s-con-leche": "chocolate", "ferrero-rocher": "chocolate avellana"};
+for (const i in SINON3) { if (!FOODS.some(f => f.id === i)) throw new Error('sin alimento ' + i); SINON[i] = ((SINON[i] || '') + ' ' + SINON3[i]).trim(); }
+for (const f of FOODS) if (f.t.includes('w')) SINON[f.id] = ((SINON[f.id] || '') + ' cruda sin cocer seca').trim();
 // ---- fin de platillos ----
 if (typeof module !== 'undefined') module.exports = { CATS, HECHOS, FOODS, idDe, SINFI, SINON };
