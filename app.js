@@ -1286,12 +1286,12 @@ function pideRefri(t) {
 const modoRefri = h => { for (let i = h.length - 1; i >= 0; i--) if (h[i].r === 'user') { const m = pideRefri(h[i].t); if (m) return m; } return ''; };
 const PROPON = /\b(que|algo|ideas?|opciones|receta|hazme|dame|sugier\w*|recomiend\w*|propon\w*|arma\w*|prepar\w*|cocin\w*)\b[^?.]*\b(cen\w*|com(o|er|ida|idas)|desayun\w*|almuerzo|almorzar|colacion\w*|snack|botana|merienda|antojo|preparo|preparar|cocin\w*|hago|hacer|receta|menu|platillo|refri|lonche?|licuado|ensalada|sopa)\b/;
 const RAIZ = w => w.length > 4 ? w.replace(/ces$/, 'z').replace(/s$/, '').replace(/e$/, '') : w;
-const VACIAS = /^(de|del|con|en|la|el|los|las|al|a|y|o|un|una|unos|unas|cocid[oa]|natural|fresc[oa]|picad[oa]|rallad[oa]|entero|entera)$/, BASICO = /^(sal|agua|pimienta|ajo|limon|especia|hielo|vinagre)$/;
+const VACIAS = /^(caja|molde|de|del|con|en|la|el|los|las|al|a|y|o|un|una|unos|unas|cocid[oa]|natural|fresc[oa]|picad[oa]|rallad[oa]|entero|entera)$/, BASICO = /^(sal|agua|pimienta|ajo|limon|especia|hielo|vinagre)$/;
 const suelta1 = t => sinAcento(t).replace(/[^a-z0-9ñ ]+/g, ' ').split(/\s+/).filter(Boolean), partes = t => suelta1(t).map(RAIZ);
 let IDX = null;
 function indiceF() {
   const L = todos(core).filter(f => !(f.img && HECHOS[f.c])); if (IDX && IDX.n === L.length) return IDX; const pri = new Set(), l = L.map(f => ({ f, w: partes(corto(f)).filter(w => !VACIAS.test(w)) })).filter(x => x.w.length);
-  l.forEach(x => { if (!HECHOS[x.f.c] && x.w[0].length > 3 && !/^(proteina|grasa|fibra|bebida|salsa|agua|crema|molida|filet)$/.test(x.w[0])) pri.add(x.w[0]); }); return IDX = { n: L.length, l: l.sort((a, b) => b.w.length - a.w.length), pri };
+  l.forEach(x => { if (!HECHOS[x.f.c] && x.w[0].length > 3 && !/^(proteina|grasa|fibra|bebida|salsa|agua|crema|molida|filet)$/.test(x.w[0])) pri.add(x.w[0]); }); pri.add('pan'); return IDX = { n: L.length, l: l.sort((a, b) => b.w.length - a.w.length), pri };
 }
 // alimentos que nombra un texto: el nombre más completo gana; si solo dice "queso" o "pollo", cuenta cualquiera que tengas
 function alimentosDe(t, desde) {
