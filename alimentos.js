@@ -5,7 +5,7 @@
 const CATS = {
   ave: 'Aves', res: 'Res y cerdo', mar: 'Pescados y mariscos', hue: 'Huevo', lac: 'Lácteos', leg: 'Leguminosas',
   soy: 'Proteína vegetal', cer: 'Cereales y tubérculos', pan: 'Tortilla y pan', ver: 'Verduras', fru: 'Frutas',
-  gra: 'Grasas y semillas', mex: 'Antojitos y guisados', mun: 'Comida rápida y del mundo', pos: 'Pan dulce y postres', bot: 'Botanas y dulces', beb: 'Bebidas', ext: 'Salsas y extras'
+  gra: 'Grasas y semillas', cas: 'Platos de diario', mun: 'Cocinas del mundo', rap: 'Comida rápida', mex: 'Cocina mexicana', pos: 'Pan dulce y postres', bot: 'Botanas y dulces', beb: 'Bebidas', ext: 'Salsas y extras'
 };
 const DATOS = {
 ave: `Pechuga de pollo cocida|165|31|0|3.6|0|150|1.38
@@ -728,79 +728,79 @@ for (const c in DATOS) for (const l of DATOS[c].split('\n')) {
 // ---- platillos hechos ----
 // Platillos ya hechos, por 100 g: los de tabla oficial y los que se calculan con sus ingredientes.
 // categoría | nombre | kcal | proteína | carbos | grasa | fibra | $ | imagen | porción g | g por pieza | pieza | contiene | puede contener | lo demás, en el orden de MASN
-const PLATOS = `mun|Hamburguesa con queso|296|17.9|18.7|16.2|0.6|220|hamburguesa||200|hamburguesa|glox|hjs|3,6.9,438,219,171,2.5,22,0.5,34,1.6
-mun|Hamburguesa doble con queso|282|16.2|18|16.2|0.9|220|hamburguesa||165|hamburguesa|glox|hjs|4.2,7,617,226,150,2.4,21,2.9,44,1.3
-mun|Hamburguesa chica de comida rápida|263|13.3|29.6|10.2|1.8|220|hamburguesa||105|hamburguesa|gox|hjls|6,3.6,487,197,116,2.9,22,0.3,3,1.2
-mun|Hamburguesa chica con queso|270|13.5|25.5|12.9|1.9|220|hamburguesa||119|hamburguesa|glox|hjs|5.2,5.8,628,184,123,2.2,23,0.4,55,1.3
-mun|Hamburguesa mini con queso|297|18.1|17.9|16.4|0.6|220|hamburguesa||75|mini|glox|hjs|2.9,7,431,222,167,2.5,22,0.4,33,1.7
-mun|Hamburguesa de pavo o pollo molido|234|20|20.7|7.7|0.7|220|hamburguesa||190|hamburguesa|gox|hjls|3,1.9,356,222,76,2.3,27,0.5,14,0.9
-mun|Hamburguesa con chili y queso|232|14.8|17.7|11|1.5|220|hamburguesa||230|hamburguesa|glox|hjs|2.5,4.2,356,243,52,2.5,22,2.2,3,1.3
-mun|Big Mac|257|11.8|20.1|15|1.6|220|hamburguesa||215|hamburguesa|ghjlosx||4,3.8,460,181,116,2,20,0.4,,0.9
-mun|McPollo|273|10.4|28|13.2|1.3|220|hamburguesa||143|hamburguesa|ghox|jls|3.6,2.3,624,173,88,1.7,20,,,0.2
-mun|Cuarto de libra con queso|258|14.6|20|14.2|1.4|220|hamburguesa||199|hamburguesa|gjlox|hs|4.9,5.6,579,219,144,2.1,22,0.8,,1.3
-mun|Whopper|233|10.7|18.6|12.8|1.8|220|hamburguesa||290|hamburguesa|ghjosx|l|4.2,4.2,313,169,39,4.4,18,0.2,,
-mun|Whopper con queso|250|11.2|16.7|15.3|1|220|hamburguesa||315|hamburguesa|ghjlosx||4.1,5.8,453,169,82,2,18,0.2,,
-mun|Hamburguesa de pescado empanizado|282|11.3|26.4|14.6|1.4|220|hamburguesa||142|hamburguesa|ghlpsx|j|3.7,2.8,434,220,120,1.6,27,0.3,,1.1
-mun|Hamburguesa de pollo empanizado|269|12.5|28.1|11.7|1.7|220|hamburguesa||190|hamburguesa|gox|hjls|3.1,2.5,503,214,79,1.8,26,0.8,4,0.2
-mun|Nuggets de comida rápida|302|15.8|15.1|19.8|0|220|nuggets||16|pieza|gox|hls|0.1,3.3,566,252,11,0.9,24,1.2,,0.3
-mun|Tiras de pollo empanizadas|272|19.2|17.3|14|1.2|220|nuggets||45|tira|gox|hls|0.4,2.5,769,373,17,0.7,28,1.1,3,0.2
-mun|Pollo palomita|351|17.7|21.2|21.7|1|220|nuggets|115|||gox|hls|0,4,1140,288,32,1.4,28,,,0.1
-mun|Papas a la francesa caseras|198|1.9|18.5|13.1|1.6|220|papasfritas|120|||x||1.2,1.8,141,401,9,0.6,23,9.7,0,0
-mun|Papas a la francesa al horno|166|2|19.3|9.2|1.7|220|papasfritas|120|||x||1.3,1.2,147,419,9,0.7,24,10.1,0,0
-mun|Papas a la francesa con queso|260|3.3|29.8|14.2|2.6|220|papasfritas|180|||lx|g|0.3,2.6,365,387,37,0.7,25,3.1,7,0
-mun|Papas a la francesa con chili y queso|221|4.7|24.9|11.4|2.7|220|papasfritas|250|||lox|g|0.6,2.2,363,358,32,1,25,3.8,8,0.1
-mun|Papas hash brown|272|2.6|28.9|17|2.7|220|papasfritas||53|pieza|x|gls|0.6,2.5,566,355,19,0.6,21,5.4,0,0
-mun|Camote frito en bastones|192|2.3|37.5|9.4|6|220|papasfritas|120|||x||13.6,1.2,154,431,55,0.8,27,7.5,457,0
-mun|Papas rellenas de queso y tocino|215|7.6|15.5|13.7|1.4|220|papa||50|pieza|klox||1,4.8,488,383,134,0.7,25,7.5,57,0.2
-mun|Aros de cebolla|352|4.2|39.9|19.8|2.6|220|papasfritas|100|||gx|hls|5,3.2,575,151,72,1,20,1.5,0,0
-mun|Dedos de queso|316|14.9|22.9|18.4|2.1|220|nuggets||32|pieza|glx|hs|2.8,6.7,838,106,319,0.4,20,,113,1
-mun|Alitas BBQ|250|19|7.3|15.5|0.2|220|alitas||32|alita|ox|gs|5.9,4.2,568,210,21,0.8,17,0.1,11,0.3
-mun|Alitas picantes estilo búfalo|254|17.6|2.5|19.5|0|220|alitas||32|alita|ox|gls|2.5,6,741,221,27,0.8,18,0.2,86,0.3
-mun|Alitas fritas|314|18|12.6|21.1|0.3|220|alitas||32|alita|ox|ghls|0.1,4.9,729,206,49,1.2,20,0,13,0.3
-mun|Pizza de pepperoni|291|11.5|31.8|13.1|2|220|pizza||113|rebanada|gklox|s|1.9,4.8,676,187,147,2.6,22,1,,0.5
-mun|Pizza de salchicha|287|11.1|29.6|13.9|2|220|pizza||116|rebanada|gklox|s|1.8,4.9,596,192,132,2.4,21,1.6,,0.5
-mun|Pizza hawaiana|234|11|28.2|8.6|1.9|220|pizza||130|rebanada|gklox|s|4,3.8,560,180,152,2.1,22,5.9,55,0.4
-mun|Pizza de carnes frías|274|13.9|26.6|12.4|1.8|220|pizza||125|rebanada|gklox|s|2.9,5.3,571,202,153,2.3,24,1.1,56,0.6
-mun|Pizza de orilla rellena de queso|274|12.2|30|11.6|1.7|220|pizza||117|rebanada|glx|s|2.9,5.8,615,229,238,2,22,3.1,117,0.4
-mun|Pizza de masa delgada|298|12.3|28.2|15.1|2.5|220|pizza||70|rebanada|glx|s|4.1,6.3,628,202,292,0.9,24,1.7,,0.6
-mun|Pizza vegetariana|203|9.3|26.9|6.6|3.2|220|pizza||120|rebanada|glx|s|3,3,401,221,134,2.1,31,3.9,48,0.3
-mun|Calzone de carne y queso|343|14.8|31.3|17.7|1.4|220|pizza||250|calzone|glox|hs|0.6,5.7,434,169,177,2.6,22,0,113,0.5
-mun|Hot dog con chili|223|9.9|18.8|12|1.7|220|hotdog||170|hot dog|gox|jls|3,4.6,556,251,52,2,20,2.7,5,0.5
-mun|Banderilla de salchicha|250|8.6|27|12|1|220|hotdog||85|banderilla|ghox|ls|7.5,3.5,668,125,72,1.9,17,0.5,48,0.5
-mun|Sándwich de jamón|187|12.9|25.6|3.7|1.2|220|p-sandwich||140|sándwich|gkox|hjls|2.8,1,662,266,112,2,23,0,0,0.2
-mun|Sándwich de jamón y queso|213|14.1|22.4|7.5|1|220|p-sandwich||160|sándwich|gklox|hjs|2.8,3.3,716,248,232,1.8,24,0,41,0.4
-mun|Sándwich de pavo|189|12|26.5|3.7|1.2|220|p-sandwich||145|sándwich|gox|hjls|3.2,0.9,624,240,116,1.9,23,0,0,0.2
-mun|Sándwich de pavo y queso|215|13.3|23.2|7.5|1|220|p-sandwich||165|sándwich|glox|hjs|3.1,3.2,683,226,236,1.7,24,0,41,0.4
-mun|Sándwich de atún con mayonesa|218|9.9|18.3|11.8|1|220|p-sandwich||160|sándwich|ghpx|jls|3.2,2,429,142,85,1.8,19,0.5,14,0.9
-mun|Sándwich de pollo con mayonesa|246|12.4|18.3|13.7|1|220|p-sandwich||160|sándwich|ghox|jls|3.2,2.4,473,177,83,1.4,19,0.5,11,0.1
-mun|Sándwich de huevo|228|10.5|26.1|9.1|1.2|220|p-sandwich||110|sándwich|ghx|jls|2.9,2.6,353,120,132,2.5,19,0,92,0.4
-mun|Sándwich de huevo con queso|248|12|22.9|12|1|220|p-sandwich||130|sándwich|ghlx|js|2.9,4.7,455,125,251,2.2,21,0,120,0.5
-mun|Sándwich de queso fundido|343|11|28.1|20.8|1.2|220|p-sandwich||120|sándwich|glx|js|4.5,10,822,139,496,2,25,0,189,0.5
-mun|Sándwich de tocino, lechuga y jitomate|231|10.9|29.7|7.5|1.7|220|p-sandwich||160|sándwich|ghkox|jls|3.7,2.3,521,207,128,2.1,23,3.7,31,0.2
-mun|Sándwich club|241|15.8|20.6|10.4|0.9|220|p-sandwich||260|sándwich|ghklox|js|2.6,4.2,802,264,211,1.7,25,0,38,0.5
-mun|Sándwich de salami|321|15.1|25.8|17.1|1.2|220|p-sandwich||130|sándwich|gkox|hjls|2.9,5.9,1080,236,121,2.4,24,0,5,0.6
-mun|Sándwich de crema de cacahuate y mermelada|361|11.4|45.2|16.6|2.8|220|p-sandwich||100|sándwich|cgx|jlns|15,3.4,368,232,128,2.3,64,0.2,0,0
-mun|Sándwich de crema de avellana|362|8|53.8|12.7|3.4|220|p-sandwich||90|sándwich|glnsx|cj|22,10.4,308,218,175,3.7,40,0,0,0.1
-mun|Sándwich cubano|228|15.9|16.3|10.7|0.8|220|p-sandwich||250|sándwich|gklox|s|2.5,4.4,553,212,159,1.8,22,0.6,33,0.7
-mun|Sub de pavo|180|12.3|23.9|3.7|1.1|220|torta||220|sub|gox|hjls|3,0.9,644,254,105,1.8,23,0,0,0.2
-mun|Sub de jamón y queso|210|14.6|19.7|8.1|0.9|220|torta||230|sub|gklox|hjs|2.5,3.7,744,260,242,1.6,24,0,48,0.4
-mun|Sub italiano de carnes frías|313|16.2|16.4|20.1|0.7|220|torta||240|sub|gklox|hjs|2.1,8.1,1053,251,205,1.7,23,0,41,0.7
-mun|Sub de albóndigas|207|11.3|21.3|8.2|1.2|220|torta||260|sub|ghox|jls|4.7,3.4,511,221,178,2,21,1.1,43,0.8
-mun|Sub de bistec con queso|270|18.4|21.5|12|1|220|torta||260|sub|glox|hjs|2.8,5.6,527,203,269,2.5,25,0,54,1.1
-mun|Sándwich de cerdo BBQ|243|15|24.9|8.8|0.8|220|hamburguesa||190|sándwich|gkox|jls|9.1,2.9,567,240,65,1.9,21,0.6,4,0.5
-mun|Wrap de pavo|232|12.8|23.3|9.4|1.5|220|burrito||200|wrap|gox|hls|2.4,4.2,792,230,208,1.8,22,0,41,0.4
-mun|Muffin inglés con huevo y jamón|228|13.6|21.7|9.7|1.1|220|p-sandwich||135|pieza|ghklox|s|2.1,3.6,617,173,192,2.3,20,1.2,,
-mun|Cuernito con huevo y jamón|284|12.3|18.8|17.8|1|220|cuernito||150|pieza|ghklox|s|5,8.4,492,150,153,1.5,16,0.1,185,0.6
-mun|Bagel con huevo y tocino|268|13.7|29.4|10.5|0.9|220|bagel||180|bagel|ghkox|jls|4.9,4.1,536,147,145,2.5,24,0,81,0.4
+const PLATOS = `rap|Hamburguesa con queso|296|17.9|18.7|16.2|0.6|220|hamburguesa||200|hamburguesa|glox|hjs|3,6.9,438,219,171,2.5,22,0.5,34,1.6
+rap|Hamburguesa doble con queso|282|16.2|18|16.2|0.9|220|hamburguesa||165|hamburguesa|glox|hjs|4.2,7,617,226,150,2.4,21,2.9,44,1.3
+rap|Hamburguesa chica de comida rápida|263|13.3|29.6|10.2|1.8|220|hamburguesa||105|hamburguesa|gox|hjls|6,3.6,487,197,116,2.9,22,0.3,3,1.2
+rap|Hamburguesa chica con queso|270|13.5|25.5|12.9|1.9|220|hamburguesa||119|hamburguesa|glox|hjs|5.2,5.8,628,184,123,2.2,23,0.4,55,1.3
+rap|Hamburguesa mini con queso|297|18.1|17.9|16.4|0.6|220|hamburguesa||75|mini|glox|hjs|2.9,7,431,222,167,2.5,22,0.4,33,1.7
+rap|Hamburguesa de pavo o pollo molido|234|20|20.7|7.7|0.7|220|hamburguesa||190|hamburguesa|gox|hjls|3,1.9,356,222,76,2.3,27,0.5,14,0.9
+rap|Hamburguesa con chili y queso|232|14.8|17.7|11|1.5|220|hamburguesa||230|hamburguesa|glox|hjs|2.5,4.2,356,243,52,2.5,22,2.2,3,1.3
+rap|Big Mac|257|11.8|20.1|15|1.6|220|hamburguesa||215|hamburguesa|ghjlosx||4,3.8,460,181,116,2,20,0.4,,0.9
+rap|McPollo|273|10.4|28|13.2|1.3|220|hamburguesa||143|hamburguesa|ghox|jls|3.6,2.3,624,173,88,1.7,20,,,0.2
+rap|Cuarto de libra con queso|258|14.6|20|14.2|1.4|220|hamburguesa||199|hamburguesa|gjlox|hs|4.9,5.6,579,219,144,2.1,22,0.8,,1.3
+rap|Whopper|233|10.7|18.6|12.8|1.8|220|hamburguesa||290|hamburguesa|ghjosx|l|4.2,4.2,313,169,39,4.4,18,0.2,,
+rap|Whopper con queso|250|11.2|16.7|15.3|1|220|hamburguesa||315|hamburguesa|ghjlosx||4.1,5.8,453,169,82,2,18,0.2,,
+rap|Hamburguesa de pescado empanizado|282|11.3|26.4|14.6|1.4|220|hamburguesa||142|hamburguesa|ghlpsx|j|3.7,2.8,434,220,120,1.6,27,0.3,,1.1
+rap|Hamburguesa de pollo empanizado|269|12.5|28.1|11.7|1.7|220|hamburguesa||190|hamburguesa|gox|hjls|3.1,2.5,503,214,79,1.8,26,0.8,4,0.2
+rap|Nuggets de comida rápida|302|15.8|15.1|19.8|0|220|nuggets||16|pieza|gox|hls|0.1,3.3,566,252,11,0.9,24,1.2,,0.3
+rap|Tiras de pollo empanizadas|272|19.2|17.3|14|1.2|220|nuggets||45|tira|gox|hls|0.4,2.5,769,373,17,0.7,28,1.1,3,0.2
+rap|Pollo palomita|351|17.7|21.2|21.7|1|220|nuggets|115|||gox|hls|0,4,1140,288,32,1.4,28,,,0.1
+rap|Papas a la francesa caseras|198|1.9|18.5|13.1|1.6|220|papasfritas|120|||x||1.2,1.8,141,401,9,0.6,23,9.7,0,0
+rap|Papas a la francesa al horno|166|2|19.3|9.2|1.7|220|papasfritas|120|||x||1.3,1.2,147,419,9,0.7,24,10.1,0,0
+rap|Papas a la francesa con queso|260|3.3|29.8|14.2|2.6|220|papasfritas|180|||lx|g|0.3,2.6,365,387,37,0.7,25,3.1,7,0
+rap|Papas a la francesa con chili y queso|221|4.7|24.9|11.4|2.7|220|papasfritas|250|||lox|g|0.6,2.2,363,358,32,1,25,3.8,8,0.1
+rap|Papas hash brown|272|2.6|28.9|17|2.7|220|papasfritas||53|pieza|x|gls|0.6,2.5,566,355,19,0.6,21,5.4,0,0
+rap|Camote frito en bastones|192|2.3|37.5|9.4|6|220|papasfritas|120|||x||13.6,1.2,154,431,55,0.8,27,7.5,457,0
+cas|Papas rellenas de queso y tocino|215|7.6|15.5|13.7|1.4|170|papa||50|pieza|klox||1,4.8,488,383,134,0.7,25,7.5,57,0.2
+rap|Aros de cebolla|352|4.2|39.9|19.8|2.6|220|papasfritas|100|||gx|hls|5,3.2,575,151,72,1,20,1.5,0,0
+rap|Dedos de queso|316|14.9|22.9|18.4|2.1|220|nuggets||32|pieza|glx|hs|2.8,6.7,838,106,319,0.4,20,,113,1
+rap|Alitas BBQ|250|19|7.3|15.5|0.2|220|alitas||32|alita|ox|gs|5.9,4.2,568,210,21,0.8,17,0.1,11,0.3
+rap|Alitas picantes estilo búfalo|254|17.6|2.5|19.5|0|220|alitas||32|alita|ox|gls|2.5,6,741,221,27,0.8,18,0.2,86,0.3
+rap|Alitas fritas|314|18|12.6|21.1|0.3|220|alitas||32|alita|ox|ghls|0.1,4.9,729,206,49,1.2,20,0,13,0.3
+rap|Pizza de pepperoni|291|11.5|31.8|13.1|2|220|pizza||113|rebanada|gklox|s|1.9,4.8,676,187,147,2.6,22,1,,0.5
+rap|Pizza de salchicha|287|11.1|29.6|13.9|2|220|pizza||116|rebanada|gklox|s|1.8,4.9,596,192,132,2.4,21,1.6,,0.5
+rap|Pizza hawaiana|234|11|28.2|8.6|1.9|220|pizza||130|rebanada|gklox|s|4,3.8,560,180,152,2.1,22,5.9,55,0.4
+rap|Pizza de carnes frías|274|13.9|26.6|12.4|1.8|220|pizza||125|rebanada|gklox|s|2.9,5.3,571,202,153,2.3,24,1.1,56,0.6
+rap|Pizza de orilla rellena de queso|274|12.2|30|11.6|1.7|220|pizza||117|rebanada|glx|s|2.9,5.8,615,229,238,2,22,3.1,117,0.4
+rap|Pizza de masa delgada|298|12.3|28.2|15.1|2.5|220|pizza||70|rebanada|glx|s|4.1,6.3,628,202,292,0.9,24,1.7,,0.6
+rap|Pizza vegetariana|203|9.3|26.9|6.6|3.2|220|pizza||120|rebanada|glx|s|3,3,401,221,134,2.1,31,3.9,48,0.3
+rap|Calzone de carne y queso|343|14.8|31.3|17.7|1.4|220|pizza||250|calzone|glox|hs|0.6,5.7,434,169,177,2.6,22,0,113,0.5
+rap|Hot dog con chili|223|9.9|18.8|12|1.7|220|hotdog||170|hot dog|gox|jls|3,4.6,556,251,52,2,20,2.7,5,0.5
+rap|Banderilla de salchicha|250|8.6|27|12|1|220|hotdog||85|banderilla|ghox|ls|7.5,3.5,668,125,72,1.9,17,0.5,48,0.5
+rap|Sándwich de jamón|187|12.9|25.6|3.7|1.2|220|p-sandwich||140|sándwich|gkox|hjls|2.8,1,662,266,112,2,23,0,0,0.2
+rap|Sándwich de jamón y queso|213|14.1|22.4|7.5|1|220|p-sandwich||160|sándwich|gklox|hjs|2.8,3.3,716,248,232,1.8,24,0,41,0.4
+rap|Sándwich de pavo|189|12|26.5|3.7|1.2|220|p-sandwich||145|sándwich|gox|hjls|3.2,0.9,624,240,116,1.9,23,0,0,0.2
+rap|Sándwich de pavo y queso|215|13.3|23.2|7.5|1|220|p-sandwich||165|sándwich|glox|hjs|3.1,3.2,683,226,236,1.7,24,0,41,0.4
+rap|Sándwich de atún con mayonesa|218|9.9|18.3|11.8|1|220|p-sandwich||160|sándwich|ghpx|jls|3.2,2,429,142,85,1.8,19,0.5,14,0.9
+rap|Sándwich de pollo con mayonesa|246|12.4|18.3|13.7|1|220|p-sandwich||160|sándwich|ghox|jls|3.2,2.4,473,177,83,1.4,19,0.5,11,0.1
+rap|Sándwich de huevo|228|10.5|26.1|9.1|1.2|220|p-sandwich||110|sándwich|ghx|jls|2.9,2.6,353,120,132,2.5,19,0,92,0.4
+rap|Sándwich de huevo con queso|248|12|22.9|12|1|220|p-sandwich||130|sándwich|ghlx|js|2.9,4.7,455,125,251,2.2,21,0,120,0.5
+rap|Sándwich de queso fundido|343|11|28.1|20.8|1.2|220|p-sandwich||120|sándwich|glx|js|4.5,10,822,139,496,2,25,0,189,0.5
+rap|Sándwich de tocino, lechuga y jitomate|231|10.9|29.7|7.5|1.7|220|p-sandwich||160|sándwich|ghkox|jls|3.7,2.3,521,207,128,2.1,23,3.7,31,0.2
+rap|Sándwich club|241|15.8|20.6|10.4|0.9|220|p-sandwich||260|sándwich|ghklox|js|2.6,4.2,802,264,211,1.7,25,0,38,0.5
+rap|Sándwich de salami|321|15.1|25.8|17.1|1.2|220|p-sandwich||130|sándwich|gkox|hjls|2.9,5.9,1080,236,121,2.4,24,0,5,0.6
+rap|Sándwich de crema de cacahuate y mermelada|361|11.4|45.2|16.6|2.8|220|p-sandwich||100|sándwich|cgx|jlns|15,3.4,368,232,128,2.3,64,0.2,0,0
+rap|Sándwich de crema de avellana|362|8|53.8|12.7|3.4|220|p-sandwich||90|sándwich|glnsx|cj|22,10.4,308,218,175,3.7,40,0,0,0.1
+rap|Sándwich cubano|228|15.9|16.3|10.7|0.8|220|p-sandwich||250|sándwich|gklox|s|2.5,4.4,553,212,159,1.8,22,0.6,33,0.7
+rap|Sub de pavo|180|12.3|23.9|3.7|1.1|220|torta||220|sub|gox|hjls|3,0.9,644,254,105,1.8,23,0,0,0.2
+rap|Sub de jamón y queso|210|14.6|19.7|8.1|0.9|220|torta||230|sub|gklox|hjs|2.5,3.7,744,260,242,1.6,24,0,48,0.4
+rap|Sub italiano de carnes frías|313|16.2|16.4|20.1|0.7|220|torta||240|sub|gklox|hjs|2.1,8.1,1053,251,205,1.7,23,0,41,0.7
+rap|Sub de albóndigas|207|11.3|21.3|8.2|1.2|220|torta||260|sub|ghox|jls|4.7,3.4,511,221,178,2,21,1.1,43,0.8
+rap|Sub de bistec con queso|270|18.4|21.5|12|1|220|torta||260|sub|glox|hjs|2.8,5.6,527,203,269,2.5,25,0,54,1.1
+rap|Sándwich de cerdo BBQ|243|15|24.9|8.8|0.8|220|hamburguesa||190|sándwich|gkox|jls|9.1,2.9,567,240,65,1.9,21,0.6,4,0.5
+rap|Wrap de pavo|232|12.8|23.3|9.4|1.5|220|burrito||200|wrap|gox|hls|2.4,4.2,792,230,208,1.8,22,0,41,0.4
+rap|Muffin inglés con huevo y jamón|228|13.6|21.7|9.7|1.1|220|p-sandwich||135|pieza|ghklox|s|2.1,3.6,617,173,192,2.3,20,1.2,,
+rap|Cuernito con huevo y jamón|284|12.3|18.8|17.8|1|220|cuernito||150|pieza|ghklox|s|5,8.4,492,150,153,1.5,16,0.1,185,0.6
+rap|Bagel con huevo y tocino|268|13.7|29.4|10.5|0.9|220|bagel||180|bagel|ghkox|jls|4.9,4.1,536,147,145,2.5,24,0,81,0.4
 mun|Gyro|184|11.2|18.8|6.8|1|220|burrito||220|gyro|glox|h|1.7,2.5,323,205,46,1.5,18,3.5,9,0.9
-mun|Burrito de frijol con queso|196|8.1|29.5|5.2|4.9|220|burrito||200|burrito|glx|s|1.7,2.1,449,244,103,2.4,40,0.2,10,0.1
-mun|Burrito de pollo con queso|244|13.7|28.3|8.1|2|220|burrito||220|burrito|glox|s|2.2,3.1,456,162,118,2.3,22,0,13,0.1
-mun|Burrito de huevo con jamón|242|11.3|19.1|13.2|1.3|220|burrito||180|burrito|ghkox|ls|1.7,4.3,508,136,141,2.2,16,0,105,0.5
-mun|Chimichanga de carne|324|12.1|25.8|18.8|1.8|220|burrito||200|chimichanga|gox|ls|2,5.1,413,150,110,2.5,18,0,10,0.7
-mun|Tazón de burrito con pollo|145|13|10.6|5.4|1|220|p-arrozfrito|400|||ox|l|0.2,2.3,311,196,68,0.9,23,0.2,21,0.2
-mun|Nachos con queso|266|4.5|27.8|15.7|2|220|totopos|180|||lx|gs|0.5,3,547,79,83,0.9,32,0,13,0.1
-mun|Nachos con carne y frijoles|220|9.3|18.3|12.5|2|220|totopos|250|||lox|gs|0.4,3.1,424,188,56,1.4,30,0.2,7,0.6
-mun|Nachos con pollo|242|11.2|19.9|13.3|1.4|220|totopos|230|||lox|gs|0.3,2.7,430,143,61,0.9,31,0,12,0.1
+rap|Burrito de frijol con queso|196|8.1|29.5|5.2|4.9|220|burrito||200|burrito|glx|s|1.7,2.1,449,244,103,2.4,40,0.2,10,0.1
+rap|Burrito de pollo con queso|244|13.7|28.3|8.1|2|220|burrito||220|burrito|glox|s|2.2,3.1,456,162,118,2.3,22,0,13,0.1
+rap|Burrito de huevo con jamón|242|11.3|19.1|13.2|1.3|220|burrito||180|burrito|ghkox|ls|1.7,4.3,508,136,141,2.2,16,0,105,0.5
+rap|Chimichanga de carne|324|12.1|25.8|18.8|1.8|220|burrito||200|chimichanga|gox|ls|2,5.1,413,150,110,2.5,18,0,10,0.7
+rap|Tazón de burrito con pollo|145|13|10.6|5.4|1|220|p-arrozfrito|400|||ox|l|0.2,2.3,311,196,68,0.9,23,0.2,21,0.2
+rap|Nachos con queso|266|4.5|27.8|15.7|2|220|totopos|180|||lx|gs|0.5,3,547,79,83,0.9,32,0,13,0.1
+rap|Nachos con carne y frijoles|220|9.3|18.3|12.5|2|220|totopos|250|||lox|gs|0.4,3.1,424,188,56,1.4,30,0.2,7,0.6
+rap|Nachos con pollo|242|11.2|19.9|13.3|1.4|220|totopos|230|||lox|gs|0.3,2.7,430,143,61,0.9,31,0,12,0.1
 mun|Lasaña de carne|206|13.6|13.1|10.9|1.1|220|p-bolonesa|250|||glox|h|1.5,5.6,416,168,272,0.9,22,3,90,0.6
 mun|Lasaña de pollo|205|13.7|14|10.4|1|220|p-bolonesa|250|||glox|h|2.2,5.2,387,198,266,0.8,25,0.7,94,0.5
 mun|Lasaña de verduras|188|11.2|14.5|9.4|1.2|220|p-bolonesa|250|||glx|h|2.4,4.9,384,206,268,0.8,26,3.5,102,0.3
@@ -813,20 +813,20 @@ mun|Ravioles de queso con salsa de tomate|98|4|15.2|2.3|1.2|220|p-bolonesa|250||
 mun|Ravioles de carne con crema|176|10.2|13.7|8.8|0.4|220|p-pastacrema|250|||glox|h|1.6,2.9,576,155,60,1.6,14,0.1,69,0.8
 mun|Tortellini de queso con crema|153|5.8|16.7|7|0.5|220|p-pastacrema|250|||glx|h|1.6,3.4,576,132,99,1.2,14,0.2,88,0.3
 mun|Ñoquis de papa|135|2.4|17.2|6.3|1|220|p-pastacrema|200|||gx|hl|1,3.4,279,139,22,0.8,12,1.9,62,0.1
-mun|Macarrones con queso|223|8.7|23.1|10.5|1.2|220|p-pastacrema|200|||glx|h|2.4,5.2,358,103,170,1.1,20,0,106,0.3
-mun|Ensalada fría de pasta con pollo|213|7.8|20.9|10.8|1.2|220|p-ensalada|200|||ghox|l|1.6,1.8,225,84,9,1,16,1.5,6,0.1
-mun|Ensalada fría de pasta con atún|200|6.7|20.9|9.9|1.2|220|p-ensalada|200|||ghpx|l|1.6,1.6,206,69,10,1.1,16,1.5,7,0.4
-mun|Ensalada fría de pasta con queso|246|6.9|21.8|14.4|1.3|220|p-ensalada|200|||ghlx||1.7,4.1,262,53,98,0.9,16,1.6,45,0.1
+cas|Macarrones con queso|223|8.7|23.1|10.5|1.2|170|p-pastacrema|200|||glx|h|2.4,5.2,358,103,170,1.1,20,0,106,0.3
+cas|Ensalada fría de pasta con pollo|213|7.8|20.9|10.8|1.2|170|p-ensalada|200|||ghox|l|1.6,1.8,225,84,9,1,16,1.5,6,0.1
+cas|Ensalada fría de pasta con atún|200|6.7|20.9|9.9|1.2|170|p-ensalada|200|||ghpx|l|1.6,1.6,206,69,10,1.1,16,1.5,7,0.4
+cas|Ensalada fría de pasta con queso|246|6.9|21.8|14.4|1.3|170|p-ensalada|200|||ghlx||1.7,4.1,262,53,98,0.9,16,1.6,45,0.1
 mun|Pollo a la parmesana|174|16.3|8.3|8.3|0.8|220|milanesa|220|||ghlox|s|1.7,2.6,414,228,117,1,21,2,50,0.2
 mun|Berenjena a la parmesana|155|7|9|10.5|1.9|220|p-bolonesa|250|||ghlx||3,3.6,351,225,180,0.7,18,2.6,53,0.4
-mun|Pan con ajo|349|8.3|41.6|16.6|2.5|220|pantostado||35|rebanada|gx|ls|3.7,5.3,620,103,27,3,23,0.2,13,0.1
+cas|Pan con ajo|349|8.3|41.6|16.6|2.5|170|pantostado||35|rebanada|gx|ls|3.7,5.3,620,103,27,3,23,0.2,13,0.1
 mun|Paella de mariscos|143|8|16.4|4.8|0.7|220|p-arrozfrito|350|||mpx||0.9,1,609,112,18,1.2,14,10.6,25,1.2
 mun|Paella mixta|169|9.5|15.8|7.2|0.6|220|p-arrozfrito|350|||mox|p|0.7,1.9,737,126,19,1.3,15,3,16,1.3
 mun|Gazpacho|26|0.8|4.5|0.6|1|220|salsaroja|300|||x|g|2.8,0.1,208,206,11,0.2,10,36,33,0
-mun|Croqueta de jamón|273|18|2.6|20.7|0.2|220|nuggets||35|croqueta|gkox|hl|0.5,4.5,1176,322,17,1.3,19,0.3,20,0.6
-mun|Croqueta de pollo|262|20.8|2.6|18.8|0.2|220|nuggets||60|croqueta|gox|hl|0.5,3.4,575,228,22,0.9,20,0.3,25,0.4
-mun|Croqueta de atún|206|15.3|2.7|14.9|0.2|220|p-tortitas||70|croqueta|ghpx|ls|0.5,2.4,372,155,25,1.5,19,0.3,30,1.8
-mun|Croqueta de salmón|285|16.1|4.5|22.1|0.3|220|p-tortitas||70|croqueta|ghpx|ls|0.7,4,404,282,23,0.7,22,1.9,51,2.2
+cas|Croqueta de jamón|273|18|2.6|20.7|0.2|170|nuggets||35|croqueta|gkox|hl|0.5,4.5,1176,322,17,1.3,19,0.3,20,0.6
+cas|Croqueta de pollo|262|20.8|2.6|18.8|0.2|170|nuggets||60|croqueta|gox|hl|0.5,3.4,575,228,22,0.9,20,0.3,25,0.4
+cas|Croqueta de atún|206|15.3|2.7|14.9|0.2|170|p-tortitas||70|croqueta|ghpx|ls|0.5,2.4,372,155,25,1.5,19,0.3,30,1.8
+cas|Croqueta de salmón|285|16.1|4.5|22.1|0.3|170|p-tortitas||70|croqueta|ghpx|ls|0.7,4,404,282,23,0.7,22,1.9,51,2.2
 mun|Crepa sola|224|8.9|22|11.3|0.6|220|hotcakes||55|crepa|ghlx||4.5,3.4,278,169,95,1.9,17,0,98,0.6
 mun|Crepa con chocolate|170|4.9|22.9|6.5|0.2|220|hotcakes||110|crepa|ghlx|ns|12.2,1.8,219,178,69,1.5,18,0.2,66,0.3
 mun|Crepa con fruta|188|4.6|26.6|7.1|1.2|220|hotcakes||110|crepa|ghlx||16,1.8,176,117,51,1,11,3.2,94,0.3
@@ -836,25 +836,25 @@ mun|Sopa de cebolla con pan y queso|108|5.5|11.8|4.5|1.1|220|p-sopatortilla|300|
 mun|Pollo cordon bleu|210|22.6|9.3|9.2|0.6|220|milanesa||200|pieza|ghklox|s|0.6,3.3,589,255,97,1.1,25,1.8,52,0.4
 mun|Ratatouille|67|1.1|5.8|4.7|1.9|220|p-guisorojo|200|||x||3.4,0.8,151,219,21,0.4,14,18.7,20,0
 mun|Stroganoff de res con pasta|129|7.8|9|6.8|0.7|220|p-pastacrema|300|||glox|h|1,2.4,316,151,30,0.9,14,0.4,23,0.3
-mun|Pollo con crema|157|19.8|2.8|7.5|0|220|p-curry|220|||lox|g|1.4,2.5,510,241,46,0.6,20,0,47,0.4
-mun|Pollo en salsa de champiñones|136|19.3|1.8|5.7|0.1|220|p-curry|220|||lox|g|0.6,1.4,521,223,25,0.6,18,0,12,0.3
-mun|Pay de pollo|255|9.2|24|13.5|2|220|pizza||220|pieza|glox|hs|3.3,4.6,375,171,39,1.4,18,1.5,123,0.1
-mun|Chili con carne y frijoles|118|9.8|10.3|4.3|3|220|p-picadillo|250|||ox|g|1.5,1.6,340,285,21,1.9,25,6.3,12,0.6
-mun|Pimiento relleno de carne y arroz|178|7.8|9.9|11.7|0.7|220|chilerelleno||170|pieza|ox|ghl|2.2,3.5,320,174,68,0.9,14,35,46,0.5
-mun|Carne con papas|133|7.9|14.5|4.9|1.3|220|p-picadillo|250|||ox|g|0.7,1.1,305,293,8,0.8,19,5.4,0,0.4
-mun|Pastel de carne|172|18.8|8.1|7.3|0.6|220|bistec||110|rebanada|ghox|l|2.1,1.9,446,246,70,1.5,25,3.5,32,0.8
-mun|Cerdo en salsa BBQ|168|13.2|18.7|4.4|1.2|220|deshebrado|140|||kox|gs|15.2,1.4,666,305,44,1.2,22,0.2,13,0.4
+cas|Pollo con crema|157|19.8|2.8|7.5|0|170|p-curry|220|||lox|g|1.4,2.5,510,241,46,0.6,20,0,47,0.4
+cas|Pollo en salsa de champiñones|136|19.3|1.8|5.7|0.1|170|p-curry|220|||lox|g|0.6,1.4,521,223,25,0.6,18,0,12,0.3
+cas|Pay de pollo|255|9.2|24|13.5|2|170|pizza||220|pieza|glox|hs|3.3,4.6,375,171,39,1.4,18,1.5,123,0.1
+cas|Chili con carne y frijoles|118|9.8|10.3|4.3|3|170|p-picadillo|250|||ox|g|1.5,1.6,340,285,21,1.9,25,6.3,12,0.6
+cas|Pimiento relleno de carne y arroz|178|7.8|9.9|11.7|0.7|170|chilerelleno||170|pieza|ox|ghl|2.2,3.5,320,174,68,0.9,14,35,46,0.5
+cas|Carne con papas|133|7.9|14.5|4.9|1.3|170|p-picadillo|250|||ox|g|0.7,1.1,305,293,8,0.8,19,5.4,0,0.4
+cas|Pastel de carne|172|18.8|8.1|7.3|0.6|170|bistec||110|rebanada|ghox|l|2.1,1.9,446,246,70,1.5,25,3.5,32,0.8
+cas|Cerdo en salsa BBQ|168|13.2|18.7|4.4|1.2|170|deshebrado|140|||kox|gs|15.2,1.4,666,305,44,1.2,22,0.2,13,0.4
 mun|Huevos benedictinos|288|13.8|8.5|22.1|0.6|220|p-rancheros|250|||ghklox|s|1.2,10.3,468,325,58,1.6,15,1.4,232,0.5
-mun|Huevo relleno|198|11.5|1.1|15.9|0|220|huevo||31|mitad|hx|s|1.1,3.9,430,116,46,1.1,9,0,137,1
-mun|Ensalada de huevo con mayonesa|257|10.3|1|23.1|0|220|huevo|120|||hx|s|1,4.9,378,105,42,1,8,0,122,0.9
-mun|Ensalada de atún con mayonesa|194|10.1|2.9|15.8|0.4|220|atun|120|||hpx|s|2.1,2.5,418,155,21,0.9,15,0.7,20,1.3
-mun|Ensalada de camarón con mayonesa|196|10.7|1.3|16.2|0.4|220|camaron|150|||hmx|s|0.6,2.5,703,110,86,1.1,20,5,8,0.4
-mun|Ensalada de cangrejo o surimi|197|4.1|8.7|16.3|0.6|220|surimi|150|||ghmpx|s|3.6,2.6,530,116,19,0.2,24,3.1,9,0.3
-mun|Ensalada de papa con huevo|157|2|16.2|9.4|1.3|220|p-ensalada|180|||hx|s|5,1.4,329,242,15,0.5,15,0.8,19,0.1
-mun|Ensalada de col con aderezo|159|0.9|12.4|11.8|1.9|220|p-ensalada|120|||hx|s|9.5,1.9,221,153,34,0.3,10,13.7,54,0
+cas|Huevo relleno|198|11.5|1.1|15.9|0|170|huevo||31|mitad|hx|s|1.1,3.9,430,116,46,1.1,9,0,137,1
+cas|Ensalada de huevo con mayonesa|257|10.3|1|23.1|0|170|huevo|120|||hx|s|1,4.9,378,105,42,1,8,0,122,0.9
+cas|Ensalada de atún con mayonesa|194|10.1|2.9|15.8|0.4|170|atun|120|||hpx|s|2.1,2.5,418,155,21,0.9,15,0.7,20,1.3
+cas|Ensalada de camarón con mayonesa|196|10.7|1.3|16.2|0.4|170|camaron|150|||hmx|s|0.6,2.5,703,110,86,1.1,20,5,8,0.4
+cas|Ensalada de cangrejo o surimi|197|4.1|8.7|16.3|0.6|170|surimi|150|||ghmpx|s|3.6,2.6,530,116,19,0.2,24,3.1,9,0.3
+cas|Ensalada de papa con huevo|157|2|16.2|9.4|1.3|170|p-ensalada|180|||hx|s|5,1.4,329,242,15,0.5,15,0.8,19,0.1
+cas|Ensalada de col con aderezo|159|0.9|12.4|11.8|1.9|170|p-ensalada|120|||hx|s|9.5,1.9,221,153,34,0.3,10,13.7,54,0
 mun|Ensalada griega sin aderezo|48|2.8|4.4|2.3|1.5|220|p-ensalada|250|||lx||1.4,0.9,246,228,57,0.9,13,5.5,240,0.1
 mun|Ensalada Cobb sin aderezo|93|11.3|2.7|4.3|1.2|220|p-ensalada|300|||hklox||1.1,1,159,281,25,0.5,18,9,82,0.2
-mun|Ensalada César sin aderezo|77|4|7.5|3.4|1.8|220|p-ensalada|150|||glx|p|1.2,1.7,238,250,108,0.4,15,4,398,0.1
+cas|Ensalada César sin aderezo|77|4|7.5|3.4|1.8|170|p-ensalada|150|||glx|p|1.2,1.7,238,250,108,0.4,15,4,398,0.1
 mun|Tabulé|127|1.6|9.7|9.7|1.8|220|p-ensalada|150|||gx||1.3,1.5,495,154,20,0.7,22,15.8,33,0
 mun|Falafel|333|13.3|31.8|17.8|0|220|p-tortitas||17|pieza|x|gj|,2.4,294,585,54,3.4,82,1.6,1,0
 mun|Hojas de parra rellenas de arroz|168|2.3|13.9|12|3.1|220|p-guisoverde||25|pieza|x||2.8,1.9,166,152,89,1.2,26,5.6,241,0
@@ -866,19 +866,19 @@ mun|Curry de lentejas|111|3.7|12.3|5.7|3.4|220|p-lentejas|250|||x|l|3.2,1.3,383,
 mun|Curry de verduras|86|1.6|8.8|5.3|1.8|220|p-curry|250|||x|l|3.2,1.3,388,286,21,0.7,16,12.3,66,0
 mun|Espinacas con queso estilo indio|101|5.4|4.3|7|0.9|220|p-guisoverde|250|||lx||1.9,1.8,242,244,60,0.6,38,9.2,123,0.1
 mun|Biryani de pollo|104|7.2|13.6|2.4|1.1|220|p-arrozfrito|300|||ox|ln|1.9,0.9,161,256,34,0.8,19,6.2,19,0.1
-mun|Pan naan|311|11.1|50.2|7.3|5.2|220|pita||90|pieza|glx|h|3.7,3.2,508,201,64,1.9,74,0,2,0
+pan|Pan naan|311|11.1|50.2|7.3|5.2|110|pita||90|pieza|gl|h|3.7,3.2,508,201,64,1.9,74,0,2,0
 mun|Arroz frito con pollo|173|7.3|27.6|3.7|0.9|220|p-arrozfrito|250|||hosx|g|0.5,0.7,359,100,12,0.5,12,3.2,20,0.1
 mun|Arroz frito con camarón|166|6.7|27.9|3|0.9|220|p-arrozfrito|250|||hmsx|g|0.5,0.5,324,84,23,0.4,14,3.2,32,0.2
 mun|Arroz frito con res|178|7.9|27.6|4.1|0.9|220|p-arrozfrito|250|||hosx|g|0.5,0.9,313,96,10,0.8,12,3.2,19,0.3
 mun|Arroz frito con cerdo|179|7.6|27.6|4.2|0.9|220|p-arrozfrito|250|||hkosx|g|0.5,0.9,316,122,12,0.6,13,3.3,19,0.1
 mun|Arroz frito con verduras|174|3.8|32.5|3.2|1.1|220|p-arrozfrito|250|||hsx|g|0.6,0.5,361,69,11,0.5,10,3.8,22,0
-mun|Chow mein de pollo|85|6.8|8.3|2.8|1|220|p-fajitasp|300|||gosx|hm|1.7,0.5,311,124,21,0.7,11,2,19,0.1
-mun|Chow mein de res|129|10.8|11.2|4.9|1.5|220|p-fajitas|300|||gosx|hm|1.6,1.5,328,204,19,1.9,12,4.2,9,0.6
-mun|Chow mein de camarón|117|9.1|11.4|4|1.5|220|p-fajitasp|300|||gmsx|h|1.5,1.1,335,142,42,1.1,19,4.1,35,0.5
-mun|Fideos lo mein con pollo|130|9.2|16.2|3.2|1|220|p-fajitasp|300|||gosx|hm|2.1,0.7,413,140,20,1,16,1.4,9,0.1
-mun|Fideos lo mein con verduras|121|4.8|20.2|2.4|1.3|220|p-fajitasp|300|||gsx|hm|2.6,0.5,430,105,21,1.1,14,1.7,9,0
-mun|Pad thai con pollo|154|8.1|14.4|7.5|1.2|220|p-fajitasp|300|||chopsx|gm|4.1,1.3,384,152,21,0.7,25,4.8,18,0.1
-mun|Pad thai con mariscos|147|6.8|15.1|6.8|1.2|220|p-fajitasp|300|||chmpsx|g|4.2,1.1,349,130,33,0.6,27,4.9,31,0.3
+mun|Chow mein de pollo|85|6.8|8.3|2.8|1|220|fideo|300|||gosx|hm|1.7,0.5,311,124,21,0.7,11,2,19,0.1
+mun|Chow mein de res|129|10.8|11.2|4.9|1.5|220|fideo|300|||gosx|hm|1.6,1.5,328,204,19,1.9,12,4.2,9,0.6
+mun|Chow mein de camarón|117|9.1|11.4|4|1.5|220|fideo|300|||gmsx|h|1.5,1.1,335,142,42,1.1,19,4.1,35,0.5
+mun|Fideos lo mein con pollo|130|9.2|16.2|3.2|1|220|fideo|300|||gosx|hm|2.1,0.7,413,140,20,1,16,1.4,9,0.1
+mun|Fideos lo mein con verduras|121|4.8|20.2|2.4|1.3|220|fideo|300|||gsx|hm|2.6,0.5,430,105,21,1.1,14,1.7,9,0
+mun|Pad thai con pollo|154|8.1|14.4|7.5|1.2|220|fideo|300|||chopsx|gm|4.1,1.3,384,152,21,0.7,25,4.8,18,0.1
+mun|Pad thai con mariscos|147|6.8|15.1|6.8|1.2|220|fideo|300|||chmpsx|g|4.2,1.1,349,130,33,0.6,27,4.9,31,0.3
 mun|Pollo a la naranja|262|14.5|22.5|12.7|0.8|220|p-fajitasp|200|||gosx|hj|13.6,2.4,553,209,14,0.9,20,0.9,75,0.2
 mun|Pollo agridulce|250|10.1|23.9|12.7|1|220|p-fajitasp|200|||gosx|hj|11.5,1.9,246,158,45,2.1,15,2.4,18,0.1
 mun|Pollo kung pao|129|9.8|6.9|7|1.5|220|p-fajitasp|250|||cosx|ghmn|3,1.4,402,218,20,0.8,24,7.1,65,0.1
@@ -912,21 +912,21 @@ mun|Tempura de verduras|239|3.8|20.5|15.8|1.6|220|p-tortitas|150|||gx|hs|1.5,2.3
 mun|Ramen con cerdo y huevo|127|7.1|14|4.6|0.9|220|p-sopafideo|550|||ghkosx|jmp|0.4,1.1,333,96,18,1,14,2.8,31,0.3
 mun|Ramen con pollo|126|7|15.4|3.9|1|220|p-sopafideo|550|||gosx|hjmp|0.4,0.7,354,91,14,0.8,15,3.1,15,0.1
 mun|Ramen vegetariano|108|4|15.6|3.3|1.1|220|p-sopafideo|550|||gsx|hjmp|0.5,0.5,344,64,29,0.9,15,3.1,13,0
-mun|Sopa instantánea de vaso|66|1.5|9|2.6|0.4|220|p-sopafideo|360|||gosx|hlmp|0.3,1.2,282,27,6,0.6,5,0,0,0
+rap|Sopa instantánea de vaso|66|1.5|9|2.6|0.4|220|p-sopafideo|360|||gosx|hlmp|0.3,1.2,282,27,6,0.6,5,0,0,0
 mun|Sopa miso con tofu|24|2.2|2.3|0.9|0.6|220|caldo|250|||sx|gmp|0.8,0.2,467,77,25,0.5,8,1.9,5,0
 mun|Sopa wonton|33|2.4|3|1.3|0.3|220|caldo|350|||gkosx|hm|0.7,0.4,370,86,10,0.2,6,1.7,1,0.1
 mun|Pho de res|77|5.8|5.6|3.3|0.4|220|p-sopafideo|550|||ox|mps|0.5,1.3,365,78,9,0.6,7,1,1,0.5
 mun|Bibimbap|76|5.5|8.1|2.4|1.1|220|p-arrozfrito|400|||hjosx|g|1.5,0.5,435,244,25,0.9,28,10.5,113,0.3
 mun|Tteokbokki|131|4.1|19.6|4.1|0.8|220|p-guisorojo|250|||x|gmps|1.5,0.9,198,104,19,0.4,14,4.7,25,0.2
-mun|Sopa de pollo con fideo|53|3.8|6.2|1.4|0.7|220|p-sopafideo|350|||gox|h|0.8,0.3,248,108,10,0.4,11,3.7,29,0
+cas|Sopa de pollo con fideo|53|3.8|6.2|1.4|0.7|170|p-sopafideo|350|||gox|h|0.8,0.3,248,108,10,0.4,11,3.7,29,0
 mun|Sopa minestrone|40|1.7|7.3|0.5|1.5|220|p-lentejas|350|||x|gl|1,0.1,241,147,13,0.5,13,5.9,31,0
-mun|Crema de brócoli con queso|82|4.3|6.1|4.5|1.3|220|p-crema|300|||lx|g|1,2.3,329,161,108,0.5,14,33,62,0.1
-mun|Crema de champiñones|74|2.1|5.7|4.8|1.2|220|p-crema|300|||lx|g|1.7,2.5,242,222,15,0.3,8,1.5,60,0
-mun|Crema de papa|90|1.5|10.5|4.7|1.2|220|p-crema|300|||lx|g|1,2.5,240,227,15,0.3,13,7.1,60,0
-mun|Crema de calabaza|72|1.1|6.9|4.7|1.5|220|p-crema|300|||lx|g|2.1,2.5,241,120,23,0.7,12,2.3,368,0
-mun|Crema de tomate|70|1.2|6.4|4.7|1|220|p-crema|300|||lx|g|2.4,2.5,246,184,19,0.6,10,6,75,0
-mun|Crema de pollo|91|4|6.8|5.4|0.9|220|p-crema|300|||lox|g|1.5,2.7,251,167,18,0.4,13,6.9,72,0
-mun|Crema de almejas|93|3.1|9.3|4.8|1|220|p-crema|300|||lmx|gp|0.9,2.5,247,185,19,0.5,13,5.5,70,1.3
+cas|Crema de brócoli con queso|82|4.3|6.1|4.5|1.3|170|p-crema|300|||lx|g|1,2.3,329,161,108,0.5,14,33,62,0.1
+cas|Crema de champiñones|74|2.1|5.7|4.8|1.2|170|p-crema|300|||lx|g|1.7,2.5,242,222,15,0.3,8,1.5,60,0
+cas|Crema de papa|90|1.5|10.5|4.7|1.2|170|p-crema|300|||lx|g|1,2.5,240,227,15,0.3,13,7.1,60,0
+cas|Crema de calabaza|72|1.1|6.9|4.7|1.5|170|p-crema|300|||lx|g|2.1,2.5,241,120,23,0.7,12,2.3,368,0
+cas|Crema de tomate|70|1.2|6.4|4.7|1|170|salsaroja|300|||lx|g|2.4,2.5,246,184,19,0.6,10,6,75,0
+cas|Crema de pollo|91|4|6.8|5.4|0.9|170|p-crema|300|||lox|g|1.5,2.7,251,167,18,0.4,13,6.9,72,0
+cas|Crema de almejas|93|3.1|9.3|4.8|1|170|p-crema|300|||lmx|gp|0.9,2.5,247,185,19,0.5,13,5.5,70,1.3
 mun|Pupusa de queso|256|11.7|22.4|13.3|2.9|220|tlacoyo||110|pupusa|lx||1.2,6.5,400,120,325,0.6,36,0,89,0.5
 mun|Pupusa revuelta|230|8.6|27.3|9.7|4.2|220|tlacoyo||120|pupusa|kox|l|1.4,2.7,366,280,50,1.2,46,0.1,10,0.3
 pos|Waffle|373|8.7|41.5|18.8|2.5|200|hotcakes||75|waffle|ghlx|s|8.3,4.2,597,205,242,1.7,23,0,90,0.5
@@ -1186,6 +1186,192 @@ mex|Arroz rojo de restaurante|185|3.3|31.2|5.3|1.2|180|arrozrojo|150|||x||1.3,1,
 mex|Camarones empanizados|308|7.8|28|18.9|0.7|180|nuggets|150|||gmx|hlp|0.1,3.8,897,82,29,0.9,16,0,32,0.5
 hue|Huevo estrellado|192|11.6|0.9|15.8|0|60|huevo||46|huevo|dhx||0.2,3.9,228,123,45,1.6,10,0,168,0.8
 hue|Huevo revuelto con aceite|192|11.6|0.9|15.8|0|60|p-revuelto|110|||dhx||0.2,3.9,228,123,45,1.6,10,0,168,0.8
+cer|Fideos de arroz cocidos|107|1.8|23.9|0.2|1|70|fideo|150|||x||0,0,250,4,4,0.1,3,0,0,0|0.4
+cer|Fideos soba cocidos|99|5.1|21.4|0.1|0|160|pastaintegral|150|||gx||,0,60,35,4,0.5,9,0,0,0|0.4
+cer|Fideos de huevo cocidos|138|4.5|25.2|2.1|1.2|60|fideo|150|||ghx||0.4,0.4,5,38,12,1.5,21,0,6,0.1|0.45
+cer|Cebada perla cocida|123|2.3|28.2|0.4|3.8|60|bulgur|150|||gx||0.3,0.1,3,93,11,1.3,22,0,0,0|0.35
+cer|Mijo cocido|119|3.5|23.7|1|1.3|70|cuscus|150|||x||0.1,0.2,2,62,3,0.6,44,0,0,0|0.35
+cer|Arroz salvaje cocido|101|4|21.3|0.3|1.8|200|arrozintegral|150|||x||0.7,0,3,101,3,0.6,32,0,0,0|0.35
+leg|Chícharo partido cocido|117|8.3|21|0.4|8.2|45|chicharo|150|||x||2.9,0.1,233,360,14,1.3,36,0.4,0,0|0.4
+pan|Baguette|272|10.8|51.9|2.4|2.2|80|bolillo||60|trozo|gx|ls|4.6,0.5,602,117,52,3.9,32,0,0,0
+pan|Pan de centeno|259|8.5|48.3|3.3|5.8|110|panintegral||32|rebanada|gx|ls|3.9,0.6,570,166,73,2.8,40,0.4,0,0
+pan|Pan de masa madre|272|10.8|51.9|2.4|2.2|130|panblanco||45|rebanada|gx||4.6,0.5,602,117,52,3.9,32,0,0,0
+pan|Focaccia|249|8.8|35.8|7.9|1.8|150|pita||60|pieza|gx|l|1.8,0.9,561,114,35,3.2,20,0,0,0
+pan|Muffin inglés|227|8.9|44.2|1.7|3.5|110|panhamburguesa||58|pieza|gx|ls|3.5,0.7,425,109,163,4,24,1.8,0,0
+res|Molida de cordero cocida|281|24.6|0|19.5|0|280|molidares|120|||x||0,8.1,388,336,22,1.8,24,0,0,2.6|1.4
+res|Chuleta de cordero cocida|264|27.4|0|16.3|0|380|chuleta|120|||x||0,6.6,387,349,20,1.9,26,0,0,2.5|1.6
+res|Ternera cocida|158|29.5|0.1|4.4|0|400|bistec|120|||x||0,1.7,391,237,13,0.8,33,0,0,2.9|1.4
+res|Conejo cocido|173|33|0|3.5|0|260|pierna|120|||x||0,1.1,45,343,18,4.8,31,0,0,6.5|1.6
+res|Salchicha italiana cocida|317|18.2|2.2|26.2|0|220|chorizo||75|pieza|kx|gl|1.5,9.2,766,310,12,1.3,19,0,22,1.1|1.3
+res|Salchicha bratwurst cocida|333|13.7|2.9|29.2|0|240|salchicha||85|pieza|kx|gl|0,10,846,348,28,0.5,21,0,2,0.7|1.2
+res|Pepperoni|504|19.3|1.2|46.3|0|280|salami|30|||kx|gls|0,17.7,1582,274,19,1.3,18,0,0,1.3
+res|Jamón serrano|195|27.8|0.3|8.3|0|600|jamon||15|rebanada|kx||0,2.8,2695,510,10,1.1,25,0,0,0.9
+res|Pastrami|147|21.8|0.4|5.8|0|380|cecina|60|||x|gs|0.1,2.7,1078,210,10,2.2,17,0.3,2,1.9
+ave|Pato cocido sin piel|200|23.4|0|11.2|0|350|muslo|120|||x||0,3.9,227,251,12,2.7,20,0,23,0.4|1.7
+mar|Bacalao cocido|105|22.8|0|0.9|0|350|blanco|120|||px||0,0.2,78,244,14,0.5,42,1,14,1.1|1.3
+mar|Mejillones cocidos|172|23.8|7.4|4.5|0|160|ostion|100|||mx||,0.8,369,268,33,6.7,37,13.6,91,24|2.8
+mar|Almejas cocidas|109|18.6|4.5|1.2|0|150|ostion|100|||mx||0,0.2,71,58,49,2,24,0,108,12.1|3
+mar|Callo de hacha cocido|87|15.2|4|0.6|0|500|calamar|100|||mx||0,0.2,301,259,8,0.5,28,0,1,1.5|1.4
+mar|Anchoas|210|28.9|0|9.7|0|700|sardina|15|||pxy||0,2.2,3668,544,232,4.6,69,0,12,0.9
+mar|Salmón ahumado|117|18.3|0|4.3|0|900|salmon|60|||px||0,0.9,672,175,11,0.8,18,0,26,3.3
+ver|Germen de soya|30|3|5.9|0.2|1.8|50|germen|80|||x|s|4.1,0,6,149,13,0.9,21,13.2,1,0
+ver|Bok choy|20|1|3.5|0.2|1.3|70|acelga|100|||x||,,14.3,228,62,0.4,13.6,30,,|1.2
+ver|Chícharo chino|42|2.8|7.6|0.2|2.6|90|ejote|80|||x||4,0,4,200,43,2.1,24,60,54,0|1.1
+ver|Nabo|28|0.9|6.4|0.1|1.8|35|rabano|100|||x||3.8,0,67,191,30,0.3,11,21,0,0|1.2
+ver|Hinojo|31|1.2|7.3|0.2|3.1|90|poro|80|||x||3.9,0.1,52,414,49,0.7,17,12,48,0|1.4
+ver|Endivia|17|1.3|3.4|0.2|3.1|120|lechuga|60|||x||0.2,0,22,314,52,0.8,15,6.5,108,0|1.2
+ver|Berros|11|2.3|1.3|0.1|0.5|90|arugula|40|||x||0.2,0,41,330,120,0.2,21,43,160,0|1.2
+ver|Radicchio|23|1.4|4.5|0.3|0.9|140|colmorada|50|||x||0.6,0.1,22,302,19,0.6,13,8,1,0|1.2
+ver|Kimchi|15|1.1|2.4|0.5|1.6|180|col|60|||x|mps|1.1,0.1,498,151,33,2.5,14,0,5,0
+ver|Chucrut|40|0.9|4.2|2.5|2.8|110|col|60|||x||1.7,1.1,659,165,30,1.4,13,12.8,26,0|1.2
+ver|Jitomate deshidratado|258|14.1|55.8|3|12.3|400|jitomate|15|||x||38,0.4,107,3427,110,9.1,194,39,44,0
+ver|Alga nori|298|31.8|52.4|4|5.6|1800|espinaca|3|||x|mp|3,1.4,575,1244,372,25,482,5,14,0
+ver|Albahaca fresca|22|3.2|2.7|0.6|1.6|250|espinaca|5|||xy||0.3,0,4,295,177,3.2,64,18,264,0|1.3
+fru|Caqui|70|0.6|18.6|0.2|3.6|90|mandarina||168|pieza|x||12.5,0,1,161,8,0.1,9,7.5,81,0|1.2
+fru|Clementina|53|0.8|13.3|0.3|1.8|45|mandarina||74|pieza|dx||10.6,0,2,166,37,0.1,12,27,34,0|1.35
+fru|Grosella|56|1.4|13.8|0.2|4.3|300|cereza|100|||x||7.4,0,1,275,33,1,13,41,2,0|1.05
+gra|Aceite de ajonjolí|884|0|0|100|0|300|aceitevegetal||13.5|cucharada|jxy||0,14.2,0,0,0,0,0,0,0,0
+gra|Nuez de macadamia|716|7.8|12.8|76.1|8|700|avellana|28|||nx|c|4.1,11.9,353,363,70,2.6,118,0.7,0,0
+gra|Piñones|673|13.7|13.1|68.4|3.7|900|pistache|15|||nx|c|3.6,4.9,2,597,16,5.5,251,0.8,1,0
+gra|Tahini|697|19.7|14.2|62.4|8.4|280|hummus||15|cucharada|jx||0.5,9,64,408,116,7,357,0,3,0
+gra|Aceituna negra|116|0.8|6|10.9|1.6|130|aceituna|30|||x||0,2.3,735,8,88,6.3,4,0.9,17,0|1.3
+ext|Miso|198|12.8|25.4|6|5.4|250|molepasta||17|cucharada|sx|g|6.2,1,3728,210,57,2.5,48,0,4,0.1
+ext|Salsa hoisin|220|3.3|44.1|3.4|2.8|180|bbq||16|cucharada|gsx|j|27,0.6,1615,119,32,1,24,0.4,0,0
+ext|Salsa de ostión|51|1.4|10.9|0.3|0.3|150|salsasoya||18|cucharada|gmsx||0,0,2733,54,32,0.2,4,0.1,0,0.4
+ext|Salsa de pescado|35|5.1|3.6|0|0|150|salsasoya||18|cucharada|px||3.6,0,7851,288,43,0.8,175,0.5,4,0.5
+ext|Salsa teriyaki|89|5.9|15.6|0|0.1|130|salsasoya||18|cucharada|gsx||14.1,0,3833,225,25,1.7,61,0,0,0
+ext|Salsa sriracha|93|1.9|19.2|0.9|2.2|180|picante||6.5|cucharadita|x||15.1,,2124,321,18,1.6,16,27,129,
+lac|Queso cheddar|409|23.3|2.4|34|0|260|amarillo||28|rebanada|lx||0.3,19.2,654,77,707,0.2,27,0,316,1.1
+lac|Queso gruyere|413|29.8|0.4|32.3|0|480|manchego||28|rebanada|lx||0.4,18.9,714,81,1011,0.2,36,0,271,1.6
+lac|Crema para batir|343|2|3.8|35.6|0|110|crema||15|cucharada|lx||2.9,20,21,97,61,0,6,0.6,327,0
+cas|Pollo guisado con verduras|84|9.2|6.3|2.3|1.3|170|caldo|350|||ox|g|1.6,0.6,309,251,14,0.5,18,7,132,0.1
+cas|Puré de papa con gravy|120|1.8|14.5|6.3|0.9|170|pure|220|||glx||1.7,2.9,373,261,22,0.2,17,7.7,56,0
+cas|Papas gratinadas|168|7.1|13.5|9.6|0.8|170|pure|200|||lx|g|2.1,5.2,322,251,191,0.3,22,6.3,100,0.2
+cas|Papas doradas en sartén|185|2|18.8|11.5|1.6|170|papa|150|||x||1.3,1.6,279,407,9,0.7,23,9.8,0,0
+cas|Bolitas de papa fritas|237|1.9|24.4|15.5|2.3|170|papasfritas|100|||x|gls|0.3,2.3,421,243,13,0.5,16,6.4,0,0
+cas|Arroz con chícharos|133|3.2|24|2.4|1.4|170|p-arrozfrito|180|||x||1.1,0.4,197,52,13,1.2,14,2.4,26,0
+cas|Arroz con elote|134|2.6|25.2|2.5|0.9|170|p-arrozfrito|180|||x||0.8,0.4,178,84,8,1,16,0.9,3,0
+cas|Arroz pilaf|137|3.3|24.1|3|0.4|170|arroz|180|||x|gls|0.5,0.4,414,56,29,0.7,11,1,1,0
+cas|Arroz con lentejas|150|5.5|21.4|4.8|4.1|170|p-lentejas|220|||x||1.3,0.7,189,207,17,2.2,23,1.3,1,0
+cas|Arroz con coco|267|3.6|26.6|17.2|1.9|170|arroz|150|||x||3.3,15.2,182,219,19,2.3,33,1.3,0,0
+cas|Frijoles dulces al horno|105|4.5|21.6|0.9|4.4|170|frijolbayo|150|||x||8.2,0.2,391,231,39,1.4,30,0,1,0
+cas|Ejotes gratinados|56|2|7.1|2.2|1.9|170|ejote|150|||glx|s|2,0.5,316,203,42,0.4,18,5.8,26,0
+cas|Brócoli con arroz y queso|107|4.1|15.1|3.6|1.9|170|brocoli|200|||glx|s|1.2,1.7,188,103,72,0.9,14,19.8,50,0.1
+cas|Calabacita gratinada|92|3.7|9.3|4.7|1.2|170|calabacita|180|||glx||2.8,2.4,172,249,82,0.8,23,13.9,36,0.1
+cas|Espinacas gratinadas|130|7.1|9.9|7.6|2.8|170|espinaca|180|||ghlx||1,3.9,311,247,235,1.7,62,1.1,427,0.2
+cas|Champiñones rellenos|288|10.7|27.7|15|3|170|champinon||24|pieza|glx|hs|4,4.1,638,434,147,1.8,27,4.4,112,0.3
+cas|Champiñones empanizados|222|4.6|21.9|12.9|1.6|170|champinon|100|||gx|hls|1.3,1.8,317,217,27,1.6,13,0.8,5,0.1
+cas|Coliflor empanizada|218|4|21.9|12.9|1.6|170|coliflor|120|||gx|hls|1.1,1.8,326,159,33,1.7,14,16.1,5,0
+cas|Berenjena empanizada|218|3.7|22.3|12.8|2|170|berenjena|120|||gx|hls|1.8,1.8,315,135,28,1.6,14,0.8,5,0
+cas|Ensalada de espinaca con huevo y tocino|84|7|2.1|5.1|1.2|170|p-ensalada|180|||hkox||0.5,1.5,220,480,60,1.2,71,19.1,236,0.3
+cas|Ensalada de zanahoria con pasas|212|1.3|17.6|15.7|2.6|170|zanahoria|120|||hx|s|12,2.5,189,283,30,0.4,13,6.1,521,0
+cas|Ensalada de pepino con aderezo|120|0.5|6.2|10|0.5|170|pepino|150|||x|l|4.8,1.3,207,123,13,0.1,8,2.4,3,0
+cas|Ensalada de pollo con huevo|228|13.8|2.7|18.1|0.4|170|p-ensalada|150|||hox|s|2,3.2,453,200,22,0.5,14,0.7,27,0.3
+cas|Bistec con salsa gravy|156|21.6|1.6|7.1|0|170|bistec|200|||gox|l|0.1,2.6,360,188,8,1.8,15,0,0,1.2
+cas|Bistec con champiñones|163|22|1.8|7.5|0.1|170|bistec|220|||lox|g|0.6,2.7,355,204,20,1.8,16,0,6,1.2
+cas|Cerdo con salsa de champiñones|167|20.6|1.8|8|0.1|170|lomo|220|||klox|g|0.6,2.8,351,324,28,0.8,21,0.4,8,0.5
+cas|Pescado en salsa de tomate|80|16.3|1.6|0.7|0.4|170|p-guisorojo|220|||px||1.1,0.1,350,259,14,0.6,34,2.7,16,0.7
+cas|Palitos de pescado|277|11|21.7|16.2|1.5|170|pescadoempanizado||28|palito|gpx|hls|1.6,3.7,402,185,16,0.8,25,0,4,1
+cas|Sopa de verduras|27|0.8|5.1|0.5|1|170|caldo|350|||x||1.3,0.1,243,154,12,0.2,11,8.9,36,0
+cas|Sopa de verduras con carne|44|3.4|4|1.6|0.8|170|caldo|350|||ox||1.1,0.5,249,152,12,0.3,11,6.8,33,0.1
+cas|Sopa de tomate|19|0.7|3.6|0.4|0.9|170|salsaroja|300|||x|gl|2,0.1,244,169,11,0.4,9,5.9,36,0
+cas|Sopa de lentejas|60|3.8|10.2|0.7|3.7|170|p-lentejas|350|||x||1.7,0.1,244,203,17,1.4,18,2,52,0
+cas|Sopa de frijol|67|3.8|11.6|0.8|4|170|p-lentejas|350|||x||1.1,0.1,244,197,20,0.9,31,1.4,52,0
+cas|Sopa de cebada|58|3.3|6.7|2.1|1.1|170|p-lentejas|350|||gox||0.8,0.7,247,117,11,0.5,11,3.7,27,0.2
+cas|Sopa de chícharo partido|61|3.6|10.6|0.7|3.8|170|p-crema|350|||x||2.2,0.1,244,200,15,0.6,18,1.6,52,0
+cas|Crema de verduras|78|1.4|7.8|4.7|1.1|170|p-crema|300|||lx|g|1.7,2.5,245,170,19,0.4,13,9,75,0
+cas|Quiche de queso|365|11.9|13.7|29.2|0.8|170|pizza||150|rebanada|ghlx||2.2,14.9,361,117,267,1,17,0.5,239,0.6
+mun|Pollo cacciatore|174|13.2|6.9|10.6|1.1|220|p-guisorojo|250|||ox||1.6,2.6,664,290,42,1,21,5.4,18,0.2
+mun|Pollo Kiev|280|21.3|5.5|19.2|0.1|220|milanesa||200|pieza|ghlox||0.1,7.4,644,257,43,0.7,24,0,83,0.3
+mun|Pollo fricasé|121|10.7|3.5|7.2|0.1|220|p-curry|250|||gox|l|0.3,2,418,119,9,0.6,10,0,3,0.1
+mun|Pollo tetrazzini|119|12|7|4.8|0.5|220|p-pastacrema|300|||glox||0.2,1.7,386,129,18,0.4,14,0,22,0.1
+mun|Res bourguignon|148|18.5|4.2|6|0.8|220|p-guisorojo|250|||ox|g|1.4,1.8,369,368,20,1.8,23,2,1,1.3
+mun|Lomo Wellington|368|19.2|10.3|27.4|0.4|220|bistec||200|rebanada|glox|hs|0.1,9.6,182,274,9,3.4,21,0.6,15,2.1
+mun|Ternera marsala|175|17.8|6.7|8.5|0.5|220|bistec|200|||gox|l|0.5,3.6,147,211,14,1.1,24,1.4,43,1.6
+mun|Ternera a la parmesana|204|15.3|8.3|11.9|0.8|220|milanesa|220|||ghlox||1.7,4.1,436,248,122,1.3,33,2,47,1
+mun|Escalopa de ternera|241|18.7|1.5|17.5|0.4|220|milanesa|180|||gox|hl|0.6,4.8,372,281,40,0.8,19,0.4,109,1
+mun|Curry de pescado|93|4.9|6.7|5.4|1.4|220|p-curry|250|||px|l|2.6,1.3,351,275,25,0.6,18,8.9,55,0.3
+mun|Curry de res con arroz|119|5.6|15.1|4.1|1|220|p-curry|350|||ox|l|1.6,1.1,314,187,16,1.2,15,5.4,28,0.3
+mun|Langosta termidor|251|10.6|4.7|21.2|0.1|220|p-curry|220|||glmx|p|2.5,11,388,191,106,0.5,22,0.8,168,1
+mun|Bouillabaisse|67|8.3|1.6|3.1|0.3|220|p-guisorojo|400|||mpx||0.7,0.4,225,157,17,0.5,14,2.8,19,1.9
+mun|Gumbo con arroz|89|8.2|6.6|3.4|0.9|220|p-guisorojo|350|||gmox|s|1.7,0.8,400,176,26,0.6,15,4.5,10,0.2
+mun|Jambalaya|161|13.8|8.7|8|0.7|220|p-arrozfrito|300|||ox|m|0.9,2.2,379,240,24,1.1,19,7.2,8,0.3
+mun|Camarones a la criolla con arroz|123|10.1|11.9|3.6|0.8|220|p-arrozfrito|300|||mx|g|1,0.7,436,114,77,1.6,22,7.4,35,0.3
+mun|Pastelitos de cangrejo|214|14.4|4.5|15|0.3|220|p-tortitas||60|pieza|ghmx|ps|0.7,2.5,430,212,79,0.8,29,2.5,21,2.4
+mun|Borscht|20|0.5|3.9|0.4|0.8|220|p-guisorojo|350|||x|l|2.2,0.1,245,98,11,0.2,9,3.5,25,0
+mun|Sopa italiana de albóndigas|66|3.6|7.4|2.4|0.9|220|caldo|350|||gox|hl|0.7,0.8,239,138,22,0.7,23,4.3,72,0.2
+mun|Sopa china de huevo|27|1.2|4.3|0.6|0.4|220|caldo|300|||hox|gs|0.1,0.2,370,22,7,0.3,2,6.5,20,0
+mun|Sopa agripicante|39|2.6|4.4|1.2|0.5|220|p-guisorojo|300|||hosx|gp|0.4,0.2,376,55,19,0.6,9,0,9,0.1
+mun|Sopa de algas|37|3.7|1.5|1.9|0.2|220|caldo|300|||x|jmps|0.5,0.7,324,83,20,0.6,11,1.9,10,0.3
+mun|Bisque de mariscos|75|2.3|5.9|4.8|0.9|220|salsaroja|300|||lmx|g|1.9,2.5,239,138,28,0.6,10,3.9,100,0.5
+mun|Congee con carne|58|4.3|7|1.3|0.1|220|p-crema|350|||ox|mps|0,0.4,246,55,7,0.5,7,0,1,0.2
+mun|Omelette chino foo yung|125|11.7|5.2|6.2|0.3|170|p-omelette|180|||hosx|gm|3.1,1.7,340,143,54,1,18,1.7,107,0.8
+mun|Cerdo moo shu|153|10.4|4|10.7|0.9|220|p-fajitas|220|||hkosx|gj|1.8,1.9,815,264,43,1.1,25,10,75,0.3
+mun|Pollo con almendras estilo chino|195|15.7|4.5|13.2|1.2|220|p-fajitasp|220|||nosx|g|1.4,1.9,330,243,36,0.8,37,11.8,19,0.2
+mun|Res estilo Szechuan|105|7.1|7.3|5.3|1.5|220|p-fajitas|220|||osx|gj|2.4,1,409,204,22,1.1,15,11.6,63,0.5
+mun|Ejotes estilo Szechuan|106|2.5|8.4|7|3|220|ejote|180|||sx|gj|2.2,1,226,309,48,0.8,32,10.3,34,0
+mun|Pato Pekín|154|5.3|6.5|11.8|0.3|220|pavo|150|||osx|g|4.4,3.1,287,107,9,0.8,9,12.2,17,0.1
+mun|Fideos chow fun con carne|102|7.1|11.5|2.7|0.9|220|fideo|300|||osx|gm|1.1,0.8,162,145,16,0.5,11,3.1,6,0.1
+mun|Adobo filipino con arroz|181|17.7|8.9|7.9|0.2|220|p-guisorojo|300|||osx|g|0,2.6,522,216,18,1.3,21,0,4,0.4
+mun|Idli|128|6.4|25|0.4|5.8|220|p-tortitas||39|pieza|x||1.9,0.1,252,233,10,0.9,25,0.2,0,0
+mun|Dosa|210|5.7|37|4.1|1.8|220|hotcakes||80|pieza|x|l|0.3,0.6,309,104,16,2.2,14,0.3,0,0
+mun|Dosa rellena|184|5.5|30.8|4.3|2.2|220|hotcakes||150|pieza|x|l|1.1,0.6,330,137,17,1.9,17,1.3,1,0
+mun|Pakora|125|4.9|16.2|4.8|3.2|220|p-tortitas|100|||x|l|3,0.6,380,214,19,1.1,22,3.5,3,0
+mun|Paratha|326|6.4|45.4|13.2|9.6|220|tortillaharina||80|pieza|gx|l|4.2,5.8,452,139,25,1.6,37,0,2,0
+mun|Chapati|299|7.9|46.1|9.2|9.7|220|tortillaharina||40|pieza|gx||2.9,3.3,298,196,36,2.2,56,0,0,0
+mun|Dal de lentejas|145|8.6|19.2|4.3|7.5|220|p-lentejas|200|||x|l|1.7,2.5,309,352,19,3.2,34,1.4,33,0
+mun|Garbanzos con espinaca estilo indio|89|4.1|8.8|4.3|3|220|p-guisoverde|250|||x|l|1.8,0.6,270,429,66,1.6,81,16,221,0
+mun|Biryani de carne|145|8.5|12.2|6.8|1|220|p-arrozfrito|300|||ox|ln|1.7,3,98,229,33,1.1,17,5.6,16,0.5
+mun|Biryani de verduras|109|1.9|17.9|3.2|1.2|220|p-arrozfrito|300|||x|ln|1.2,1.7,177,102,17,1,11,4.1,64,0
+mun|Spanakopita|212|8.3|10.4|15.2|1|220|pizza||85|pieza|ghlx||0.6,6.5,392,264,132,1.2,48,9.4,233,0.2
+mun|Pierogi|195|5.3|29.6|6.1|0.9|220|p-tortitas||40|pieza|gx|hl|1.8,1.3,474,107,35,1.3,16,5.3,3,0.1
+mun|Fondue de queso|276|19.3|2|21.2|0|220|p-crema|100|||lx|g|0.5,12.4,303,85,639,0.3,27,0,188,1.1
+mun|Soufflé de queso|207|9.4|6.4|16|0.1|220|p-omelette|130|||ghlx||2.4,8.3,314,131,189,0.8,14,0,190,0.4
+mun|Latke de papa|196|4.5|20.6|10.8|2.2|220|p-tortitas||40|pieza|hx|g|1.1,1.8,402,448,22,1.3,26,15.6,29,0.1
+mun|Canelones de queso con carne|160|8.8|15.1|7.3|0.8|220|p-bolonesa|250|||ghlox||1.5,3.7,432,200,139,1.4,18,1.8,73,0.6
+mun|Conchas de pasta rellenas de queso|205|9.9|22.2|8.5|0.7|220|p-pastacrema|200|||ghlx||0.5,4.5,428,151,175,1.7,19,0,97,0.5
+mun|Ñoquis de queso|178|8.5|9.4|12|0.2|220|p-pastacrema|200|||ghlx||0.1,4.3,263,83,169,0.9,12,0,132,0.3
+mun|Tortellini de carne con tomate|134|6.6|15.8|4.9|1|220|p-bolonesa|250|||gox|hl|1.3,1.4,618,124,38,1.2,19,1.5,37,0.2
+mun|Baba ganoush|183|4.8|8.2|15|3.9|220|hummus|60|||jx|l|2.8,2.2,209,264,35,1.7,83,7.1,7,0
+mun|Hummus con especias|241|7.2|14.6|17.1|5.3|220|hummus|60|||jx||0.5,2.2,420,290,40,2.4,71,4.3,6,0
+mun|Injera|93|2.6|19.4|0.7|2.8|220|tortillaharina||100|pieza|x|g|1,0.2,226,102,11,1,43,0,0,0
+mun|Papa rellena frita|185|4.9|16.2|11.3|1.9|220|p-tortitas||110|pieza|ox|gh|0.9,2.2,144,370,17,1.1,22,12.1,12,0.2
+mun|Tostones|309|1.5|49.2|11.8|3.5|220|machoplatano|100|||x||3.6,3.7,2,482,4,0.7,58,3.4,60,
+mun|Plátano maduro frito|236|1.4|40.8|7.5|3.2|220|machoplatano|120|||x||22,1.8,6,507,6,0.6,45,,66,
+mun|Yuca frita|269|1.2|34.7|13.9|1.6|220|papasfritas|120|||x||1.6,1.9,154,247,15,0.3,19,15,1,0
+rap|Sloppy joe|185|11.3|20|6.4|1.1|220|hamburguesa||190|sándwich|gox|jls|4.9,2.2,360,232,59,2.2,19,5.9,7,0.9
+rap|Sándwich Reuben|282|10|16.4|19.4|2.2|220|p-sandwich||220|sándwich|ghlox|s|3.5,5.8,688,134,117,1.7,21,2.5,56,0.7
+rap|Sándwich de roast beef|194|13.9|25.8|3.6|1.2|220|p-sandwich||150|sándwich|gox|hjls|2.9,1.1,645,373,112,2.7,24,0,1,1
+rap|Sándwich de pastel de carne|217|11.8|28.7|6.2|1.3|220|p-sandwich||180|sándwich|gox|hjls|5.9,2,494,204,124,2.4,22,0.8,9,0.7
+rap|Biscuit con salchicha y huevo|310|11|18.6|21.4|1|220|p-sandwich||160|pieza|ghklox|s|1.9,9.3,665,173,47,1.9,13,0,78,0.5
+rap|Biscuit|370|7.1|42.8|18.9|2.5|220|pandulce||60|pieza|glx|s|3.9,11.8,979,131,70,2.8,15,0,18,0
+rap|Salchichas envueltas en masa|310|11.4|19.2|20.9|0.7|220|p-dorados||30|pieza|gkox|hls|2.7,8.1,708,264,69,2,16,0.1,2,0.6
+rap|Pretzel relleno de queso|339|10.2|62.4|5.4|1.5|220|bolillo||120|pretzel|glx|s|0.5,2.1,310,92,110,3.4,22,0,26,0.2
+rap|Dip de espinaca|345|2.4|3.4|35.8|0.3|220|guacamole|60|||hlx|s|2.3,8.8,570,113,75,0.2,12,0.5,119,0.1
+rap|Dip de alcachofa|331|3.9|5.8|32.7|0.9|220|hummus|60|||hlx|s|2.1,8.5,607,130,103,0.2,13,2,71,0.1
+pos|Cannoli|267|7.5|35.1|10.9|0.8|200|pandulce||80|pieza|ghlx|n|13.1,5.1,67,190,146,1.4,22,0,81,0.5
+pos|Profiterol|360|9|22.8|25.9|0.8|200|pandulce||20|pieza|ghlx|s|0.2,5.6,483,97,36,2,12,0,288,0.4
+pos|Cobbler de manzana|217|2.1|33.6|8.7|1.6|200|pandulce|180|||glx|hs|16.9,2.8,180,79,9,1,7,0.6,1,0
+pos|Cobbler de durazno|217|2.2|33|8.7|1.7|200|duraznoalmibar|180|||glx|hs|16.6,2.8,182,119,9,1.1,9,1.7,14,0
+pos|Crumble de manzana|215|2.8|30.2|9.6|2.7|200|pandulce|180|||gx|lns|15.8,4.8,119,119,15,1,30,0.6,76,0
+pos|Pay de limón con merengue|294|4.5|43.7|11.3|1.1|200|flan||120|rebanada|ghx|ls|26,3.6,179,67,17,1.2,8,0.6,35,0.2
+pos|Pay de chocolate|291|2.8|32.5|16.7|0.7|200|chocolate||120|rebanada|ghlx|ns|19.3,7.5,167,130,42,1.1,13,0.3,88,0
+pos|Pay de durazno|296|2.8|37.1|15.3|1.9|200|pandulce||120|rebanada|gx|hls|15.7,5.3,219,110,11,1.3,10,1.3,50,0
+pos|Pay de moras azules|300|2.8|38|15.5|2.5|200|pandulce||120|rebanada|gx|hls|15.5,5.4,217,71,13,1.2,9,1.1,40,0
+pos|Pastel mármol|347|3.1|52.6|15.1|1.2|200|pandulce||100|rebanada|ghlx|ns|38,4,305,133,71,1.6,19,0,19,0.1
+pos|Pastel volteado de piña|273|2.4|39.1|12.2|0.7|200|pandulce||110|rebanada|ghlx|ns|28,4.5,214,74,80,0.9,10,1.5,71,0.1
+pos|Pastel de coco|368|2.5|54.5|15.7|1.3|200|pandulce||110|rebanada|ghlx|ns|41,5.2,311,75,64,0.9,9,0,17,0.1
+pos|Rollo de mermelada|285|3.1|64.5|1.5|0.8|200|pandulce||60|rebanada|ghlx|ns|42,0.4,357,89,48,1.7,8,4,24,0.1
+pos|Bizcocho esponjoso|290|5.4|61|2.7|0.5|200|pandulce||50|rebanada|ghx|lns|37,0.8,623,99,70,2.7,11,0,44,0.2
+pos|Budín de pan|156|5.6|23.5|4.9|1|200|p-panfrances|150|||ghlx||15.1,1.7,206,211,134,1,18,0.2,77,0.2
+pos|Tapioca con leche|130|2|21.7|3.9|0|200|horchata|130|||lx|h|14.9,1,145,92,71,0.1,6,0.3,0,0.2
+pos|Trifle|169|3.5|23.2|7.2|0.4|200|fresa|180|||ghlx|ns|15.8,4.1,180,125,73,0.8,10,0.5,82,0.2
+pos|Pastel de arroz glutinoso|279|2.5|53.6|6.5|0.7|200|z-blanco||50|pieza|x|js|31,5.5,36,85,23,0.5,16,0.3,0,0
+pos|Gelato de vainilla|249|3.5|22.3|16.2|0|200|helado|100|||lx|hn|21,10.3,61,157,117,0.3,11,0,182,0.4
+pos|Gelato de chocolate|251|4.7|19.8|17|0.9|200|chocolate|100|||lx|hns|17.4,10.4,57,238,142,1,32,0.5,201,0.2
+pos|Galleta de almendra|514|5.4|63.8|26.2|1.3|200|galletaavena||15|galleta|gnx|hls|22,8.1,353,88,13,3,14,0,0,0
+pos|Biscotti|373|7.6|67|8.4|1.4|200|galletaavena||20|galleta|ghx|ln|28,1.3,262,97,112,3.1,17,0.4,20,0.1
+pos|Soletas|365|10.6|59.7|9.1|1|200|galletaavena||10|galleta|ghx|l|25,3.1,147,113,47,3.6,12,3.7,3,0.8
 mex|Taco de suadero|235|15|14.7|12.8|2.2|152|tacobistec||85|taco|kox||0.9,5,104,264,31,2.1,36,2.2,8.9,1.6
 mex|Taco de chorizo|290|13.3|17.5|18.7|2.5|108|tacopastor||76|taco|kox|gls|1,6.8,660,299,38,1.2,36,1.4,11.3,0.9
 mex|Taco campechano|228|15.7|16.5|11.1|2.4|136|tacobistec||79|taco|kox|gls|1,3.9,380,269,36,1.5,36,1.3,10.9,0.9
@@ -1266,7 +1452,7 @@ mex|Burrito de machaca con huevo|240|12.9|21.4|11.3|1.6|111|burrito||155|burrito
 mex|Burrito de carne asada|188|14.2|18.7|6|2.4|141|burrito||210|burrito|gox|ls|1.5,1.8,378,240,55,2.3,23,3,3,0.6
 mex|Burrito percherón|274|15.1|18.5|15.6|2|205|burrito||330|burrito|ghlox|s|2.3,5.6,379,213,142,2.1,22,2,12.9,1.1
 mex|Taco de harina con frijol y queso|238|10.1|25.2|10.8|2.8|89|burrito||85|taco|glx|s|2.9,5.7,566,183,219,2,27,2.3,13.2,0.2
-mex|Papa asada con carne y queso|151|9.1|13.1|7|1.2|104|papa|420|||lox||1.4,4,87,303,75,0.8,21,8.7,39,0.4
+cas|Papa asada con carne y queso|151|9.1|13.1|7|1.2|104|papa|420|||lox||1.4,4,87,303,75,0.8,21,8.7,39,0.4
 mex|Queso fundido|328|24|3.1|24.3|0|196|quesadilla|100|||lx||1.7,15.7,660,65,595,0.1,,,,
 mex|Queso fundido con chorizo|363|24|2.8|28.2|0|196|quesadilla|130|||klox|gs|1.3,15.4,814,155,438,0.5,,,,
 mex|Dogo estilo Sonora|275|9.9|17.5|18.3|1.1|164|hotdog||200|hot dog|ghkox|jls|2.9,5.9,682,240,52,1.6,18,2.3,5.2,0.5
@@ -1279,14 +1465,14 @@ mex|Caldo tlalpeño|63|5.6|5.3|2.2|1.3|37|caldo|400|||lox||0.8,0.6,226,105,24,0.
 mex|Mole de olla|53|5.2|2.7|2.4|0.8|60|p-guisorojo|450|||ox||0.7,0.9,185,134,6.1,0.8,9.8,2.2,17.7,0.6
 mex|Caldo de camarón|39|4.3|3.1|1.2|0.4|58|p-guisorojo|400|||mx||0.4,0.1,218,123,15.2,0.3,10.6,1.6,75,0
 mex|Caldo de pescado|49|6.2|2.7|1.6|0.4|45|caldo|400|||px||0.6,0.3,211,156,6.5,0.2,11.2,2.5,55,0.4
-mex|Sopa de mariscos|51|8.3|0.7|1.6|0.1|111|p-guisorojo|450|||mpx||0.3,0.2,262,156,25,1,14.9,2.4,9.4,2.6
+cas|Sopa de mariscos|51|8.3|0.7|1.6|0.1|111|p-guisorojo|450|||mpx||0.3,0.2,262,156,25,1,14.9,2.4,9.4,2.6
 mex|Sopa de lima|50|5.3|2.5|2.1|0.4|34|p-sopatortilla|350|||ox||0.3,0.3,235,58,7.6,0.2,8.1,1.9,3.7,0
 mex|Sopa de fideo seco|169|5|20.6|7.3|1.4|36|p-sopafideo|200|||glx|hs|1.2,1.8,45,88,44,0.9,15.4,2.7,29,0.1
-mex|Crema de elote|72|2.3|9|3.5|0.8|36|p-crema|300|||glx||3.2,2,160,116,44,0.2,11.6,1.8,37,0.2
-mex|Crema de chile poblano|68|2.2|6.4|4|0.5|37|p-crema|300|||glx||2.8,2.3,158,107,51,0.2,8.1,17.8,41,0.2
+cas|Crema de elote|72|2.3|9|3.5|0.8|36|p-crema|300|||glx||3.2,2,160,116,44,0.2,11.6,1.8,37,0.2
+cas|Crema de chile poblano|68|2.2|6.4|4|0.5|37|p-crema|300|||glx||2.8,2.3,158,107,51,0.2,8.1,17.8,41,0.2
 mex|Sopa de habas con nopales|55|3|7.8|1.5|2.2|13|p-lentejas|300|||x||0.9,0.1,133,132,29,0.6,21,1.5,5.2,0
 mex|Sopa tarasca|98|4.4|12.2|3.8|3.7|20|p-crema|300|||lx||0.7,1.1,161,206,47,0.9,24,1.9,18.9,0.1
-mex|Sopa de lentejas con chorizo|90|5.5|9.5|3.5|3.6|21|p-lentejas|300|||kox|gls|1.2,1,207,216,10.9,1.6,18.1,2,37,0.1
+cas|Sopa de lentejas con chorizo|90|5.5|9.5|3.5|3.6|21|p-lentejas|300|||kox|gls|1.2,1,207,216,10.9,1.6,18.1,2,37,0.1
 mex|Frijoles de la olla|86|5.4|15.7|0.4|5.4|10|frijolnegro|250|||x||0.2,0.1,156,262,28,1.3,30,0.5,0,0
 mex|Frijoles charros|124|7.8|13.7|4.4|4.6|47|p-lentejas|250|||kox|gls|0.4,1.4,329,293,31,1.2,29,1.4,3.6,0.2
 mex|Frijoles puercos|203|8.6|10.8|14.1|2.7|80|refritos|130|||klox|gs|1,6.2,465,279,97,1.2,30,4.4,6.5,0.3
@@ -1303,13 +1489,13 @@ mex|Picadillo de res con verduras|159|12|7.1|9|1.2|124|p-picadillo|220|||ox||1.6
 mex|Albóndigas en chipotle|159|12.8|4.8|9.8|0.9|141|p-guisorojo|230|||hox|g|1.7,3,514,283,27,1.5,17.2,0.8,17.5,1.2
 mex|Albóndigas en salsa verde|160|12.4|4.8|9.8|0.9|138|p-guisoverde|230|||hox|g|1.7,3,485,283,18.6,1.6,19.4,5.6,12.7,1.2
 mex|Bistec a la mexicana|132|17.8|2.2|5.5|0.6|175|p-guisorojo|210|||ox||1.3,1.2,210,237,9.5,1.6,16.1,7.2,14,1
-mex|Bistec encebollado|179|21.5|2.6|8.7|0.5|206|bistec|180|||ox||1.2,1.6,244,217,11.2,1.9,16.8,2.1,0,1.2
+cas|Bistec encebollado|179|21.5|2.6|8.7|0.5|206|bistec|180|||ox||1.2,1.6,244,217,11.2,1.9,16.8,2.1,0,1.2
 mex|Bistec con papas en salsa roja|129|13.8|7.1|5|1|146|p-guisorojo|260|||ox||1.5,1,391,288,13.6,1.3,18.7,3.8,7.3,0.7
 mex|Milanesa con papas y ensalada|219|12.8|18.4|10.2|1.9|159|milanesa|300|||ghox|ls|0.9,1.8,127,349,24,1.6,24,3.5,66,0.6
 mex|Puerco en salsa verde|135|13.7|5.6|6.1|1|108|p-guisoverde|250|||kox||1.5,1.6,412,323,7.4,0.8,22,6.9,5.5,0.3
 mex|Puerco con verdolagas|119|13.3|2.8|5.9|0.5|108|p-guisoverde|260|||kox||,,361,366,23,1.2,34,9.4,,0.3
 mex|Costillas en salsa roja|221|14.2|5.6|15.6|1|154|p-guisorojo|250|||kox||1.6,5.2,454,307,33,1.1,20,2.8,9.7,0.5
-mex|Costillas BBQ|359|24.3|6.9|25.3|0.2|244|costilla|160|||kox|glps|5.6,9.2,251,305,45,1.7,22,0.1,4.3,0.9
+cas|Costillas BBQ|359|24.3|6.9|25.3|0.2|244|costilla|160|||kox|glps|5.6,9.2,251,305,45,1.7,22,0.1,4.3,0.9
 mex|Cochinita pibil|207|21.4|2.3|11.8|0.3|143|deshebrado|180|||kox||0.9,4.3,262,314,8.3,0.8,21,6.7,3.3,0.5
 mex|Chicharrón en salsa verde|125|12|4.2|6.4|1.3|91|p-guisoverde|190|||kox||2.3,2.1,730,194,11.4,0.6,14.5,8.2,9.4,0.1
 mex|Chicharrón en salsa roja|119|12.3|4.3|5.9|1.3|91|p-guisorojo|190|||kox||2.6,2.1,803,204,25,0.4,11.9,1.3,17.3,0.1
@@ -1322,67 +1508,67 @@ mex|Pollo en salsa verde|123|13|4|5.8|0.9|104|p-guisoverde|230|||ox||1.5,1.2,470
 mex|Pollo en chipotle con crema|159|19.1|1.6|8.2|0.3|151|p-curry|210|||lox||1,3.9,253,212,30,0.7,21,2.3,52,0.2
 mex|Pollo a la mexicana|120|17.3|2.2|4.3|0.6|128|p-guisorojo|220|||ox||1.3,0.7,219,233,13.8,0.7,21,7.2,17.6,0.2
 mex|Pollo adobado|174|19|1.9|9.8|0.3|124|p-guisorojo|180|||ox||0,2,298,276,10.1,1.2,22,0.2,66,0.3
-mex|Pechuga asada con ensalada|110|16.5|1.6|3.8|0.7|124|p-ensalada|270|||ox||0.8,0.7,185,236,18.1,0.8,21,3.2,107,0.2
+cas|Pechuga asada con ensalada|110|16.5|1.6|3.8|0.7|124|p-ensalada|270|||ox||0.8,0.7,185,236,18.1,0.8,21,3.2,107,0.2
 mex|Pastel azteca|161|11|15.3|6.6|2.2|93|enchiladas|280|||lox||2.4,3.4,263,187,114,0.7,32,4.8,26,0.2
 mex|Fajitas de pollo|143|18|2.8|6.2|0.7|141|p-fajitasp|220|||ox||1.6,0.9,220,217,13.9,0.7,21,30,39,0.2
 mex|Fajitas de res|183|17.4|2.8|11.4|0.7|282|p-fajitas|220|||ox||1.6,2.7,214,243,9.3,1.5,18,30,37,1.7
 mex|Huevos a la mexicana|140|8.1|2.5|10.7|0.5|46|p-revuelto|170|||hx||1.7,2.3,306,150,35,0.8,9.9,5.9,103,0.7
-mex|Huevos con jamón|174|12.8|1.3|12.7|0|79|p-revuelto|150|||hkox|gls|1.6,2.7,573,187,37,0.9,11.9,0,104,0.9
-mex|Huevos con chorizo|235|15.7|1.3|18|0|91|p-revuelto|150|||hkox|gls|0.8,6.3,420,199,39,1.3,12.1,0,109,1.3
+cas|Huevos con jamón|174|12.8|1.3|12.7|0|79|p-revuelto|150|||hkox|gls|1.6,2.7,573,187,37,0.9,11.9,0,104,0.9
+cas|Huevos con chorizo|235|15.7|1.3|18|0|91|p-revuelto|150|||hkox|gls|0.8,6.3,420,199,39,1.3,12.1,0,109,1.3
 mex|Huevos con nopales|132|7.9|2.3|10.1|0.7|47|p-revuelto|180|||hx||1.3,2.2,294,143,81,0.9,21,2.1,94,0.6
-mex|Huevos con ejotes|137|8|3.3|10.2|1.1|50|p-revuelto|180|||hx||1.9,2.2,288,134,43,0.9,12.1,3.9,99,0.6
+cas|Huevos con ejotes|137|8|3.3|10.2|1.1|50|p-revuelto|180|||hx||1.9,2.2,288,134,43,0.9,12.1,3.9,99,0.6
 mex|Huevos con machaca|181|14.5|3|12.4|0.3|113|p-revuelto|160|||hox||1.3,2.9,255,121,36,1.3,8.6,2.2,103,0.7
-mex|Huevos con salchicha|201|11.9|1.8|15.9|0|63|p-revuelto|155|||hkox|gls|1.1,3.6,587,194,75,1.2,10.7,0,101,1
+cas|Huevos con salchicha|201|11.9|1.8|15.9|0|63|p-revuelto|155|||hkox|gls|1.1,3.6,587,194,75,1.2,10.7,0,101,1
 mex|Huevos divorciados|149|6.5|12.2|8.4|2.2|49|p-rancheros|290|||hx||1.7,1.6,428,200,42,1,26,2.9,56,0.4
 mex|Huevos motuleños|160|7.7|14.4|8.2|2.1|69|p-rancheros|360|||hklox|gs|3.3,1.8,409,244,55,1,18.5,3.2,63,0.4
 mex|Huevos en salsa verde|113|6.3|3.8|7.9|1|57|p-ahogados|230|||hx||2.3,1.7,533,190,28,0.9,14.3,6.3,74,0.5
-mex|Omelette de queso|217|14.7|1.2|16.6|0|83|p-omelette|150|||hlx||0.8,5.9,499,108,162,0.9,7.3,0,109,0.8
-mex|Omelette de jamón y queso|192|14.6|1.4|13.8|0|93|p-omelette|175|||hklox|gs|1.3,4.5,569,163,118,0.8,9.9,0,94,0.8
-mex|Omelette de champiñones|161|10.8|2.2|12.1|0.6|84|p-omelette|185|||hlx||1.3,3.8,357,175,93,1.2,9.1,1,89,0.7
+cas|Omelette de queso|217|14.7|1.2|16.6|0|83|p-omelette|150|||hlx||0.8,5.9,499,108,162,0.9,7.3,0,109,0.8
+cas|Omelette de jamón y queso|192|14.6|1.4|13.8|0|93|p-omelette|175|||hklox|gs|1.3,4.5,569,163,118,0.8,9.9,0,94,0.8
+cas|Omelette de champiñones|161|10.8|2.2|12.1|0.6|84|p-omelette|185|||hlx||1.3,3.8,357,175,93,1.2,9.1,1,89,0.7
 mex|Pescado a la veracruzana|115|15.1|1.9|5.5|0.6|114|p-guisorojo|240|||px||1.1,0.8,260,294,14.6,0.5,23,4.5,13.1,1.1
-mex|Pescado empapelado con verduras|105|15|2.2|4.2|0.7|112|pescado|250|||lpx||1.2,2.2,216,321,16.9,0.5,25,4.3,135,1.1
-mex|Mojarra frita|205|23|2.2|11.7|0.1|152|pescado|170|||gpx||0,1.5,277,334,12.8,0.7,30,0,0,1.7
-mex|Pescado al mojo de ajo|198|22.5|1.2|11.7|0.1|165|pescado|170|||lpx||0,4.1,314,340,19.9,0.7,30,1.1,40,1.6
+cas|Pescado empapelado con verduras|105|15|2.2|4.2|0.7|112|pescado|250|||lpx||1.2,2.2,216,321,16.9,0.5,25,4.3,135,1.1
+cas|Mojarra frita|205|23|2.2|11.7|0.1|152|pescado|170|||gpx||0,1.5,277,334,12.8,0.7,30,0,0,1.7
+cas|Pescado al mojo de ajo|198|22.5|1.2|11.7|0.1|165|pescado|170|||lpx||0,4.1,314,340,19.9,0.7,30,1.1,40,1.6
 mex|Camarones a la diabla|113|17.1|1.6|4.5|0.5|244|p-guisorojo|180|||lmx||,2.6,463,235,56,0.4,30,,,
-mex|Camarones al mojo de ajo|185|20.1|1.6|11.2|0.1|282|camaron|160|||lmx||,4.6,387,233,68,0.5,33,,,
+cas|Camarones al mojo de ajo|185|20.1|1.6|11.2|0.1|282|camaron|160|||lmx||,4.6,387,233,68,0.5,33,,,
 mex|Coctel de camarón|65|7.7|6.5|1.5|1|119|p-ahogados|320|||mx|p|,0.2,182,209,28,0.3,18.4,,,
 mex|Campechana de mariscos|78|8.7|7.2|2|0.9|179|p-ahogados|340|||mx|p|3.9,0.3,228,251,42,2.3,23,5.3,26,6
 mex|Aguachile de camarón|66|13.7|3.2|0.2|0.7|189|p-aguachile|220|||mx||,0.1,239,210,48,0.5,26,,,
 mex|Ceviche de camarón|69|11.4|3.5|1.4|1.2|167|ceviche|220|||mx||,0.2,229,243,41,0.4,25,,,
-mex|Pulpo al ajillo|228|25.8|5.9|10.8|0.2|594|pulpo|170|||mx||0,1.1,623,591,99,8.3,54,8,108,31
+cas|Pulpo al ajillo|228|25.8|5.9|10.8|0.2|594|pulpo|170|||mx||0,1.1,623,591,99,8.3,54,8,108,31
 mex|Romeritos con mole|83|3.7|12.1|2.3|1.7|76|p-guisoverde|270|||cgjmnsx|l|,,,,,,,,,
 mex|Ensalada de nopales|62|2.7|3.6|4.6|1.6|47|p-ensalada|170|||lx||1.6,1.3,309,191,160,0.4,35,6.4,45,0.1
 mex|Rajas con crema|115|3.2|10.2|7.7|1.4|68|p-curry|200|||lx||3,2.7,239,162,54,0.3,12.8,41,44,0.1
 mex|Calabacitas con elote y queso|75|3|5.6|5.1|1.1|45|p-guisoverde|210|||lx||2.3,1.5,259,231,67,0.4,18.7,10.2,61,0.2
 mex|Calabacitas con puerco|96|9.2|3.8|5|0.9|75|p-guisoverde|250|||kox||1.6,1.1,175,280,12.1,0.6,20,8.4,34,0.2
-mex|Tortitas de papa con queso|185|4.7|14.5|12.2|1.3|49|p-tortitas||60|tortita|hlx||1,2.5,103,293,75,0.4,19.2,9.1,41,0.3
-mex|Tortitas de atún caseras|162|12.1|5.2|10.5|0.5|110|p-tortitas||60|tortita|hpx|s|0.5,1.2,145,208,18.3,1.1,18.5,3.2,59,1.4
-mex|Coliflor capeada|150|5.5|6.4|11.7|1.5|55|p-tortitas|180|||ghlx||1.7,2.4,320,125,76,0.6,10.6,27,48,0.4
+cas|Tortitas de papa con queso|185|4.7|14.5|12.2|1.3|49|p-tortitas||60|tortita|hlx||1,2.5,103,293,75,0.4,19.2,9.1,41,0.3
+cas|Tortitas de atún caseras|162|12.1|5.2|10.5|0.5|110|p-tortitas||60|tortita|hpx|s|0.5,1.2,145,208,18.3,1.1,18.5,3.2,59,1.4
+cas|Coliflor capeada|150|5.5|6.4|11.7|1.5|55|p-tortitas|180|||ghlx||1.7,2.4,320,125,76,0.6,10.6,27,48,0.4
 mex|Huauzontles capeados|138|5.9|6.8|10.2|1.4|72|p-tortitas|230|||ghlx||1.6,2.4,443,222,192,0.7,18.2,16.5,221,0.3
-mex|Arroz con huevo|167|4.8|19.8|7.3|0.4|58|arrozrojo|200|||hx||0.6,1.1,30,74,19.8,1.1,11.3,1.2,37,0.3
+cas|Arroz con huevo|167|4.8|19.8|7.3|0.4|58|arrozrojo|200|||hx||0.6,1.1,30,74,19.8,1.1,11.3,1.2,37,0.3
 mex|Arroz a la tumbada|116|9.3|13.3|2.8|0.4|136|p-arrozfrito|350|||mx||0.5,0.3,219,188,37,1.9,21,3.6,14.9,3.5
-mex|Espagueti a la crema con jamón|181|6.7|21.9|7.2|1.2|49|p-pastacrema|230|||gklox|hs|1.3,3.8,313,91,53,0.9,16.8,0.1,49,0.2
-mex|Ensalada rusa|151|2|15.2|9.4|2.2|40|p-ensalada|170|||hx|s|2.1,1.4,321,309,13,0.4,19.5,10.2,154,0
-mex|Ensalada de manzana navideña|164|2.7|20.3|9.2|2|78|p-ensalada|150|||lnx|c|16.4,3,22,198,66,0.4,20,3.3,34,0.1
-mex|Ensalada César con pollo|169|14.6|4.5|10.1|1.1|139|p-ensalada|240|||ghlopx|s|1,2.3,286,216,78,1.1,21,1.7,194,0.2
-mex|Ensalada de atún con verduras|63|8.3|3.2|2.2|0.9|94|p-ensalada|230|||hpx|s|1.2,0.3,113,199,18,1,17.4,4,111,1
-mex|Ensalada de pollo con aguacate|111|12.5|2.9|5.6|1.8|113|p-ensalada|290|||ox||0.8,0.8,32,280,18.1,0.8,21,4.6,115,0.1
+cas|Espagueti a la crema con jamón|181|6.7|21.9|7.2|1.2|49|p-pastacrema|230|||gklox|hs|1.3,3.8,313,91,53,0.9,16.8,0.1,49,0.2
+cas|Ensalada rusa|151|2|15.2|9.4|2.2|40|p-ensalada|170|||hx|s|2.1,1.4,321,309,13,0.4,19.5,10.2,154,0
+cas|Ensalada de manzana navideña|164|2.7|20.3|9.2|2|78|p-ensalada|150|||lnx|c|16.4,3,22,198,66,0.4,20,3.3,34,0.1
+cas|Ensalada César con pollo|169|14.6|4.5|10.1|1.1|139|p-ensalada|240|||ghlopx|s|1,2.3,286,216,78,1.1,21,1.7,194,0.2
+cas|Ensalada de atún con verduras|63|8.3|3.2|2.2|0.9|94|p-ensalada|230|||hpx|s|1.2,0.3,113,199,18,1,17.4,4,111,1
+cas|Ensalada de pollo con aguacate|111|12.5|2.9|5.6|1.8|113|p-ensalada|290|||ox||0.8,0.8,32,280,18.1,0.8,21,4.6,115,0.1
 mex|Esquites preparados|189|4.3|16.6|13|1.9|87|elotepreparado|200|||hlx|s|3.5,4,192,181,69,0.4,23,5.4,47,0.2
 mex|Elote asado con limón y chile|89|3.1|19.9|1.4|2.4|67|elotepreparado||125|elote|x||4.2,0.2,311,206,5.8,0.5,24,7.5,11.9,0
-mex|Avena con leche|106|4.2|14.7|3.4|1.3|29|avena|300|||glx||6.5,1.7,35,152,97,0.5,25,0,37,0.4
-mex|Avena con agua y fruta|76|1.9|15.8|0.9|1.9|18|avena|300|||egx||4.9,0.2,1.1,131,7.9,0.6,24,2,0.7,0
-mex|Cereal de maíz con leche|97|3.6|14.5|2.9|0.4|36|hojuelas|270|||glx||5.5,1.7,127,136,100,3.5,13.5,2.6,100,1.1
-mex|Yogur con granola y fresas|99|3.6|13|3.8|1.3|66|yogur|250|||eglnx|cjs|6.8,1.5,44,170,87,0.6,10.8,14.4,17.5,0.3
-mex|Pan tostado con aguacate|211|4.6|25.7|10.9|5.3|108|p-aguacatepan||80|rebanada|gx|hjls|2.5,1.6,691,360,53,1.6,28,5.4,4.3,0
-mex|Pan con aguacate y huevo|214|8.3|14.5|14|3.9|79|p-aguacatepan||145|rebanada|ghx|jls|1.6,2.4,432,285,64,1.3,33,3,54,0.4
-mex|Pan tostado con mantequilla y mermelada|338|5.6|52|12.2|2|115|pantostado||50|rebanada|glx|hjs|17.3,6.6,408,103,80,2.1,17,2.5,82,0
-mex|Pan tostado con crema de cacahuate|406|14|42.4|21.8|3.7|122|pantostado||48|rebanada|cgx|hjlns|7.8,4.4,495,291,93,2.7,79,0,0,0
-mex|Sándwich de panela con aguacate|198|10.1|18.2|9.8|3.7|97|p-sandwich||175|sándwich|glx|hjs|2.5,4.8,327,244,214,1.1,,4,,
-mex|Sándwich de pollo con verdura|164|15.9|15.6|4.1|3|119|p-sandwich||190|sándwich|gox|hjls|1.9,0.8,178,279,63,1.4,41,3,38,0.1
-mex|Fruta con chile y limón|36|0.7|8.9|0.2|1.9|35|mango|250|||x||5.8,0,157,141,12.7,0.3,10.8,17.8,22,0
-mex|Mango con chile y limón|58|0.8|14.7|0.4|1.7|57|mango|200|||x||12.9,0.1,195,163,12.4,0.2,9.7,36,51,0
-mex|Jícama con chile y limón|37|0.7|8.9|0.1|4.7|25|jicama|170|||x||1.8,0,232,145,13.8,0.6,11.4,21,1.1,0
-mex|Pepino con chile y limón|16|0.7|4.1|0.1|0.7|25|pepino|200|||x||1.7,0,196,143,17.2,0.3,12.4,4.6,4.8,0
+cas|Avena con leche|106|4.2|14.7|3.4|1.3|29|avena|300|||glx||6.5,1.7,35,152,97,0.5,25,0,37,0.4
+cas|Avena con agua y fruta|76|1.9|15.8|0.9|1.9|18|avena|300|||egx||4.9,0.2,1.1,131,7.9,0.6,24,2,0.7,0
+cas|Cereal de maíz con leche|97|3.6|14.5|2.9|0.4|36|hojuelas|270|||glx||5.5,1.7,127,136,100,3.5,13.5,2.6,100,1.1
+cas|Yogur con granola y fresas|99|3.6|13|3.8|1.3|66|yogur|250|||eglnx|cjs|6.8,1.5,44,170,87,0.6,10.8,14.4,17.5,0.3
+cas|Pan tostado con aguacate|211|4.6|25.7|10.9|5.3|108|p-aguacatepan||80|rebanada|gx|hjls|2.5,1.6,691,360,53,1.6,28,5.4,4.3,0
+cas|Pan con aguacate y huevo|214|8.3|14.5|14|3.9|79|p-aguacatepan||145|rebanada|ghx|jls|1.6,2.4,432,285,64,1.3,33,3,54,0.4
+cas|Pan tostado con mantequilla y mermelada|338|5.6|52|12.2|2|115|pantostado||50|rebanada|glx|hjs|17.3,6.6,408,103,80,2.1,17,2.5,82,0
+cas|Pan tostado con crema de cacahuate|406|14|42.4|21.8|3.7|122|pantostado||48|rebanada|cgx|hjlns|7.8,4.4,495,291,93,2.7,79,0,0,0
+rap|Sándwich de panela con aguacate|198|10.1|18.2|9.8|3.7|97|p-sandwich||175|sándwich|glx|hjs|2.5,4.8,327,244,214,1.1,,4,,
+rap|Sándwich de pollo con verdura|164|15.9|15.6|4.1|3|119|p-sandwich||190|sándwich|gox|hjls|1.9,0.8,178,279,63,1.4,41,3,38,0.1
+cas|Fruta con chile y limón|36|0.7|8.9|0.2|1.9|35|mango|250|||x||5.8,0,157,141,12.7,0.3,10.8,17.8,22,0
+cas|Mango con chile y limón|58|0.8|14.7|0.4|1.7|57|mango|200|||x||12.9,0.1,195,163,12.4,0.2,9.7,36,51,0
+cas|Jícama con chile y limón|37|0.7|8.9|0.1|4.7|25|jicama|170|||x||1.8,0,232,145,13.8,0.6,11.4,21,1.1,0
+cas|Pepino con chile y limón|16|0.7|4.1|0.1|0.7|25|pepino|200|||x||1.7,0,196,143,17.2,0.3,12.4,4.6,4.8,0
 pos|Bionico|131|2.3|19.1|5.8|2|68|yogur|300|||eglnx|cjs|13,3.2,28,250,50,0.5,18.1,30,67,0.1
 pos|Fresas con crema|100|1|14.5|4.8|1.4|77|fresa|220|||lx||12.3,2.4,8.1,134,35,0.3,11.2,40,30,0
 pos|Plátanos fritos con crema|191|1.6|27.6|9.6|1.7|52|machoplatano|180|||lx||15.1,2.3,18.3,383,39,0.5,27,8.2,55,0.1
@@ -1411,15 +1597,146 @@ beb|Agua de piña|37|0.2|9.5|0|0.4|16|pina|250|||x||8.5,0,0.4,33,4,0.1,3.6,14.3,
 beb|Agua de pepino con limón|29|0.2|7.5|0|0.2|9|pepino|250|||x||6.8,0,0.5,34,4.6,0.1,2.8,1.7,1.1,0
 beb|Chocolate caliente con leche|87|3.4|12.4|3.3|1|33|lechechocolate|250|||lx|s|11,2,40,163,106,0.4,23,0,42,0.5
 beb|Ponche de frutas navideño|48|0.4|12.1|0.2|1.6|22|te|300|||x||8.5,0,2.1,76,17.4,0.3,4.2,26,4.2,0
-beb|Tequila con refresco de toronja|67|0.1|8.2|0|0.1|39|limon|300|||x||7.1,0,7.3,3.8,2.4,0.1,0.9,0.8,0.1,0`;
-const HECHOS = { mex: 1, mun: 1, pos: 1, bot: 1 };
+beb|Tequila con refresco de toronja|67|0.1|8.2|0|0.1|39|limon|300|||x||7.1,0,7.3,3.8,2.4,0.1,0.9,0.8,0.1,0
+cas|Pechuga a la plancha con arroz y brócoli|131|12.8|12.9|2.8|0.9|92|p-arrozfrito|375|||ox||0.4,0.5,36,173,18.5,1,20,14.7,19.6,0.1
+cas|Pechuga a la plancha con puré y ejotes|123|12.2|8.5|4.3|1.4|110|pechuga|380|||lox|h|1.4,1.5,152,238,25,0.6,22,4.7,25,0.1
+cas|Pollo al horno con papas y zanahoria|130|9.8|10.1|5.6|1.3|73|rostizado|380|||ox||1.4,1,55,317,12.6,0.6,19.9,6.5,190,0.1
+cas|Pollo al limón con arroz|169|14.5|14.5|5.4|0.3|100|pechuga|320|||lox||0.1,1.5,42,130,12.9,1,18.5,1.1,13.3,0.1
+cas|Pollo rostizado con ensalada|125|12.9|1.8|7.6|0.7|138|rostizado|300|||ox||1,1.6,187,245,20,0.7,17.7,3.5,117,0.2
+cas|Salmón con papas y espárragos|131|9.1|8.9|6.6|1.2|213|salmon|380|||px||0.7,1,26,337,12.6,0.4,23,8.3,36,1
+cas|Salmón con arroz y brócoli|145|9.4|13.1|5.9|0.9|177|salmon|370|||px||0.4,1,31,216,18.5,0.8,20,16.2,42,1
+cas|Filete de pescado con arroz y ensalada|114|11.1|11.5|2.5|0.5|77|pescado|370|||px||0.5,0.5,23,213,14.2,0.9,20,2,58,0.7
+cas|Bistec con papas y ensalada|119|12.9|8.6|3.5|1.1|131|bistec|360|||ox||0.8,0.8,18.8,300,9.7,1.3,19.2,6.9,59,0.7
+cas|Lomo de cerdo con puré de manzana|127|13|7.5|4.9|1.1|110|lomo|300|||klox|h|4.3,2,70,243,8.4,0.4,16.3,2.5,17,0.3
+cas|Carne molida con arroz y verduras|169|10.4|15.2|7.1|1.2|95|p-picadillo|350|||ox||1.3,2.2,37,206,20,1.6,18.8,2.5,102,0.9
+cas|Arroz con pollo|149|8.7|17|4.9|0.7|58|p-arrozfrito|330|||ox||0.8,0.9,30,128,10.6,1.1,16.6,10.7,16.5,0.1
+cas|Arroz con atún|138|7.5|18.9|3.4|0.3|64|p-arrozfrito|260|||hpx|s|0.2,0.6,96,79,11.8,1.3,15,0.1,5.8,0.7
+cas|Pasta con atún|148|8.9|19.9|3.5|1.2|62|p-pastacrema|300|||gpx|hs|0.6,0.4,67,93,9.7,1.3,18.3,1,7.6,0.7
+cas|Pasta con pollo y verduras|153|11.2|18|3.8|1.6|70|p-pastacrema|340|||gox|h|0.9,0.5,29,147,14.8,1,20,8.1,77,0.1
+cas|Pasta con mantequilla y queso|208|7.6|27.1|7.5|1.6|57|p-pastacrema|230|||glx|h|0.6,4.4,136,46,90,1.2,18.8,0,56,0.1
+cas|Huevos revueltos con pan tostado|228|10.9|19.6|11.5|1|71|p-revuelto|170|||ghx|jls|2.8,2.6,263,123,72,1.9,15.2,0,92,0.7
+cas|Huevo cocido con pan y fruta|118|5.5|18|3|2.8|56|huevo|260|||ghx|jls|7.2,0.8,129,145,50,0.9,22,2.7,30,0.2
+cas|Omelette de espinaca|151|10|2|11.4|0.6|71|p-omelette|190|||hlx||1,3.5,174,248,117,1.5,31,8.1,246,0.8
+cas|Lentejas guisadas con verduras|97|5.7|14.4|2.3|5.4|17|p-lentejas|300|||x||2.3,0.2,10.3,304,18.3,2.1,25,4.1,104,0
+cas|Estofado de res con papas|126|9.7|8.4|5.9|1.1|108|p-guisorojo|350|||ox||1.4,1.9,34,304,9.8,1.3,17.7,6.7,112,1.1
+cas|Verduras salteadas|73|1.3|6|5.3|2.2|44|p-fajitasp|200|||x||2.7,0.4,28,261,24,0.4,15.6,48,254,0
+cas|Verduras al vapor|30|1.5|6.5|0.3|2.4|35|mixtas|200|||x||2.6,0.1,38,292,31,0.5,17.4,29,317,0
+cas|Ensalada mixta con vinagreta|78|0.9|3.2|7.2|1.3|35|p-ensalada|200|||x||1.6,0.5,5.2,199,19.6,0.6,11.5,6.3,188,0
+cas|Ensalada de quinoa con garbanzo|127|4.2|17|5.1|3.2|31|p-ensalada|280|||x||2.1,0.4,5.8,198,22,1.4,43,3.3,7.5,0
+cas|Ensalada de garbanzo|135|5.3|17.2|5.5|4.7|25|p-ensalada|250|||x||3.5,0.5,5.3,242,33,1.7,32,4.5,9.7,0
+cas|Ensalada de lentejas|113|5.7|13.8|4.3|5.2|20|p-ensalada|250|||x||1.8,0.4,2.4,293,16.3,2.1,26,4.4,8.2,0
+cas|Ensalada de pasta con verduras|149|3.8|20|6|1.5|31|p-ensalada|250|||gx|h|1,0.6,46,85,13.1,1.2,14.5,4.1,10.2,0
+cas|Ensalada de frutas|57|0.7|14.6|0.2|1.6|59|fresa|250|||x||10.3,0,1.2,202,9.6,0.3,12.6,25,4,0
+cas|Papa al horno con queso y brócoli|122|4.3|15.4|5.1|1.9|65|papa|320|||lx||0.9,2.9,92,324,89,0.4,22,21,60,0.1
+cas|Puré de camote|103|1.5|16.1|3.9|2.2|44|camote|180|||lx||5.4,2.4,55,214,33,0.6,16.8,11.4,733,0
+cas|Milanesa de pollo con ensalada|138|14.3|6.3|5.9|1|105|milanesa|260|||ghox|ls|1.3,0.9,84,229,30,1.1,21,3.7,116,0.2
+cas|Hígado encebollado|162|17.6|6.3|7.1|0.5|75|higado|200|||ox||1.3,1.9,51,273,11,4.1,17.4,2.7,5034,54
+cas|Avena con plátano y canela|108|3.7|17.9|2.7|2|33|avena|330|||glx||6.7,1.3,26,228,73,0.6,31,2.6,27,0.3
+cas|Tazón de yogur con fruta y nuez|105|6.6|8.8|5.4|1.4|94|yogur|260|||lnx|cs|5.5,1.1,20,200,74,0.3,21,12.4,53,0.3
+cas|Pan tostado con huevo|243|10.6|20.7|12.9|1.1|72|p-sandwich||95|pieza|ghx|jls|2.9,2.6,270,121,73,1.9,15.4,0,86,0.6
+cas|Pan tostado con queso cottage y fruta|122|7.4|16.5|3|1.3|106|pantostado||130|pieza|glx|hjs|4.2,1,292,125,71,0.9,13.7,18.1,17.4,0.2
+rap|Wrap de pollo con verduras|163|13.7|15.3|5.1|2.1|111|burrito||240|wrap|gox|ls|1.6,1.4,228,243,52,1.6,23,3.4,63,0.1
+rap|Wrap de atún|164|9.8|15.7|6.9|1.5|99|burrito||220|wrap|ghpx|ls|1.7,1.6,344,172,56,1.8,18.5,2.6,73,0.9
+rap|Bagel con salmón ahumado y queso crema|233|10.8|29.8|7.9|0.9|292|bagel||165|bagel|glpx|hjs|5.4,4.1,430,128,140,2.2,22,0.2,62,0.7
+rap|Fish and chips|266|8.5|29.2|12.8|2.4|160|pescadoempanizado|320|||gpx|hjls|0.4,2.1,386,415,16,0.6,29,2.4,1.5,0.6
+rap|Papas bravas|311|2.9|35.8|17.5|3|133|papasfritas|220|||hx|gs|3.2,2.7,338,489,16.7,0.7,29,5.4,6.3,0
+rap|Poutine|254|6.7|28.5|12.6|2.6|151|papasfritas|320|||glox||0.4,3.3,353,408,135,0.7,27,3.1,20,0.1
+rap|Choripán|357|16|25.8|20.9|1.2|129|torta||190|pieza|gkox|ls|2.3,6.9,839,251,31,2.6,24,0.9,8.9,0.9
+rap|Bánh mì de cerdo|219|13.7|22|8.3|1.3|100|torta||240|pieza|ghkox|ls|2.5,1.9,303,224,30,2,24,1.7,87,0.2
+mun|Espagueti carbonara|201|11|23.1|6.7|1.3|88|p-pastacrema|280|||ghklox||0.6,2.6,255,99,84,1.2,19.9,0,31,0.3
+mun|Pasta al pesto|223|7|26.6|9.8|1.6|41|p-guisoverde|270|||glnx|h|0.6,2,176,67,66,1.4,25,0.5,18.2,0.1
+mun|Penne arrabbiata|144|4.3|22.5|4|1.6|23|p-bolonesa|300|||gx|h|1.1,0.4,2.2,99,9.3,1,15.6,4.1,11.5,0
+mun|Espagueti con mariscos|145|8.8|18.3|3.9|1.2|101|p-bolonesa|350|||gmx|hp|0.8,0.4,53,131,18.1,1.5,21,4.1,17.5,2.4
+mun|Fettuccine con camarones a la crema|174|11|19|5.8|1.1|116|p-pastacrema|320|||glmx|hp|0.7,3.1,82,106,73,0.9,23,0.1,47,0
+mun|Risotto de champiñones|130|3.8|19.7|4|0.8|59|p-curry|320|||lx||0.7,2.4,81,110,61,1.2,12.6,1.1,30,0.1
+mun|Risotto de camarón|135|8.4|17.4|3.4|0.3|99|p-curry|340|||lmx||0.2,2.1,86,90,59,0.9,18.1,0.2,26,0
+mun|Ensalada caprese|141|9.6|3.3|10.1|0.7|103|p-ensalada|220|||lx||1.9,4.3,234,171,300,0.3,16,8.1,76,0.3
+mun|Bruschetta de jitomate|194|5.5|26|7.9|1.6|71|p-aguacatepan||60|pieza|gx|ls|3.3,1.2,283,166,32,2,21,6.5,23,0
+mun|Panini de mozzarella y jitomate|223|11.6|21.3|10.1|1.2|141|p-sandwich||190|panini|glnx||1.7,3.4,500,128,232,1.9,20,2.3,42,0.2
+mun|Tortilla española|171|6.2|9.3|12.1|0.9|56|p-omelette|200|||hx||1.3,2.4,55,217,26,0.7,13.9,5.9,63,0.5
+mun|Fabada|134|8.8|14.2|4.7|3.5|48|p-lentejas|350|||kox|gls|0.2,1.7,174,366,51,2.2,38,0,0.5,0.2
+mun|Salmorejo|123|3.8|9.5|8.1|1.1|68|salsaroja|300|||ghkox|ls|2.3,1.3,182,191,17,0.9,12.7,8.7,37,0.1
+mun|Pisto con huevo|77|3|4.1|5.7|1.2|51|p-ahogados|280|||hx||2.4,1.1,25,193,17.6,0.5,12.4,25,73,0.2
+mun|Pan con tomate|245|6.8|32.4|10.1|1.7|77|p-aguacatepan||70|pieza|gx|ls|3.6,1.5,363,145,34,2.5,23,4.3,13.2,0
+mun|Moussaka|155|8.3|5.6|11.1|1.1|164|p-bolonesa|300|||glox||2.4,3.9,202,194,66,0.7,15.2,2.3,40,0.8
+mun|Souvlaki de pollo con pita|162|17.5|13.2|4.4|1.5|139|burrito|280|||glox|hjs|1.5,0.9,152,205,29,1.2,31,1.7,20,0.2
+mun|Shawarma de pollo|163|15.3|16.1|4.3|2.1|128|burrito||260|pieza|gjlox|hs|1.8,0.9,165,210,30,1.5,45,2.2,18,0.2
+mun|Kebab de cordero con arroz|171|10.6|14.7|7.3|0.4|157|p-fajitas|330|||lox||0.7,3,143,165,17.5,1.3,16.2,9,12.6,1
+mun|Hummus con pan pita|207|8.7|32.1|6.2|6|150|hummus|140|||gjx|hls|,0.8,442,203,28,2.7,70,0,,0
+mun|Shakshuka|96|4.8|3.5|7|0.9|51|p-ahogados|300|||hx||2.4,1.6,44,182,23,0.6,10.4,25,91,0.4
+mun|Cuscús con pollo y verduras|131|9.8|14.6|3.4|1.6|74|p-arrozfrito|350|||gox||1,0.6,26,160,15.4,0.7,16.8,1.8,78,0.1
+mun|Tajín de cordero con ciruela|187|13.3|8.9|11.1|1.4|306|p-guisorojo|280|||nox|c|4.8,3.4,174,279,25,1.1,26,1.1,4.2,1.1
+mun|Pastel de carne y papa inglés|158|9.5|10.4|8.5|1.4|164|pure|320|||lox|gh|1.6,4,292,299,24,0.9,21,4.6,87,0.9
+mun|Salchichas con puré|180|6.2|10.3|12.5|0.8|147|salchicha|320|||gklox|h|0.7,4.9,543,277,23,0.4,16.8,3.1,20,0.3
+mun|Desayuno inglés|182|10.1|11.1|10.8|1.5|154|p-rancheros|400|||ghkox|jls|3.1,3.5,427,244,39,1.2,19.3,2,46,0.5
+mun|Goulash|128|10.9|6.5|6.3|0.9|129|p-guisorojo|330|||ox||1.4,2.2,29,283,7.3,1.5,17.4,19.1,23,1.2
+mun|Schnitzel con papas|181|14.1|13.9|7.5|1.1|136|milanesa|300|||ghlox|s|0.8,2,76,294,18.3,1.5,21,6.6,15.9,0.7
+mun|Coq au vin|140|14|2|7.2|0.5|121|p-guisorojo|280|||kox||0.8,1.8,114,232,8.8,0.9,17.2,1.2,4.4,0.2
+mun|Croque monsieur|251|14.3|19.2|12.9|1|194|p-sandwich||175|pieza|gklox|hjs|2.8,6.7,706,206,292,1.5,22,0,100,0.5
+mun|Ensalada niçoise|108|7.4|7|5.8|1.1|87|p-ensalada|350|||hpx|s|1.3,1.1,117,209,25,1.1,16.7,6.5,37,0.8
+mun|Vichyssoise|83|1.1|9.5|4.7|0.9|47|p-crema|300|||lx||1.4,2.6,14.2,163,21,0.5,13.3,6.6,60,0
+mun|Pollo katsu con arroz|162|11.2|18.9|4.2|0.7|74|milanesa|370|||ghox|jlps|2.3,0.7,110,131,24,1.2,18.1,4.2,6,0.2
+mun|Curry japonés con pollo y arroz|123|8.6|16.6|2.2|0.7|62|p-curry|400|||glox|s|0.7,1,33,149,12.4,0.9,15.9,2.3,78,0.1
+mun|Gyudon de res|132|10.5|17.8|1.7|0.5|91|p-arrozfrito|330|||gosx||1.2,0.6,229,126,11.7,1.5,16.5,0.9,0,0.5
+mun|Yakisoba de cerdo|146|7.9|16.4|5.3|1.2|53|fideo|320|||ghkosx|jm|0.9,1,192,138,16.4,1.2,21,5,57,0.2
+mun|Onigiri de salmón|143|5.8|24.3|2.1|0.4|92|sushi||110|pieza|px|jms|0.1,0.4,14.9,97,14,1.3,18.9,0.6,10.2,0.4
+mun|Poke de salmón|141|8.2|14.6|5.4|1.4|143|ceviche|400|||gjpsx|m|0.5,0.9,183,226,24,1,26,2.6,36,0.7
+mun|Poke de atún|122|9.9|14.7|2.5|1.4|115|ceviche|400|||gjpsx|m|0.7,0.4,180,259,21,1.2,29,2.2,8.7,0.6
+mun|Bulgogi con arroz|152|12.4|17.1|3.5|0.5|113|p-fajitas|340|||gjosx||2.2,0.9,241,139,16.6,1.7,19,0.7,0,0.6
+mun|Kimbap|127|4.8|20.1|3|0.8|64|sushi|200|20|pieza|hjkox|glmps|0.7,0.7,122,160,28,1.5,24,2.9,126,0.1
+mun|Arroz frito con kimchi|139|3.7|18.7|5.2|0.5|52|p-arrozfrito|320|||hjx|gmps|0.4,0.9,109,68,19.6,1.4,11.7,0,22,0.2
+mun|Tofu mapo|116|9.3|1.8|8.4|0.5|93|p-guisorojo|280|||gkosx|j|0.4,1.8,194,153,119,1.2,27,0.2,0.3,0.1
+mun|Curry verde tailandés con pollo|119|10.7|3.1|7.3|0.8|119|p-guisoverde|320|||opx|m|,5.8,175,194,15.8,1.4,30,12.5,18.7,0.1
+mun|Curry rojo tailandés con res|123|10.9|2.5|7.9|0.6|143|p-curry|320|||opx|m|,6,165,193,13.5,1.9,26,18,24,0.6
+mun|Sopa tom yum|22|4.2|1.3|0.1|0.4|68|p-guisorojo|400|||mpx|s|0.6,0,175,110,14.2,0.3,12.1,2.5,4.3,0
+mun|Satay de pollo con salsa de cacahuate|223|24.6|6.1|11.3|0.6|180|p-fajitasp|170|||cgosx|mn|4.2,4.4,265,285,19.5,1.4,48,0.1,4.2,0.2
+mun|Rollo fresco vietnamita|82|6.3|13.6|0.2|1.2|93|burrito||85|rollo|mx|ps|0.8,0,157,139,28,0.4,14.2,1.6,173,0
+mun|Pad see ew de pollo|122|8.6|14.7|2.9|0.8|75|fideo|330|||ghosx|mp|0.1,0.5,337,100,15.4,0.4,12.1,3.2,8,0.1
+mun|Nasi goreng|152|8|18.1|4.9|0.3|44|p-arrozfrito|330|||ghosx|mp|0.4,0.9,211,86,17.1,1.1,15.1,0.2,23,0.2
+mun|Laksa de camarón|85|4.6|7.8|4.1|0.4|80|p-curry|450|||mpx|gs|,3.6,196,92,16,0.8,18.7,0.9,0.1,0
+mun|Res estilo mongol|201|21.7|7.3|9.1|0.3|207|p-fajitas|220|||gosx|j|6.1,1.7,428,229,10.7,1.9,21,1.2,0,1.2
+mun|Pollo con nuez de la India|181|18.1|5.5|9.6|1|157|p-fajitasp|240|||gnosx|cj|1.9,1.5,314,276,16.7,1.3,51,28,37,0.1
+mun|Pollo tikka masala|129|14.8|2.6|6.3|0.5|122|p-curry|280|||lox||1.7,3.1,39,216,24,0.6,18.3,4.9,61,0.2
+mun|Pollo a la mantequilla estilo indio|173|12.1|2.2|12.8|0.5|107|p-curry|280|||lox|n|1.4,6.4,88,218,17.5,0.6,15.9,4.6,95,0.2
+mun|Garbanzos masala|138|5.8|18.6|5|5.1|25|p-guisorojo|270|||x||4,0.4,6,254,35,1.9,33,5.1,11.8,0
+mun|Papa con coliflor estilo indio|85|1.6|10.6|4.4|1.8|38|p-curry|240|||x||1.6,0.3,8.5,248,9.9,0.3,14.3,25,6,0
+mun|Dal con arroz|131|5.6|22.1|2.3|4.1|14|p-lentejas|350|||x||1.1,0.2,1.7,210,14.2,2.1,23,1.6,2.8,0
+mun|Raita de pepino|46|2.6|4.3|2.2|0.2|41|yogur|120|||lx||3.7,1.4,354,151,86,0.2,12.2,1.2,19.6,0.3
+mun|Lomo saltado|166|10.5|17.2|5.8|1.2|122|p-fajitas|400|||gosx||0.9,1.1,165,251,12.5,1.3,19.8,3.4,5.2,0.5
+mun|Ají de gallina|175|12|16.9|6.4|0.6|84|p-curry|360|||glnox|chjs|0.5,1.7,95,159,85,1.1,23,1.2,6.3,0.1
+mun|Arroz chaufa|150|8.4|18.5|4.3|0.3|46|p-arrozfrito|350|||ghosx|j|0.2,0.8,215,87,16.7,1.1,15.7,0.3,19.6,0.2
+mun|Causa de atún|125|5.5|14|5.5|1.7|73|p-tortitas|280|||hpx|s|0.7,0.8,88,328,8.3,0.6,22,9.3,4.9,0.5
+mun|Papa a la huancaína|157|5.2|14.9|8.7|1.2|53|papa|260|||hlx|g|1,2.9,130,309,120,0.3,21,8.7,38,0.3
+mun|Ceviche peruano|91|12.2|8.6|1.4|1.4|102|ceviche|300|||px||1.9,0.4,289,272,18,0.6,24,7.8,159,0.8
+mun|Arepa con queso|232|8.4|29.2|9.6|2.4|52|sope||130|arepa|lx||1.3,4.7,231,135,217,3.2,41,0,76,0.5
+mun|Arepa de pollo y aguacate|208|10.5|21|9.4|2.9|79|sope||190|arepa|hox|s|0.5,1.5,60,215,41,2.5,36,1.7,4,0.1
+mun|Pabellón criollo|170|9.4|20.7|5.6|2.6|81|p-picadillo|420|||ox||2.9,1.5,17.8,265,11.1,1.8,32,2.2,9.1,0.8
+mun|Bandeja paisa|194|12.1|17.1|8.6|2.9|87|p-picadillo|540|||hkox|gls|1.8,2.9,174,297,25,1.6,26,2,20,0.7
+mun|Milanesa napolitana|205|21.3|6.2|10.1|0.5|189|milanesa|270|||ghklox|s|1,3.1,300,232,147,1.7,20,2,32,1
+mun|Feijoada|162|13.4|13.1|6.1|4.7|73|p-lentejas|330|||kox|gls|0.2,2.2,164,311,17,1.5,45,0.1,1,0.3
+mun|Moqueca de pescado|123|12.1|2.5|7.6|0.5|114|p-curry|300|||px||1.2,4.4,28,282,13.6,1.1,28,16.6,24,0.8
+mun|Ropa vieja con arroz|150|10.2|12.6|6.1|0.6|108|tinga|330|||ox||0.9,1.9,25,185,8.2,1.7,15.4,16,23,1.1
+mun|Mofongo|190|4.9|27.3|8.1|2|63|machoplatano|240|||kox||12,1.3,126,414,7.5,0.6,29,10,39,0
+mun|Sancocho|67|4.7|11.1|0.6|0.7|43|caldo|450|||ox||1.8,0.1,9.6,123,4.4,0.3,10.7,4.5,6.2,0
+mun|Gallo pinto|151|4.9|25|3.4|3.5|14|p-arrozfrito|230|||x||0.3,0.3,1.1,156,16.4,1.5,33,0.3,0,0
+mun|Arroz jollof|123|2.1|20.2|3.6|0.7|22|p-arrozfrito|300|||x||1,0.3,2.1,91,9.6,0.9,11.4,13.1,21,0
+mun|Tazón de quinoa y verduras|135|4.8|18|5.3|4.2|57|p-ensalada|380|||jx||2.5,0.7,22,296,38,1.9,61,7.2,222,0
+pos|Panna cotta|247|2.1|16.1|19.5|0|70|flan|120|||lox||15.7,11,26,97,71,0,6.6,0.3,185,0.2
+pos|Crème brûlée|312|3.8|17.7|25.3|0|86|flan|120|||hlx||17.1,13.7,39,89,50,0.3,5.9,0.4,242,0.2
+pos|Alfajor|376|6.9|65.5|9.5|2.3|117|galletaavena||45|alfajor|glx|chjns|31,5,290,321,84,0.1,26,0.9,25,0.2
+pos|Fresas con chocolate|126|1.9|14.1|7.4|3.5|129|fresa|120|||x|cghlns|8.1,4.1,4.2,247,26,2.3,49,49,1.2,0.1
+pos|Affogato|152|2.6|17.2|8|0.5|90|helado|130|||lx|chn|15.5,5,59,159,94,0.1,11,0.4,86,0.3
+beb|Té matcha con leche|65|2.8|7|2.9|0|26|kiwi|300|||lx||7.2,1.7,39,119,102,0,9,0,41,0.5
+beb|Lassi de mango|61|2|10.2|1.7|0.5|43|p-licuadon|300|||lx||9.8,1.1,23,128,64,0.1,9,11.2,30,0.2
+beb|Smoothie de plátano con crema de cacahuate|108|3.8|11.7|5.7|1.2|40|p-licuadob|350|||clx|n|7.7,1.9,57,233,74,0.2,27,2.7,29,0.3`;
+const HECHOS = { cas: 1, rap: 1, mun: 1, mex: 1, pos: 1, bot: 1 };
 for (const l of PLATOS.split('\n')) {
-  const [c, n, k, p, h, f, fi, pr, img, po, u, un, t, tz, m] = l.split('|'), x = {};
+  const [c, n, k, p, h, f, fi, pr, img, po, u, un, t, tz, m, fa] = l.split('|'), x = {};
   m.split(',').forEach((v, i) => { if (v !== '') x[MASN[i]] = +v; });
-  FOODS.push({ id: idDe(n), n, c, k: +k, p: +p, h: +h, f: +f, fi: +fi, pr: +pr, fa: 1, u: +u || 0, un, t, x, img, po: +po || +u, ...(tz ? { tz } : {}) });
+  FOODS.push({ id: idDe(n), n, c, k: +k, p: +p, h: +h, f: +f, fi: +fi, pr: +pr, fa: +fa || 1, u: +u || 0, un, t, x, img, po: +po || +u, ...(tz ? { tz } : {}) });
 }
 // lo que ya estaba, en su grupo nuevo
-const GRUPO = { mun: 'pizza-de-queso hamburguesa-sencilla hot-dog papas-a-la-francesa rollo-de-sushi', pos: 'concha flan helado-de-vainilla galletas-marias galletas-de-avena pan-dulce-surtido cuernito dona-glaseada hot-cakes gelatina-de-agua', bot: 'chocolate-oscuro-70 papas-fritas-de-bolsa totopos palomitas-con-mantequilla cacahuates-japoneses mazapan-de-cacahuate barra-de-granola ate-de-fruta' };
+const GRUPO = { cas: 'caldo-de-pollo-con-verduras', rap: 'pizza-de-queso hamburguesa-sencilla hot-dog papas-a-la-francesa', mun: 'rollo-de-sushi', pos: 'concha flan helado-de-vainilla galletas-marias galletas-de-avena pan-dulce-surtido cuernito dona-glaseada hot-cakes gelatina-de-agua', bot: 'chocolate-oscuro-70 papas-fritas-de-bolsa totopos palomitas-con-mantequilla cacahuates-japoneses mazapan-de-cacahuate barra-de-granola ate-de-fruta' };
 for (const g in GRUPO) for (const i of GRUPO[g].split(' ')) FOODS.find(f => f.id === i).c = g;
 // otras formas de llamarles; las marcas llevan a uno parecido
 const SINON2 = { 'crema-de-avellana-con-cacao': 'nutella nutela', 'crema-de-cacahuate': 'mantequilla de mani cacahuate peanut butter crema de mani', 'galletas-de-arroz': 'tortitas tostadas de arroz inflado salmas', 'cacahuate': 'mani', 'torta-de-tamal': 'guajolota', 'menudo': 'pancita panza mondongo', 'pastel-azteca': 'budin azteca', 'pay-de-queso': 'cheesecake tarta', 'pay-de-queso-con-fruta': 'cheesecake tarta', 'pay-de-queso-con-chocolate': 'cheesecake', 'hot-cakes': 'hotcakes panqueques pancakes', 'hot-cakes-con-fruta': 'hotcakes panqueques', 'waffle': 'wafle gofre', 'chocolate-caliente-con-leche': 'cocoa choco milk', 'leche-con-chocolate': 'choco milk chocomilk malteada', 'papas-a-la-francesa': 'fritas mcdonalds', 'nuggets-de-comida-rapida': 'mcnuggets', 'galleta-sandwich-de-chocolate': 'oreo', 'galleta-sandwich-de-vainilla': 'emperador', 'galleta-con-chispas-de-chocolate': 'chokis chips ahoy', 'galletas-saladas-con-mantequilla': 'ritz', 'pastelito-relleno-de-chocolate': 'gansito pinguinos choco roles', 'pastelito-relleno-de-vainilla': 'submarinos twinkie', 'panque': 'mantecada', 'muffin-de-vainilla': 'mantecada panquecito', 'chocolate-con-galleta': 'kit kat kitkat', 'chocolate-con-cacahuate-y-turron': 'snickers', 'chocolate-con-crema-de-cacahuate': 'reeses', 'chocolate-relleno-de-caramelo': 'milky way carlos quinto', 'chocolate-con-leche': 'hersheys carlos v kiss', 'confitados-de-chocolate': 'm&m lunetas', 'confitados-de-chocolate-con-cacahuate': 'm&m lunetas', 'chocolate-con-almendras': 'ferrero', 'frituras-de-maiz-con-queso': 'cheetos chetos', 'totopos-sabor-queso': 'doritos nachos', 'frituras-de-maiz-saladas': 'fritos', 'papas-apiladas-de-tubo': 'pringles', 'papas-fritas-de-bolsa': 'sabritas ruffles', 'papas-adobadas': 'sabritas', 'cereal-de-maiz-azucarado': 'zucaritas', 'arroz-inflado-con-chocolate': 'choco krispis', 'aritos-de-avena-con-miel': 'cheerios', 'aritos-de-avena': 'cheerios', 'aritos-de-fruta': 'froot loops', 'hojuelas-de-maiz': 'corn flakes', 'hojuelas-de-salvado': 'all bran', 'bebida-energetica': 'red bull monster vive 100', 'sopa-instantanea-de-vaso': 'maruchan nissin ramen', 'frappe-de-cafe': 'frappuccino starbucks', 'frappe-de-cafe-con-crema-batida': 'frappuccino starbucks', 'bebida-deportiva': 'gatorade powerade', 'suero-oral-con-electrolitos': 'electrolit pedialyte', 'refresco-de-sabor': 'fanta sprite squirt mundet', 'te-helado-embotellado': 'fuze lipton arizona', 'gomitas': 'panditas', 'yogur-para-beber': 'danup', 'costillas-bbq': 'ribs', 'alitas-picantes-estilo-bufalo': 'wings boneless', 'alitas-bbq': 'wings boneless', 'dogo-estilo-sonora': 'hot dog jocho', 'hot-dog': 'jocho perro caliente', 'elote-preparado': 'esquite', 'dumplings-al-vapor': 'gyoza', 'dumplings-fritos': 'gyoza', 'cuernito': 'croissant', 'pan-frances': 'torrijas french toast', 'nieve-de-agua': 'sorbete limon', 'cerveza': 'chela', 'jugo-verde': 'jugo nopal', 'enmoladas-de-pollo': 'enchiladas de mole', 'refresco-de-cola': 'coca pepsi' };

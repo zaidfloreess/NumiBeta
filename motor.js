@@ -293,6 +293,10 @@ function elige(core, lista, rol, o) {
   return lista[lista.length - 1];
 }
 const SLOTS = { desayuno: 'Desayuno', comida: 'Comida', cena: 'Cena', colacion: 'Colación' };
+// en el embarazo no se proponen: crudos, curados, quesos de moho ni hígado
+const CUIDA = /^(jamon-serrano|salmon-ahumado|queso-(brie|azul)|pepperoni|salami|higado|germen|pastrami)/;
+// qué tanto aparece cada cocina en el plan
+const COCINAS = { dia: 'De diario', med: 'Mediterránea y europea', asia: 'Asiática', lat: 'Latina', ame: 'Americana', mex: 'Mexicana' }, TOCA = { dia: 1.3, med: 1.1, asia: .9, lat: .6, ame: .7, mex: .8 };
 const COCCION = { plancha: 'A la plancha', horno: 'Al horno', aire: 'Freidora de aire', guisado: 'Guisado', vapor: 'Hervido o al vapor', frio: 'Sin cocinar' };
 function despensa(core, solo) {
   return todos(core).filter(f => !f.t.includes('y') && (solo || !f.t.includes('x')) && !HECHOS[f.c] && f.c !== 'ext' && permitido(core, f) && (!solo || solo.includes(f.id)));
@@ -300,13 +304,13 @@ function despensa(core, solo) {
 /* ---------- recetario: platos de verdad, con gramos a la medida ---------- */
 const RECETAS = RECETARIO.trim().split('\n').map((l, k) => {
   const p = l.split(';'), exp = t => t.split('|').map(b => b.split('/').flatMap(i => i[0] === '@' ? GRUPOS[i.slice(1)].split('|')[0].split('/') : [i])), sub = t => t.split('|').concat(...t.split(/[|/]/).filter(i => i[0] === '@').map(i => GRUPOS[i.slice(1)].split('|').slice(1)));
-  return { k, n: p[0], s: p[1], fam: p[2], met: p[3], min: +p[4], ing: p[5].split(',').map(x => { const m = /^(\??)([PCVGF]) (\S+) (\d+)-(\d+)$/.exec(x), niv = sub(m[3]).map(b => exp(b).flat()); return { op: !!m[1], rol: m[2], niv, ids: new Set(niv.flat()), a: +m[4], b: +m[5] }; }), p: p.slice(6).join(';').split(' // ') };
+  return { k, n: p[0], s: p[1], fam: p[2].split('.')[0], coc: p[2].split('.')[1], met: p[3], min: +p[4], ing: p[5].split(',').map(x => { const m = /^(\??)([PCVGF]) (\S+) (\d+)-(\d+)$/.exec(x), niv = sub(m[3]).map(b => exp(b).flat()); return { op: !!m[1], rol: m[2], niv, ids: new Set(niv.flat()), a: +m[4], b: +m[5] }; }), p: p.slice(6).join(';').split(' // ') };
 });
 const porNombre = new Map(RECETAS.map(r => [r.n, r])), LETRA = { desayuno: 'd', comida: 'c', cena: 'n', colacion: 's' };
 const LISTO = /rostizado|nuggets|milanesa|alitas|carnitas|machaca|empanizado|al-pastor|barbacoa/, FRIO = /jamon|atun-en|sardina|salami|surimi/;
 const comun = f => /^(pollo|pechuga-de-pollo|muslo-de-pollo|pierna-de-pollo)/.test(f.id) ? 'pollo' : /pavo-cocida/.test(f.id) && !/molida/.test(f.id) ? 'pavo' : /^molida-de-(pollo|pavo|cerdo)/.test(f.id) ? 'carne molida de ' + RegExp.$1 : /^molida/.test(f.id) ? 'carne molida' : /^(lomo|pierna|chuleta)-de-cerdo/.test(f.id) ? 'cerdo' : /^frijol(-|$)/.test(f.id) ? 'frijol' : /^huevo-entero/.test(f.id) ? 'huevo' : /^atun-en/.test(f.id) ? 'atún' : /^yogur/.test(f.id) ? 'yogur' : /^falda|^chambarete/.test(f.id) ? 'res' : /^pasta/.test(f.id) ? 'pasta' : corto(f).toLowerCase();
 function pasoRango(f, a, b) { // porciones que se pueden medir: piezas completas, cucharaditas o de 5 en 5
-  if (f.u && /pan|hue/.test(f.c) || f.u >= 40 && /ave|res|mar|fru/.test(f.c)) { const u = f.u, lo = Math.max(u, Math.round(a / u) * u); return [lo, Math.max(lo, Math.floor(b / u + .01) * u), u]; }
+  if (f.u && /pan|hue/.test(f.c) || f.u >= 40 && /ave|res|mar|fru/.test(f.c)) { const u = f.u; if (f.c === 'fru' && b < u * .8) return [a, b, b <= 12 ? 1 : 5]; const lo = Math.max(u, Math.round(a / u) * u); return [lo, Math.max(lo, Math.floor(b / u + .01) * u), u]; }
   return [a, b, b <= 12 ? 1 : b <= 60 ? 5 : 10];
 }
 // de qué receta es un plato: vale mientras tenga todo lo que la receta pide
@@ -319,7 +323,7 @@ function deReceta(core, m) {
 const My = s => s && s[0].toUpperCase() + s.slice(1);
 function nombreR(d) { return My(d.r.n.replace(/\{([a-zA-Z])(\d+)\}/g, (_, t, i) => { const f = d.q[+i].f, n = /n/i.test(t) ? corto(f).toLowerCase() : comun(f); return t === t.toUpperCase() ? My(n) : n; }).replace(/ y (?=i[^e])/g, ' e ')); }
 const cantR = x => cantR0(x).replace(/^(\d\S* tortillas) integral de/, '$1 integrales de');
-function cantR0(x) { const f = x.f, n = corto(f).toLowerCase(); if (f.u && (f.c === 'pan' || f.c === 'hue') || f.u >= 40 && f.c === 'fru') { const z = piezas(f, x.g), u = f.un; return f.id === 'huevo-entero' ? `${z} (${x.g} g)` : n.startsWith(u) ? `${z}${n.slice(u.length).replace(/^s/, '')} (${x.g} g)` : n.includes(' ' + u) ? `${z}${n.slice(n.indexOf(' ' + u) + u.length + 1)} (${x.g} g)` : z.replace(/^[\d.]+ /, '').replace(/s$/, '') === n ? `${z} (${x.g} g)` : `${z} de ${n} (${x.g} g)`; } return `${x.g} g de ${n}`; }
+function cantR0(x) { const f = x.f, n = corto(f).toLowerCase(); if (f.u && (f.c === 'pan' || f.c === 'hue') || f.u >= 40 && f.c === 'fru' && Math.abs(x.g / f.u - Math.round(x.g / f.u)) < .05 && x.g >= f.u * .9) { const z = piezas(f, x.g), u = f.un; return f.id === 'huevo-entero' ? `${z} (${x.g} g)` : n.startsWith(u) ? `${z}${n.slice(u.length).replace(/^s/, '')} (${x.g} g)` : n.includes(' ' + u) ? `${z}${n.slice(n.indexOf(' ' + u) + u.length + 1)} (${x.g} g)` : z.replace(/^[\d.]+ /, '').replace(/s$/, '') === n ? `${z} (${x.g} g)` : `${z} de ${n} (${x.g} g)`; } return `${x.g} g de ${n}`; }
 const grados = f => f.c === 'ave' || /pollo|pavo/.test(f.id) ? 74 : /molida|higado/.test(f.id) ? 71 : 63;
 function pasosR(core, d) {
   const hechos = {
@@ -335,15 +339,17 @@ function pasosR(core, d) {
   for (const p of d.r.p) { usados = new Set(); let t = p.replace(/\[([^\]]*)\]/g, (_, x) => { const [si, no = ''] = x.split('|'); return (si.match(/\{[a-z]?(\d+)\}/gi) || []).every(y => hay(+/\d+/.exec(y)[0])) ? si : no; }); t = llena(t.replace(/\b([Ee]l|del|al) \{c(\d+)\}/g, (y, a, i) => d.q[+i] ? `${art(a, d.q[+i])} {c${i}}` : y)).replace(/^(\s*(?:Sirve|Termina|Acompaña)),? ?y /, '$1 con ').replace(/(Sirve|Termina|Acompaña|sirve|Sazona|Mezcla)\s*[,.]\s*$/, '$1.').replace(/\b(Pica|Licúa) , /g, '$1 ').replace(/\s+([.,])/g, '$1').replace(/([.,]),/g, '$1').replace(/ {2,}/g, ' ').trim(); if (/^(Termina|Pica|Baña)\.?$/.test(t) || !t) continue; S.push({ t: My(lista(t)).replace(/: ([A-Z])/g, (_, c) => ': ' + c.toLowerCase()), ids: [...usados] }); }
   const casa = m => m; if (d.extra.length) S.push({ t: `${/(^|\. )Acompaña con [^.]*\.$/.test((S[S.length - 1] || { t: '' }).t) ? 'Completa el plato' : 'Acompaña'} con ${d.extra.map(x => cantR(x) + (x.f.id === 'huevo-entero' ? ' bien cocido' : '')).join(', ').replace(/, ([^,]*)$/, ' y $1')}.`, ids: d.extra.map(x => x.id) });
   // un huevo se pela; varios se pelan
-  S.forEach(p => { p.t = p.t.replace(/(\b1 huevo \(50 g\)),? cocidos/g, '$1 cocido').replace(/(\b1 huevo \(50 g\) 10 min(?: y|,)) (enfríalos y )?pélalos( y pícalos)?/g, (_, a, b, c) => `${a} ${b ? 'enfríalo y ' : ''}pélalo${c ? ' y pícalo' : ''}`).replace(/(\d huevos \([^)]*\)) bien cocido\b/g, '$1 bien cocidos').replace(/(\d huevos \([^)]*\)[^.]*), agrégalo y mueve hasta que cuaje por completo/g, '$1, agrégalos y mueve hasta que cuajen por completo'); });
+  S.forEach(p => { p.t = p.t.replace(/(\b1 huevo \(50 g\)),? cocidos/g, '$1 cocido').replace(/(\b1 huevo \(50 g\) 10 min(?: y|,)) (enfríalos y )?pélalos(?: y (pícalo|pártelo|rebánalo)s)?/g, (_, a, b, c) => `${a} ${b ? 'enfríalo y ' : ''}pélalo${c ? ' y ' + c : ''}`).replace(/(\b1 huevo \(50 g\)) estrellados\b/g, '$1 estrellado').replace(/(\b1 huevo \(50 g\)[^.]*), tapados\b/g, '$1, tapado').replace(/puré de tomate picados?\b/g, 'puré de tomate').replace(/pitas integral\b/g, 'pitas integrales').replace(/(\d huevos \([^)]*\)) bien cocido\b/g, '$1 bien cocidos').replace(/(\d huevos \([^)]*\)[^.]*), agrégalo y mueve hasta que cuaje por completo/g, '$1, agrégalos y mueve hasta que cuajen por completo'); });
   return S;
 }
 // elige una receta que se pueda hacer con lo que hay y le ajusta los gramos
 function cocinaR(core, slot, T, o) {
   const us = o.usados || {}, casa = new Set(core.casa || []), pool = new Set(o.pool.map(f => f.id)), solo = o.solo ? new Set([...pool, ...core.casa]) : null, puede = new Map();
-  const ok = id => { if (puede.has(id)) return puede.get(id); const f = buscaId(core, id), v = !!f && permitido(core, f) && (!solo || solo.has(id)); puede.set(id, v); return v; };
+  const ok = id => { if (puede.has(id)) return puede.get(id); const f = buscaId(core, id), v = !!f && !(core.perfil.emb && CUIDA.test(id)) && permitido(core, f) && (!solo || solo.has(id)); puede.set(id, v); return v; };
   let L = RECETAS.filter(r => r.s.includes(LETRA[slot]) && (!o.una || r.n === o.una) && (!o.prep || r.met === o.prep) && !(o.fuera || []).includes(r.n) && r.ing.every(g => g.op || g.niv.some(n => n.some(ok)))); if (!L.length) return null;
-  const peso = r => (o.repite ?? .35) ** (2.2 * (us['r:' + r.n] || 0)) * .6 ** (us['f:' + r.fam] || 0) * gustoR(core, r), saca = l => { const w = l.map(peso); let z = o.rng() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < l.length; i++) if ((z -= w[i]) <= 0) return l[i]; return l[l.length - 1]; };
+  // ninguna cocina manda: cada una pesa lo mismo sin importar cuántas recetas tenga, y la que ya salió cede el turno
+  const cuantas = L.reduce((m, r) => (m[r.coc] = (m[r.coc] || 0) + 1, m), {}), turno = r => TOCA[r.coc] / cuantas[r.coc] ** .85 * (o.una ? 1 : .72 ** (us['z:' + r.coc] || 0));
+  const peso = r => turno(r) * (o.repite ?? .35) ** (2.2 * (us['r:' + r.n] || 0)) * .6 ** (us['f:' + r.fam] || 0) * gustoR(core, r), saca = l => { const w = l.map(peso); let z = o.rng() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < l.length; i++) if ((z -= w[i]) <= 0) return l[i]; return l[l.length - 1]; };
   const sano = (core.perfil.metas || []).some(x => x === 'sano' || x === 'energia'); let mejor = null, nota = 1e9;
   for (let v = 0; v < 6 && L.length; v++) {
     const r = saca(L); L = L.filter(x => x !== r); const pon = [], ya = new Set();
@@ -353,16 +359,17 @@ function cocinaR(core, slot, T, o) {
     // si no llena, se acompaña con algo que le quede
     const sinLeg = /ensalada|sopa|pasta/.test(r.fam), lado = (ids, rol) => { const l = ids.filter(i => ok(i) && !(sinLeg && buscaId(core, i).c === 'leg') && !ya.has(i) && !(buscaId(core, i).c === 'leg' && pon.some(x => x.f.c === 'leg')) && !(/queso/.test(i) && pon.some(x => /queso|requeson/.test(x.f.id))) && (!o.mixto || casa.has(i) || us[i])); if (!l.length) return false; const f = elige(core, l.map(i => buscaId(core, i)), rol, o); ya.add(f.id); pon.push({ f, rol, r: f.c === 'cer' ? [60, 180, 10] : f.c === 'leg' ? [80, 170, 10] : rango(f) }); return true; }, tiene = c => pon.some(x => x.f.c === c), base = slot === 'desayuno' || slot === 'colacion', FR = ['platano', 'manzana', 'papaya', 'fresa', 'melon', 'naranja', 'mango', 'pera', 'sandia'], dulce = /avena|dulce|licuado|fruta/.test(r.fam);
     if (slot !== 'colacion') {
-      if (topeP(pon) < T.p * .82) lado(dulce ? ['huevo-entero', 'yogur-griego-natural', 'leche-entera', 'leche-semidescremada', 'requeson'] : base ? ['queso-panela', 'jamon-de-pavo', 'queso-fresco', 'frijol-negro-cocido', 'yogur-griego-natural', 'huevo-entero'] : ['frijol-negro-cocido', 'frijol-bayo-cocido', 'queso-panela', 'lenteja-cocida', 'huevo-entero', 'edamame'], 'P');
-      for (let i = 0; i < 2 && topeK(pon) < T.k * 1.08; i++) lado(base ? (dulce || i ? FR : tiene('pan') ? FR : ['tortilla-de-maiz', 'pan-integral', 'bolillo']) : sinLeg ? (i || tiene('pan') ? FR : ['tortilla-de-maiz', 'pan-integral', 'bolillo', 'tostada-horneada']) : !pon.some(x => /arroz|pasta|papa/.test(x.f.id)) && !tiene('pan') ? ['arroz-blanco-cocido', 'tortilla-de-maiz', 'arroz-integral-cocido', 'papa-cocida'] : !tiene('leg') ? ['frijol-negro-cocido', 'frijol-bayo-cocido', 'frijol-peruano-cocido'] : FR, 'C');
+      const mx = r.coc === 'mex' || r.coc === 'lat', LEG = mx ? ['frijol-negro-cocido', 'frijol-bayo-cocido', 'frijol-peruano-cocido'] : r.coc === 'asia' && !/indio|masala|curry|Samosa/i.test(r.n) ? ['edamame'] : ['lenteja-cocida', 'garbanzo-cocido', 'alubia-cocida', 'chicharo-cocido'], TOR = mx ? ['tortilla-de-maiz'] : [];
+      if (topeP(pon) < T.p * .82) lado(dulce ? ['huevo-entero', 'yogur-griego-natural', 'leche-entera', 'leche-semidescremada', 'requeson'] : base ? ['queso-panela', 'jamon-de-pavo', 'queso-fresco', 'yogur-griego-natural', 'huevo-entero', ...(mx ? ['frijol-negro-cocido'] : [])] : [...LEG, 'queso-panela', 'huevo-entero', 'yogur-natural'], 'P');
+      for (let i = 0; i < 2 && topeK(pon) < T.k * 1.08; i++) lado(base ? (dulce || i ? FR : tiene('pan') ? FR : [...TOR, 'pan-integral', 'bolillo']) : sinLeg ? (i || tiene('pan') ? FR : [...TOR, 'pan-integral', 'bolillo', 'baguette']) : !pon.some(x => /arroz|pasta|papa/.test(x.f.id)) && !tiene('pan') ? ['arroz-blanco-cocido', ...TOR, 'arroz-integral-cocido', 'papa-cocida'] : !tiene('leg') && LEG.length ? LEG : FR, 'C');
     }
-    if (sano && slot !== 'colacion' && pon.reduce((a, x) => a + (/ver|fru/.test(x.f.c) ? (x.r || rango(x.f))[1] : 0), 0) < 150) lado(base ? FR : ['brocoli-cocido', 'calabacita-cocida', 'pepino', 'jitomate', 'nopal-cocido', 'zanahoria', 'ejote-cocido', 'lechuga', 'espinaca'], 'V');
+    if (sano && slot !== 'colacion' && pon.reduce((a, x) => a + (/ver|fru/.test(x.f.c) ? (x.r || rango(x.f))[1] : 0), 0) < 150) lado(base ? FR : ['brocoli-cocido', 'calabacita-cocida', 'pepino', 'jitomate', ...(r.coc === 'mex' ? ['nopal-cocido'] : []), 'zanahoria', 'ejote-cocido', 'lechuga', 'espinaca'], 'V');
     const aj = ajusta(pon, T), m = { slot, items: aj.map(x => ({ id: x.f.id, g: x.g, rol: x.rol, r: x.r })), falta: [], prep: '', rc: r.n }; completa(core, m);
     const nuevos = o.mixto ? aj.filter(x => !casa.has(x.f.id) && !us[x.f.id]).length : 0, k = Math.abs(m.tot.k / T.k - 1), pr = slot === 'colacion' ? 0 : Math.max(0, .92 - m.tot.p / T.p), n = 3 * Math.max(0, k - .05) + 5 * pr + .28 * nuevos + (o.lam || 0) * m.costo / 9 + .5 * (us['r:' + r.n] || 0) + .12 * (us['f:' + r.fam] || 0) + (sano ? pocaV(core, m, { desayuno: .25, comida: .35, cena: .27 }[slot] || .13) : 0) + o.rng() * .12;
     if (n < nota) { nota = n; mejor = m; mejor.err = [k, pr]; } if (n < .16 && v > 0 && !o.lam && !o.mixto) break;
   }
   if (!mejor || (!o.una && (mejor.err[0] > .3 || mejor.err[1] > .3))) return null; delete mejor.err;
-  if (o.usados) { mejor.items.forEach(x => us[x.id] = (us[x.id] || 0) + 1); us['r:' + mejor.rc] = (us['r:' + mejor.rc] || 0) + 1; const f = 'f:' + porNombre.get(mejor.rc).fam; us[f] = (us[f] || 0) + 1; }
+  if (o.usados) { mejor.items.forEach(x => us[x.id] = (us[x.id] || 0) + 1); us['r:' + mejor.rc] = (us['r:' + mejor.rc] || 0) + 1; const q = porNombre.get(mejor.rc); for (const f of ['f:' + q.fam, 'z:' + q.coc]) us[f] = (us[f] || 0) + 1; }
   return mejor;
 }
 // el recetario completo, con lo que te falta de cada una
@@ -670,4 +677,4 @@ function ejemplo(core, hoy) {
   }
   return { core: { ...core, pesos, adj: 0, adjLog: [] }, days };
 }
-if (typeof module !== 'undefined') module.exports = { RECETAS, deReceta, pasosR, casi, refuerza, realinea, gramosP, fuenteP, REPARTO, ponRitmo, seMueve, ACTIV, ENTRENOS, ritmoDe, simula, revisaTiempo, migraF, fuerza, pesoSano, sugiere, revisaMeta, plazo, llego, pesoProm, recalcula, nutr, gastoFormula, diaLibre, prom, totDia, gCat, edadHoy, pesoHoy, pesoMeta, cuentaPlato, rango, vasosMeta, vida, estadisticas, tapaHueco, ejemplo, cuentaPlato, iso, mas, entre, lunesDe, azar, meta, rumbo, armar, despensa, planSemana, compras, tendencia, juego, racha, pasos, piezas, permitido, buscaId, completa, parte, REPARTO, sesionesDe, kcSes, corto, misiones, aFecha, alergia, sustituye, contiene, ALERGENOS, alergiaNombre, recetario, haz };
+if (typeof module !== 'undefined') module.exports = { RECETAS, COCINAS, deReceta, pasosR, casi, refuerza, realinea, gramosP, fuenteP, REPARTO, ponRitmo, seMueve, ACTIV, ENTRENOS, ritmoDe, simula, revisaTiempo, migraF, fuerza, pesoSano, sugiere, revisaMeta, plazo, llego, pesoProm, recalcula, nutr, gastoFormula, diaLibre, prom, totDia, gCat, edadHoy, pesoHoy, pesoMeta, cuentaPlato, rango, vasosMeta, vida, estadisticas, tapaHueco, ejemplo, cuentaPlato, iso, mas, entre, lunesDe, azar, meta, rumbo, armar, despensa, planSemana, compras, tendencia, juego, racha, pasos, piezas, permitido, buscaId, completa, parte, REPARTO, sesionesDe, kcSes, corto, misiones, aFecha, alergia, sustituye, contiene, ALERGENOS, alergiaNombre, recetario, haz };
