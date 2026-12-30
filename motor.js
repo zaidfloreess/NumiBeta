@@ -172,10 +172,10 @@ const TRAZAS = {
   s: /nuggets|milanesa|empanizado|salami|ahumada|margarina|aderezo|caldo-de-pollo|bbq|fideo|hot-cakes|dona-|cuernito|pan-dulce|concha|tortilla-integral|jamon|salchicha|chorizo|atun-en|surimi|^pan-|bolillo|hamburguesa|hot-dog|chocolate|suero|mayonesa|granola|galletas|pizza|burrito|^torta-|sushi|^mole|seitan|chicharo-en-polvo/, j: /pan-dulce|nuggets|empanizado|hamburguesa|^pan-|bagel|bolillo|sushi|granola|galletas/
 };
 const PORNOMBRE = { l: /leche|queso|crema|yogur|mantequilla|lacteo|requeson|cajeta|flan|helado/, h: /huevo|mayonesa|merengue|capeado|flan/, g: /trigo|\bpan\b|pasta|harina|galleta|cerveza|cebada|empanizad|pastel|torta|pizza/, p: /pescado|atun|salmon|tilapia|sardina|bacalao|anchoa|sushi|ceviche/, m: /camaron|jaiba|cangrejo|langosta|pulpo|calamar|ostion|almeja|mejillon|marisco|sushi/, n: /nuez|nueces|almendra|pistache|avellana|macadamia|mole/, c: /cacahuate|mani\b|mazapan|mole/, s: /soya|tofu|edamame|tempeh/, j: /ajonjoli|sesamo|tahini|hummus|mole/ };
-const contiene = (f, g) => g === 'j' ? /ajonjoli|hummus|^mole/.test(f.id) : f.t.includes(g) || (g === 'l' && f.c === 'lac') || (g === 'h' && f.c === 'hue');
+const contiene = (f, g) => g === 'j' ? /ajonjoli|hummus|^mole/.test(f.id) || f.t.includes('j') : f.t.includes(g) || (g === 'l' && f.c === 'lac') || (g === 'h' && f.c === 'hue');
 function alergia(core, f) {
   const p = core.perfil || {}; if ((p.alerF || []).includes(f.id)) return { q: f.n, propio: 1 };
-  for (const g of p.alerG || []) if (ALERGENOS[g]) { if (contiene(f, g)) return { g, q: ALERGENOS[g][0] }; if (TRAZAS[g].test(f.id) || (/^mio-/.test(f.id) && PORNOMBRE[g].test(sinAcento(f.n)))) return { g, q: ALERGENOS[g][0], puede: 1 }; }
+  for (const g of p.alerG || []) if (ALERGENOS[g]) { if (contiene(f, g)) return { g, q: ALERGENOS[g][0] }; if ((f.img ? (f.tz || '').includes(g) : TRAZAS[g].test(f.id)) || (/^mio-/.test(f.id) && PORNOMBRE[g].test(sinAcento(f.n)))) return { g, q: ALERGENOS[g][0], puede: 1 }; }
   return null;
 }
 const alergiaNombre = (core, n) => { const p = core.perfil || {}, t = sinAcento(String(n)); return (p.alerG || []).filter(g => PORNOMBRE[g] && PORNOMBRE[g].test(t)).map(g => ALERGENOS[g][0]).concat((p.alerF || []).map(i => buscaId(core, i)).filter(f => f && t.includes(sinAcento(corto(f)))).map(f => f.n)); };
@@ -295,7 +295,7 @@ function elige(core, lista, rol, o) {
 const SLOTS = { desayuno: 'Desayuno', comida: 'Comida', cena: 'Cena', colacion: 'Colación' };
 const COCCION = { plancha: 'A la plancha', horno: 'Al horno', aire: 'Freidora de aire', guisado: 'Guisado', vapor: 'Hervido o al vapor', frio: 'Sin cocinar' };
 function despensa(core, solo) {
-  return todos(core).filter(f => !f.t.includes('y') && (solo || !f.t.includes('x')) && f.c !== 'mex' && f.c !== 'ext' && permitido(core, f) && (!solo || solo.includes(f.id)));
+  return todos(core).filter(f => !f.t.includes('y') && (solo || !f.t.includes('x')) && !HECHOS[f.c] && f.c !== 'ext' && permitido(core, f) && (!solo || solo.includes(f.id)));
 }
 /* ---------- recetario: platos de verdad, con gramos a la medida ---------- */
 const RECETAS = RECETARIO.trim().split('\n').map((l, k) => {
@@ -333,7 +333,9 @@ function pasosR(core, d) {
   const lista = t => t.split(/(?<=\.) /).map(o => { const i = o.lastIndexOf(', '), z = o.slice(i + 2); return i > 0 && /^\d+ (g de|[a-z]+ .*\()/.test(z) && !/ y /.test(z) && /\d/.test(o.slice(0, i)) && !/ y \d/.test(o) ? o.slice(0, i) + ' y ' + z : o; }).join(' ');
   const llena = t => t.replace(/\{([a-zA-Z]?)(\d+)\}/g, (_, c, i) => { const x = d.q[+i]; if (!x) return ''; usados.add(x.id); return !c ? cantR(x) : c === 'n' ? corto(x.f).toLowerCase() : c === 'c' ? comun(x.f) : c === 'g' ? x.g + ' g' : hechos[c](x); });
   for (const p of d.r.p) { usados = new Set(); let t = p.replace(/\[([^\]]*)\]/g, (_, x) => { const [si, no = ''] = x.split('|'); return (si.match(/\{[a-z]?(\d+)\}/gi) || []).every(y => hay(+/\d+/.exec(y)[0])) ? si : no; }); t = llena(t.replace(/\b([Ee]l|del|al) \{c(\d+)\}/g, (y, a, i) => d.q[+i] ? `${art(a, d.q[+i])} {c${i}}` : y)).replace(/^(\s*(?:Sirve|Termina|Acompaña)),? ?y /, '$1 con ').replace(/(Sirve|Termina|Acompaña|sirve|Sazona|Mezcla)\s*[,.]\s*$/, '$1.').replace(/\b(Pica|Licúa) , /g, '$1 ').replace(/\s+([.,])/g, '$1').replace(/([.,]),/g, '$1').replace(/ {2,}/g, ' ').trim(); if (/^(Termina|Pica|Baña)\.?$/.test(t) || !t) continue; S.push({ t: My(lista(t)).replace(/: ([A-Z])/g, (_, c) => ': ' + c.toLowerCase()), ids: [...usados] }); }
-  const casa = m => m; if (d.extra.length) S.push({ t: `${/^Acompaña/.test((S[S.length - 1] || { t: '' }).t) ? 'Completa el plato' : 'Acompaña'} con ${d.extra.map(x => cantR(x) + (x.f.id === 'huevo-entero' ? ', bien cocido' : '')).join(', ').replace(/, ([^,]*)$/, ' y $1')}.`, ids: d.extra.map(x => x.id) });
+  const casa = m => m; if (d.extra.length) S.push({ t: `${/(^|\. )Acompaña con [^.]*\.$/.test((S[S.length - 1] || { t: '' }).t) ? 'Completa el plato' : 'Acompaña'} con ${d.extra.map(x => cantR(x) + (x.f.id === 'huevo-entero' ? ' bien cocido' : '')).join(', ').replace(/, ([^,]*)$/, ' y $1')}.`, ids: d.extra.map(x => x.id) });
+  // un huevo se pela; varios se pelan
+  S.forEach(p => { p.t = p.t.replace(/(\b1 huevo \(50 g\)),? cocidos/g, '$1 cocido').replace(/(\b1 huevo \(50 g\) 10 min(?: y|,)) (enfríalos y )?pélalos( y pícalos)?/g, (_, a, b, c) => `${a} ${b ? 'enfríalo y ' : ''}pélalo${c ? ' y pícalo' : ''}`).replace(/(\d huevos \([^)]*\)) bien cocido\b/g, '$1 bien cocidos').replace(/(\d huevos \([^)]*\)[^.]*), agrégalo y mueve hasta que cuaje por completo/g, '$1, agrégalos y mueve hasta que cuajen por completo'); });
   return S;
 }
 // elige una receta que se pueda hacer con lo que hay y le ajusta los gramos
