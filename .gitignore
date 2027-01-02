@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.log
+*.bak
+*.old
+*~
+.DS_Store
+*.pem
+*.key
+numi-respaldo*.json
