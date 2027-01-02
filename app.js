@@ -387,14 +387,11 @@ const looks = () => `<div class="looks">${Object.entries(PALETAS).map(([k, n]) =
 
 /* ---------- lo demás del día, a un toque ---------- */
 const renglon = (a, i, t, s, x = '') => `<li><button class="ren" data-a="${a}" ${x}><span class="ico">${ic(i)}</span><span class="crece"><b>${t}</b><small>${s}</small></span>${ic('der')}</button></li>`;
-const txtSes = T => T.ses.length ? T.ses.map(x => `${esc(x.t)} ${N(x.min)} min`).join(' y aparte ') : 'Día de descanso';
 const minDe = (sem, t) => (Object.values(sem || {}).flat().find(x => x.t === t) || {}).min || 60;
 // las actividades de ese día: las que tocan y las demás que haces, por si cambiaste de planes
 const opSes = f => { const hay = sesionesDe(core, f, dia(f)), quedan = hay.slice(), plan = sesionesDe(core, f, null), L = plan.map(x => { const i = quedan.findIndex(y => y.t === x.t); return i < 0 ? { x, on: false } : { x: quedan.splice(i, 1)[0], on: true }; }); quedan.forEach(x => L.push({ x, on: true })); (core.perfil.tipos || []).forEach(t => { if (!L.some(o => o.x.t === t)) L.push({ x: { t, min: minDe(core.perfil.semana, t) }, on: false }); }); return L; };
 // un toque para decir que no entrenas aunque te tocaba, y otro para regresar
 const noVa = f => { const d = dia(f); return d.ses != null && !sesionesDe(core, f, d).length && sesionesDe(core, f, null).length > 0; };
-const txNo = f => noVa(f) ? f < hoy ? 'Sí entrené' : f === hoy ? 'Sí voy a entrenar hoy' : 'Sí voy a entrenar' : f < hoy ? 'No entrené ese día' : f === hoy ? 'Hoy no voy a entrenar' : 'Ese día no voy a entrenar';
-const metaSi = f => meta(core, f, { ...dia(f), ses: noVa(f) ? null : [] }).k;
 function ponSes(l) { days[F] = dia(F); if (l) days[F].ses = l; else delete days[F].ses; if (!sesionesDe(core, F, days[F]).length) delete days[F].hecho; const mov = acomoda(); guarda(F); guarda(); mantiene(); return mov; }
 // cada actividad del día con su propio botón para faltar o regresar
 const tocaHoy = (f, o) => sesionesDe(core, f, null).some(x => x.t === o.x.t), txUna = (f, o) => o.on ? f < hoy ? 'No fui' : f === hoy ? 'Hoy no voy' : 'No voy' : f < hoy ? 'Sí fui' : tocaHoy(f, o) ? 'Sí voy' : 'Agregar';

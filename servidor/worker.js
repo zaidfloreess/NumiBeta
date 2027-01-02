@@ -1,5 +1,5 @@
 // IA de Numi: recibe la pregunta de la app y la contesta Gemma en Cloudflare Workers AI.
-// No usa claves ni guarda nada. En el plan gratis no puede generar cobros: si se acaba la cuota del día, avisa.
+// No usa claves ni guarda mensajes ni fotos. En el plan gratis no puede generar cobros: si se acaba la cuota del día, avisa.
 const ORIGENES = ['https://zaidfloreess.github.io', 'https://localhost', 'capacitor://localhost'];
 const GEMMA = '@cf/google/gemma-4-26b-a4b-it', RESPALDO = '@cf/mistralai/mistral-small-3.1-24b-instruct';
 const SISTEMA = 'Eres Numi, asistente de nutrición de una app mexicana. Respondes en español de México y solo sobre comida, cocina, nutrición, agua y hábitos; si preguntan otra cosa, dilo con amabilidad en una frase. No diagnosticas ni ajustas medicamentos. Si la persona habla de atracones, vómito provocado, restricción fuerte o de hacerse daño, deja los números y anímala con calidez a buscar a alguien de confianza y a un profesional de la salud.';
