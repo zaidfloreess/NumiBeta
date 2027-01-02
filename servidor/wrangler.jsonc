@@ -3,5 +3,8 @@
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
-  "ai": { "binding": "AI" }
+  "ai": { "binding": "AI" },
+  // cuenta de peticiones por conexión, para que nadie se acabe la cuota de todos
+  "durable_objects": { "bindings": [{ "name": "LIMITE", "class_name": "Limite" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Limite"] }]
 }
